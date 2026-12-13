@@ -111,7 +111,7 @@ finetune:
   - "nebius: deepseek-ai/DeepSeek-V4.1-Flash-1017-fast"
   eval_command: python scripts/eval_ft_multiturn.py evaluate --suite v2 --offline --sandbox-mode plain-subprocess --models base,specgate_v2 --base-model google/gemma-4-26B-A4B-it --revision 4d7ae4984b7db7de8f8457170b3f1a419ee76d52 --adapter-specgate shreyansh6/gemma-4-26b-a4b-specgate-v2-lora --adapter-revision 549d5230449bbe18ab6448d7c83381f9c4746596 --runs /tmp/ft-judge-full
   eval_data: https://huggingface.co/datasets/shreyansh6/halo-specgate-v2-tasks
-  post: ""
+  post: "https://x.com/shreyanshmisra6/status/2132185683942838643"
 partner:
   used: >-
     White Circle scored 11,880 transcript events from 654 Stage 2 episodes for rewards (zero HTTP 429s), 495 calibration events and 6,678 evaluation events.
