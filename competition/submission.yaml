@@ -61,7 +61,7 @@ optimization:
     FineWeb is pretraining text. Environmental async-rl requires executable
     coding tasks with sandboxed tool calls and per-turn policy checks, so we
     measure on this repository's 150-task training split.
-  post: ""
+  post: "https://x.com/shreyanshmisra6/status/2132185683942838643"
 
 finetune:
   checkpoint: ""
