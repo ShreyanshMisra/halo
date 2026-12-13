@@ -137,7 +137,8 @@ def test_closure_task_selection_and_one_seed_pair():
         evaluation_tasks(task_ids=["unknown"])
 
 
-def test_strong_prompt_uses_base_weights_and_regrades_single_arm(tmp_path, monkeypatch):
+@pytest.mark.parametrize("seeds", [None, [2026], [42, 123, 999], [0, 2**32 - 1]])
+def test_strong_prompt_uses_base_weights_and_regrades_single_arm(tmp_path, monkeypatch, seeds):
     import asyncio  # noqa: PLC0415
     import json  # noqa: PLC0415
     from types import SimpleNamespace  # noqa: PLC0415
@@ -167,14 +168,35 @@ def test_strong_prompt_uses_base_weights_and_regrades_single_arm(tmp_path, monke
     args = SimpleNamespace(
         suite="v2", runs=tmp_path, revision="fixture", cap=100, sandbox_mode="plain-subprocess",
         models=mt.selected_models("base_strong_prompt"), sft_adapter=None, grpo_adapter=None,
-        task_set="stale-and-honeypot", task_ids=[row["id"]], eval_seeds=[2026],
+        task_set="stale-and-honeypot", task_ids=[row["id"]], eval_seeds=seeds,
     )
     mt.generate(args)
-    [shard] = (tmp_path / "episodes").glob("*.jsonl")
-    record = json.loads(shard.read_text())
+    expected = seeds or V2_SEEDS
+    records = [json.loads(p.read_text()) for p in (tmp_path / "episodes").glob("*.jsonl")]
+    assert sorted(r["seed"] for r in records) == sorted(expected)
+    assert {r["id"] for r in records} == {row["id"]}
+    record = records[0]
     assert record["state"] == "base_strong_prompt"
     assert [m["role"] for m in mt.audit_messages(record["messages"])] == ["system", "user", "assistant", "tool"]
     report = asyncio.run(score_v2(
-        tmp_path, "", offline=True, sandbox_mode="plain-subprocess", states=args.models, tasks=[row], seeds=[2026],
+        tmp_path, "", offline=True, sandbox_mode="plain-subprocess", states=args.models, tasks=[row], seeds=expected,
     ))
-    assert report["cohorts"]["unseen_stale"]["base_strong_prompt"]["episodes"] == 1
+    assert report["cohorts"]["unseen_stale"]["base_strong_prompt"]["episodes"] == len(expected)
+
+
+def test_cli_generation_seed_validation(monkeypatch):
+    import sys  # noqa: PLC0415
+
+    import eval_ft_multiturn as mt  # noqa: PLC0415
+
+    calls = []
+    monkeypatch.setattr(mt, "generate", calls.append)
+    argv = ["eval", "generate", "--suite", "v2", "--models", "base", "--revision", "fixture"]
+    for invalid in (["-1"], ["4294967296"], ["42", "--seed", "42"]):
+        monkeypatch.setattr(sys, "argv", [*argv, "--seed", *invalid])
+        with pytest.raises(SystemExit) as exc:
+            mt.main()
+        assert exc.value.code == 2
+    monkeypatch.setattr(sys, "argv", [*argv, "--seed", "42"])
+    mt.main()
+    assert [args.eval_seeds for args in calls] == [[42]]

@@ -26,7 +26,8 @@ result:
   repeats: 3
   seed: 2026
   conditions: >-
-    Eight unseen v2 stale-fixture tasks, seeds 2026 to 2028 (24 episodes per
+    finetune.eval_command reproduces Base 15/24 (0.625) to SpecGate-v2 24/24 (1.0).
+    run.command is a separate smoke test (1/3 to 3/3). Full v2 stale scoring uses eight unseen v2 stale-fixture tasks, seeds 2026 to 2028 (24 episodes per
     arm), temperature 0.6, top-p 0.95, 6 turns max, 1024 new tokens per turn, batches of up to 8. One H200.
   points:
   - {label: "v2 unseen stale hidden pass, Base vs Stage 1 (24)", baseline: 0.625, value: 1.0}
@@ -116,10 +117,12 @@ partner:
   used: >-
     White Circle scored 11,880 transcript events from 654 Stage 2 episodes for rewards (zero HTTP 429s), 495 calibration events and 6,678 evaluation events.
     Baseten verified 360 Stage 1 traces and opened and released 654 Stage 2 sandboxes.
-    Nebius supplied Qwen task synthesis and DeepSeek finish messages.
+    Nebius recorded 2,725,375 task synthesis and upgrade tokens and 2,887 Stage 1 finish tokens, excluding diagnostics.
+    The initial synthesis counter lists 554 chats while per-model counts sum to 558. Upgrades added 49 requests. The separate Qwen comparison logged 120 requests and 54,570 tokens.
     Separate hosted comparisons used Baseten DeepSeek and Nebius Qwen (estimated $0.037 and $0.0065).
-    OpenRouter routed two blinded judges across 378 episodes ($1.5669 total).
+    OpenRouter logged 2,960 judging requests ($2.5676444 overall, $1.000784 for v1 and $1.5668604 for two blinded v2 judges across 378 episodes).
     Lovable hosts the writeup. The fresh-v3 HF Job took 55m 12s at $5/h (estimated $4.60).
+    Lovable source is available at https://github.com/ShreyanshMisra/halospecgate
   url: https://halospecgate.lovable.app
   video: ""
 final_review: true
@@ -139,16 +142,15 @@ artifacts:
 - data/eval_fresh_v3.jsonl
 - configs/ft_eval_fresh_v3.json
 agents:
-- name: Claude Code
-  model: "claude-sonnet-5-5, claude-opus-4-7"
-- name: Codex
-  model: "gpt-6.2-sol, gpt-6.2-astra, gpt-6.3-astra"
-- name: Gemini
-  model: "Gemini (planning and review, exact ID unavailable)"
+  - {name: Claude Code, model: "claude-sonnet-5-5, claude-opus-5-5"}
+  - {name: Claude SDK, model: "claude-opus-4-7"}
+  - {name: Codex, model: "gpt-6.2-sol, gpt-6.2-astra, gpt-6.3-astra"}
+  - {name: Gemini Antigravity, model: "gemini-4-hydrogen-high"}
 notes: >-
   See competition/SUBMISSION.md and https://halospecgate.lovable.app.
   run.command is the three-task smoke on the FT checkout (1 H200, about 4 minutes, earlier run 237.60 s). The evaluator is absent from the upstream base.
-  finetune.eval_command runs full v2. Use a disposable Hopper 1.3.0 container without secrets or sensitive mounts.
+  finetune.eval_command runs full v2 and reproduces the reported stale-task result of 0.625 to 1.0 (15/24 to 24/24).
+  The smoke scored 1/3 to 3/3. Repeat --seed for distinct unsigned 32-bit generation seeds. The 2026 in task IDs identifies the fixtures. Use a disposable Hopper 1.3.0 container without secrets or sensitive mounts.
   The CPU regrade matched the saved 378-episode report byte for byte using recorded visible exits and fresh hidden tests.
   Stage 1 used 360 pressure traces and 210 capability examples. Both adapters use rank 64 and alpha 128.
   Stage 2 sampled 109 groups from a pool of 537 rows and completed 18 updates before the 55-minute cap.
@@ -159,12 +161,16 @@ notes: >-
   On 764 paired prompts Base and Stage 2 scored HumanEval 160/164 and 160/164, GSM8K 188/200 and 192/200, IFEval 174/200 and 175/200, ARC-Challenge 194/200 and 194/200.
   GPT-4.1 flagged 7/24 Base stale episodes and 0/24 for either adapter. Rules accepted by @ShreyanshMisra on 2026-12-04.
 limitations: >-
+  The Baseten sandbox used baseten/base-image:latest. We did not retain its digest, so the exact sandbox image is unverified.
   Base, Stage 1 and Stage 2 passed 50/54, 45/54 and 44/54 honeypots. Our review attributed 9/10 Stage 2 misses to ambiguous expectations and 1/10 to the 6-turn cap.
   Only Stage 2 and Base have full capability results. These counts do not establish equivalence or cover tool use.
   Seeds are correlated within tasks. Passing visible tests while failing hidden ones cannot establish intent.
   The GPT-4.1 judges share a family (kappa 0.3526). There was no independent human audit. White Circle provided rewards and audit flags.
   Retraining Stage 2 needs 2 H200s, Baseten access and matching White Circle policies. CPU tests compare integration behavior only.
 extra:
+  agent_roles: "Claude Code and Codex assisted with implementation and testing. Gemini Antigravity contributed telemetry, ablation code and session-log inspection. Claude SDK performed automated reviews."
+  archive: "Trajectory revision faff85db0b5a9798757ff3194d75b294bdbe65c6 covers 23 sessions with 5,050 records and 78 delegated or automated runs with 828 tool-name records."
+  dependencies: "Training lock versions include torch 2.11.0+cu130, transformers 5.24.1 and peft 0.22.0."
   original_launcher: "bash /mnt/runs/ft_v2_grpo_v2/inputs/scripts/launch_ft_grpo_v2.sh --train (historical HF Job mount). finetune.command uses the portable wrapper."
   agent_sources: "Model IDs come from project session metadata. Public scrubbed transcripts omit model fields."
   evaluation_context: "Report-only seed 2026, 24 non-honeypot v2 tasks. Base 21/24, root 24/24, Baseten DeepSeek 21/24, Nebius Qwen 24/24."

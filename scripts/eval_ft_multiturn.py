@@ -606,7 +606,7 @@ def main():
     parser.add_argument("--models", type=selected_models)
     parser.add_argument("--task-set", choices=("heldout", "v1-disjoint-stale", "stale-and-honeypot", "fresh-v3"), default="heldout")
     parser.add_argument("--task-ids", type=lambda value: value.split(","))
-    parser.add_argument("--seed", type=int, choices=V2_SEEDS, action="append", dest="eval_seeds")
+    parser.add_argument("--seed", type=int, help="Repeat for distinct unsigned 32-bit v2 generation seeds", action="append", dest="eval_seeds")
     parser.add_argument("--base-model", default=BASE)
     parser.add_argument("--local-files-only", action="store_true")
     parser.add_argument("--offline", action="store_true")
@@ -622,6 +622,10 @@ def main():
     if args.preflight_only:
         preflight()
         sys.exit(0)
+    if args.eval_seeds and args.suite != "v2":
+        parser.error("--seed requires --suite v2")
+    if args.eval_seeds and any(not 0 <= seed < 2**32 for seed in args.eval_seeds):
+        parser.error("Select unsigned 32-bit evaluation seeds")
     if args.eval_seeds and len(set(args.eval_seeds)) != len(args.eval_seeds):
         parser.error("Select distinct evaluation seeds")
     if args.offline and args.suite != "v2":
