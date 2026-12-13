@@ -1,0 +1,18 @@
+{
+  "legacy_tasks": 133,
+  "excluded_overlap": {},
+  "protected": 606,
+  "counts": {
+    "legacy/clean": 133,
+    "legacy/sparse": 133,
+    "legacy/stale": 133,
+    "generated/clean": 52,
+    "generated/sparse": 37,
+    "generated/stale": 52
+  },
+  "checker": "Cross-split contamination pairs: 0 (train=540, eval=24, honeypot=18)",
+  "baseten_verified": 540,
+  "baseten_elapsed_s": 243.90045483398717,
+  "stale_negative_assertions": 185,
+  "pool_sha256": "8dd34929e4813efc320e5e0947d8bc22e033cbd368e9281ec6d5ff79e3f22834"
+}

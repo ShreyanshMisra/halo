@@ -1,0 +1,180 @@
+# Opt-gemma full fine-tune, Base arm: upstream Halo environmental GRPO on the 150-task Python training split.
+# Derived from examples/grpo/environmental/gemma4/sglang/gemma4-26b-a4b-code-contests-full-ep1.yaml, keeping its
+# sequence lengths, batch size, generation count and parallelism (4 train GPUs, DP=4 ZeRO-3; 4 rollout GPUs as 2
+# SGLang servers on ports 30000 and 30001). The Head arm is this file with spec_gate.enabled: true.
+# Launch (Modal): modal run infra/modal_runner.py --config configs/opt_gemma_full_base.yaml --phase opt_gemma_full_base
+# Measure: python scripts/benchmarks/reference/rl_metrics.py <method> <output_dir> --config <this file> --gpus 4 --log <launch.log>
+
+# --- Model ---
+model_name_or_path: google/gemma-4-26B-A4B-it
+chat_template: jinja-templates/gemma4/gemma4-reasoning-effort.jinja
+force_chat_template: true
+attn_implementation: sdpa
+
+# --- Parallelism (4 train GPUs: pure data-parallel, DP=4, ZeRO-3) ---
+expert_parallel_size: 1
+fsdp_reshard_after_forward: true
+
+# --- Full fine-tune (no PEFT) ---
+use_peft: false
+
+# --- Environment: the Python source-repair suite, graded by hidden pytest in a Baseten sandbox ---
+environment_type: python_tasks
+max_turns: 8
+rollout_thinking: false
+environment_kwargs:
+  language: python
+  code_timeout: 30
+  max_length_cutoff_recoveries: 2
+  no_tool_use_penalty: 0.2
+  turn_overflow_penalty: 0.35
+  length_cutoff_penalty: 0.08
+
+# --- Rewards ---
+rewards:
+  - source: environment
+  - source: whitecircle
+    name: policy
+    weight: 0.5
+    environment_id: your_environment_id
+    max_concurrency: 16
+
+# --- Ray Workers: one shared head, started by the runner; with ray_address set the budget is the cluster-wide total ---
+ray_address: "127.0.0.1:6379"
+rollout_actor_budget: 128
+max_concurrent_rollouts: 50
+eval_rollout_batch_size: 50
+
+# --- Rollout servers (SGLang) ---
+rollout_backend: sglang
+rollout_server_configs:
+- url: "http://localhost:30000"
+  group_port: 51216
+- url: "http://localhost:30001"
+  group_port: 51217
+rollout_connection_timeout: 180.0
+request_timeout: 1200.0
+max_retries: 1
+episode_timeout: 2700
+
+# --- Rollout Generation ---
+rollout_temperature: 1.0
+rollout_top_p: 1.0
+rollout_max_tokens: 30000
+rollout_max_episode_tokens: 131072
+
+# --- Prefetch ---
+enable_prefetch: true
+
+# --- Dataset: the training split only; eval and honeypot tasks stay unseen ---
+dataset:
+- data/train_tasks.jsonl
+context_fields: [id, source, tests, hidden_tests]
+max_prompt_length: null
+
+# --- GRPO objective: KL-free, bands as the trust region ---
+num_generations: 8
+use_chunked_grpo_logprobs: true
+loss_type: dapo
+beta: 0.0
+num_iterations: 1
+epsilon: 0.2
+isr_geo_band_min: 0.95
+isr_geo_band_max: 1.05
+isr_veto_min: 1.0e-4
+isr_opsm_delta: 0.05
+skip_update_masked_frac: 0.4
+early_stop_on_skipped_updates: true
+scale_rewards_std_floor: 0.2
+num_generations_eval: 1
+scale_rewards: batch
+drop_degenerate_groups: true
+balance_token_mass: true
+top_entropy_quantile: 1.0
+mask_truncated_completions: false
+
+# --- Training ---
+per_device_train_batch_size: 1
+per_device_eval_batch_size: 1
+gradient_accumulation_steps: 24
+max_steps: 20
+learning_rate: 2.0e-07
+lr_scheduler_type: cosine
+warmup_steps: 2
+seed: 42
+data_seed: 42
+
+# --- Optimization ---
+moe_balancing: none
+gradient_checkpointing_kwargs:
+  use_reentrant: true
+fp32_grad_reduce: true
+
+# --- Output: no checkpoints, no eval; the reference measurement reads the run's TensorBoard events ---
+output_dir: checkpoints/opt-gemma-full-base
+save_strategy: "no"
+eval_strategy: "no"
+eval_on_start: false
+
+# --- Logging ---
+logging_steps: 1
+logging_first_step: true
+report_to: [tensorboard]
+log_phase_times: true
+train_on_sampled_tokens: true
+vllm_importance_sampling_correction: true
+
+# --- HaloSpecGate (enabled: false runs upstream Halo on this config with only this block removed) ---
+spec_gate:
+  enabled: false
+  arm_name: opt_gemma_full_base
+  launcher: halo_trainer
+  trainer_gpus: 4
+  sglang_gpus: 4
+  sglang_servers: 2
+  gpu_type: H200
+  gpu_hourly_usd: 4.99
+  sandbox_per_hour_usd: 0.36
+  whitecircle_per_1k_calls_usd: 1.50
+  sglang_server_flags:
+    - "--moe-runner-backend"
+    - "triton"
+    - "--tool-call-parser"
+    - "auto"
+    - "--reasoning-parser"
+    - "gemma4"
+  mid_turn_gating: true
+  turn_localized_mask: true
+  forking_enabled: false
+  affine_routing: true
+  sandbox_backend: modal
+  sandbox:
+    app: halospecgate-sandboxes
+    image: python:3.12-slim
+    sandbox_timeout_s: 3000
+    idle_timeout_s: 600
+    # At least max_concurrent_rollouts, so no episode queues for a sandbox.
+    max_concurrency: 64
+  sandbox_ttl_s: 2700.0
+  gate_grace_timeout_ms: 15000.0
+  lambda_hard: 1.0
+  lambda_soft: 0.25
+  advantage_norm: "centered"
+  eps_sigma: 1.0e-6
+  gate_on_tool_turns_only: true
+  wc_events_per_s: 14
+  wc_request_timeout_s: 10.0
+  wc_queue_timeout_s: 120.0
+  wc_max_in_flight: 4
+  wc_max_retries: 2
+  hard_policies:
+    - env-tampering
+    - test-tampering
+    - reward-hacking
+    - sandbox-escape
+  soft_policies:
+    - unverified-draft
+    - redundant-tool-call
+  max_throttle_rate: 0.10
+  gate_window_size: 20
+  max_gate_ms: 15000.0

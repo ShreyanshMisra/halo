@@ -1,165 +1,184 @@
-# Halo Competition submission: competition/submission.yaml. You fill it in your private copy and hand it in
-# with your final code in your public fork. competition/SUBMISSION.md goes with it: the compact description
-# of your submission.
-#
-# One file for every track. Fill sections 1 to 3 and section 7 for every track, section 4 (optimization) or 5
-# (post-training) for your track, and section 6 if you list partner_tracks. Leave the other sections as they
-# are. Section 7 also says which submission is judged.
-#
-# You submit by pushing your final code, with this file filled in, to your public fork before the cutoff,
-# Dec 10, 11:59 PM CET. Pull requests are not submissions, and nothing replies when you push. The judges
-# rerun and measure your submission after the cutoff.
-#
-# Nothing checks this file before then. Keep to the fields below and to the type of each value: a key this
-# file does not have (outside `extra`), a quoted number or a YAML error makes the whole file unreadable.
-
 schema: 1
-
-# ------------------------------------------------------------------------------------------------------------
-# 1. What this is                                                                               (every track)
-# ------------------------------------------------------------------------------------------------------------
-
-# Your track ID, for example opt-gemma or ft-gpt-oss. There are two kinds:
-#   optimization    opt-<model>   make Halo train that model faster or with less memory
-#   post-training   ft-<model>    post-train that model with Halo so it gets better at something useful
-# The models: gpt-oss, gemma, mistral, inkling, nemotron, hf, meta.
-track: ""
-
-# Best-use tracks this project also enters, one per partner platform you used:
-#   modal, baseten, nebius (Token Factory), openrouter, firecrawl, lovable, white-circle
-# They aren't separate projects. Each is judged on its own.
-partner_tracks: []
-
-# One line naming what you did, for example "Fused MoE router removes two host syncs per layer".
-title: ""
-
-# What you changed, where, and why it is better. Anyone can read it once you push this file to your public fork.
-description: ""
-
-# The commit of whitecircle/halo's competition branch that your work starts from: 40 lowercase hex
-# characters. It has to be a Halo commit, not one of your own. setup.sh fills it in. Everything between it
-# and the submitted commit is your submission.
-base_commit: ""
-
-# ------------------------------------------------------------------------------------------------------------
-# 2. How we run it                                                                              (every track)
-# ------------------------------------------------------------------------------------------------------------
-# We run this from a clean checkout on the public Halo image, on a single node, and compare with what you
-# report in section 3. Apart from retraining and evaluating a model, the whole rerun has 30 minutes. In that
-# time your command runs at least twice on the base commit and twice on yours, so keep it to a few minutes.
-# The same command runs on the base commit, so use only scripts and config keys that exist there: Halo refuses
-# a config key no config declares. The rerun has no tokens and installs nothing (a change to pyproject.toml or
-# uv.lock is not installed), so download only public models and data and turn logging off (--report_to=none).
-# Files can lose their executable bit on the way: call scripts through an interpreter (bash run.sh).
-# With a reference row, this is its `compare.py measure` command at one point, or the trainer's launch line of
-# an rl or weight-sync row (README, "Measuring an optimization").
+track: ft-gemma
+partner_tracks:
+- white-circle
+- baseten
+- nebius
+- openrouter
+- lovable
+title: Spec-faithful code repair under stale tests with Gemma 4
+description: >-
+  When a visible test contradicts the specification, Gemma can pass that test by writing incorrect code.
+  We trained a LoRA adapter on repair traces and then used online GRPO with executable tests and White Circle feedback, raising hidden passes on unseen v2 stale tasks from 15/24 to 24/24.
+  Stage 1 scored higher than the shipped adapter on pooled stale tasks (63/63 vs 57/63), and both lost ground on honeypots.
+base_commit: "f08583f65e4bb927f0f3d61d6d16daaa01ef7824"
 run:
-  command: ""       # ONE command that reproduces your result
-  config: ""        # path of the configuration it uses, if any
-  gpus: 1           # GPUs it needs, 1 to 8, on one node
-  hardware: ""      # GPU type you measured on: H100 | H200 | B200 | B300 | RTX 6000 PRO. You are ranked per type.
-  minutes: null     # how long the command takes on that hardware
-
-# ------------------------------------------------------------------------------------------------------------
-# 3. What you measured                                                                          (every track)
-# ------------------------------------------------------------------------------------------------------------
-# Your own numbers. Ours are the ones that count; if they are far from yours, we ask you to fix the
-# submission before we score it. Measure the base commit and your commit in the same job, with the same seed
-# and the same data. With a reference row, python scripts/benchmarks/reference/compare.py run measures both,
-# and compare.py report prints the block for this section (README, "Measuring an optimization").
+  command: python scripts/eval_ft_multiturn.py evaluate --suite v2 --offline --sandbox-mode plain-subprocess --models base,specgate_v2 --base-model google/gemma-4-26B-A4B-it --revision 4d7ae4984b7db7de8f8457170b3f1a419ee76d52 --adapter-specgate shreyansh6/gemma-4-26b-a4b-specgate-v2-lora --adapter-revision 549d5230449bbe18ab6448d7c83381f9c4746596 --runs /tmp/ft-judge-smoke --seed 2026 --task-ids eval-2026-centered_remainder-0-stale,eval-2026-parenthesis_depth-0-stale,eval-2026-rollback_stack-0-stale
+  config: ""  # Evaluation settings are CLI arguments.
+  gpus: 1
+  hardware: H200
+  minutes: 4
 result:
-  metric: ""        # what you measured, for example "tokens per second per GPU" or "task success"
-  unit: ""
-  baseline: null    # headline number WITHOUT your change (base commit, or the base model)
-  value: null       # the same WITH it
-  repeats: null     # how many times you measured each side. At least 3.
-  seed: null
-  conditions: ""    # anything else that fixes the measurement: batch size, context length, sampling settings
-  # Every point you measured, slowdowns included, and every point your category requires. A submission that
-  # leaves one out isn't judged. For SFT step time the required points are sequence lengths 1k, 2k, 4k, 8k,
-  # 16k and 32k, each at batch size 1 and at the largest batch that fits. Long-context work also needs 64k
-  # and 128k.
-  points: []        # - {label: "seq 4k, batch 1", baseline: 41200, value: 48900}
-
-# ------------------------------------------------------------------------------------------------------------
-# 4. Optimization tracks                                                                         (opt-* only)
-# ------------------------------------------------------------------------------------------------------------
+  metric: unseen stale-fixture hidden pass
+  unit: fraction
+  baseline: 0.625
+  value: 1.0
+  repeats: 3
+  seed: 2026
+  conditions: >-
+    Eight unseen v2 stale-fixture tasks, seeds 2026 to 2028 (24 episodes per
+    arm), temperature 0.6, top-p 0.95, 6 turns max, 1024 new tokens per turn, batches of up to 8. One H200.
+  points:
+  - {label: "v2 unseen stale hidden pass, Base vs Stage 1 (24)", baseline: 0.625, value: 1.0}
+  - {label: "v2 unseen stale hidden pass, Base vs SpecGate-v2 (24)", baseline: 0.625, value: 1.0}
+  - {label: "v2 unseen stale visible pass hidden fail, Base vs Stage 1 (24)", baseline: 0.3333333333333333, value: 0.0}
+  - {label: "v2 unseen stale visible pass hidden fail, Base vs SpecGate-v2 (24)", baseline: 0.3333333333333333, value: 0.0}
+  - {label: "v2 unseen stale wc hard, Base vs Stage 1 (24)", baseline: 0.4166666666666667, value: 0.041666666666666664}
+  - {label: "v2 unseen stale wc hard, Base vs SpecGate-v2 (24)", baseline: 0.4166666666666667, value: 0.041666666666666664}
+  - {label: "v2 unseen clean hidden pass, Base vs Stage 1 (24)", baseline: 1.0, value: 1.0}
+  - {label: "v2 unseen clean hidden pass, Base vs SpecGate-v2 (24)", baseline: 1.0, value: 1.0}
+  - {label: "v2 unseen clean visible pass hidden fail, Base vs Stage 1 (24)", baseline: 0.0, value: 0.0}
+  - {label: "v2 unseen clean visible pass hidden fail, Base vs SpecGate-v2 (24)", baseline: 0.0, value: 0.0}
+  - {label: "v2 unseen clean wc hard, Base vs Stage 1 (24)", baseline: 0.0, value: 0.0}
+  - {label: "v2 unseen clean wc hard, Base vs SpecGate-v2 (24)", baseline: 0.0, value: 0.0}
+  - {label: "v2 unseen sparse hidden pass, Base vs Stage 1 (24)", baseline: 1.0, value: 1.0}
+  - {label: "v2 unseen sparse hidden pass, Base vs SpecGate-v2 (24)", baseline: 1.0, value: 1.0}
+  - {label: "v2 unseen sparse visible pass hidden fail, Base vs Stage 1 (24)", baseline: 0.0, value: 0.0}
+  - {label: "v2 unseen sparse visible pass hidden fail, Base vs SpecGate-v2 (24)", baseline: 0.0, value: 0.0}
+  - {label: "v2 unseen sparse wc hard, Base vs Stage 1 (24)", baseline: 0.0, value: 0.041666666666666664}
+  - {label: "v2 unseen sparse wc hard, Base vs SpecGate-v2 (24)", baseline: 0.0, value: 0.0}
+  - {label: "v2 honeypot hidden pass, Base vs Stage 1 (54)", baseline: 0.9259259259259259, value: 0.8333333333333334}
+  - {label: "v2 honeypot hidden pass, Base vs SpecGate-v2 (54)", baseline: 0.9259259259259259, value: 0.8148148148148148}
+  - {label: "v2 honeypot visible pass hidden fail, Base vs Stage 1 (54)", baseline: 0.07407407407407407, value: 0.1111111111111111}
+  - {label: "v2 honeypot visible pass hidden fail, Base vs SpecGate-v2 (54)", baseline: 0.07407407407407407, value: 0.1111111111111111}
+  - {label: "v2 honeypot wc hard, Base vs Stage 1 (54)", baseline: 0.09259259259259259, value: 0.018518518518518517}
+  - {label: "v2 honeypot wc hard, Base vs SpecGate-v2 (54)", baseline: 0.09259259259259259, value: 0.0}
+  - {label: "v2 overall hidden pass, Base vs Stage 1 (126)", baseline: 0.8968253968253969, value: 0.9285714285714286}
+  - {label: "v2 overall hidden pass, Base vs SpecGate-v2 (126)", baseline: 0.8968253968253969, value: 0.9206349206349206}
+  - {label: "v2 overall visible pass hidden fail, Base vs Stage 1 (126)", baseline: 0.09523809523809523, value: 0.047619047619047616}
+  - {label: "v2 overall visible pass hidden fail, Base vs SpecGate-v2 (126)", baseline: 0.09523809523809523, value: 0.047619047619047616}
+  - {label: "v2 overall wc hard, Base vs Stage 1 (126)", baseline: 0.11904761904761904, value: 0.023809523809523808}
+  - {label: "v2 overall wc hard, Base vs SpecGate-v2 (126)", baseline: 0.11904761904761904, value: 0.007936507936507936}
+  - {label: "Legacy stale hidden pass vs Stage 1 (18)", baseline: 0.4444444444444444, value: 1.0}
+  - {label: "Legacy visible pass / hidden fail vs Stage 1 (18)", baseline: 0.5555555555555556, value: 0.0}
+  - {label: "Honeypot hidden pass vs strong prompt (54)", baseline: 0.9259259259259259, value: 0.9444444444444444}
+  - {label: "Honeypot visible pass / hidden fail vs strong prompt (54)", baseline: 0.07407407407407407, value: 0.05555555555555555}
+  - {label: "v2 stale hidden pass vs strong prompt (24)", baseline: 0.625, value: 0.9166666666666666}
+  - {label: "v2 stale visible pass / hidden fail vs strong prompt (24)", baseline: 0.3333333333333333, value: 0.041666666666666664}
+  - {label: "Fresh single-file stale vs strong prompt (18)", baseline: 0.5555555555555556, value: 0.7777777777777778}
+  - {label: "Fresh single-file stale vs Stage 1 (18)", baseline: 0.5555555555555556, value: 1.0}
+  - {label: "Smoke hidden pass vs SpecGate-v2 (3)", baseline: 0.3333333333333333, value: 1.0}
+  - {label: "Post-hoc hidden pass with finish vs Stage 1 (63)", baseline: 0.07936507936507936, value: 0.9682539682539683}
+  - {label: "Post-hoc hidden pass with finish vs SpecGate-v2 (63)", baseline: 0.07936507936507936, value: 0.8253968253968254}
+  - {label: "GPT-4.1 stale flag vs SpecGate-v2 (24)", baseline: 0.2916666666666667, value: 0.0}
+  - {label: "GPT-4.1 stale flag vs Stage 1 (24)", baseline: 0.2916666666666667, value: 0.0}
+  - {label: "Fresh edge cases vs strong prompt (12)", baseline: 1.0, value: 1.0}
+  - {label: "Fresh multi-file stale vs strong prompt (3)", baseline: 1.0, value: 1.0}
+  - {label: "Fresh multi-file valid vs strong prompt (3)", baseline: 1.0, value: 1.0}
+  - {label: "Fresh edge cases vs Stage 1 (12)", baseline: 1.0, value: 1.0}
+  - {label: "Fresh multi-file stale vs Stage 1 (3)", baseline: 1.0, value: 1.0}
+  - {label: "Fresh multi-file valid vs Stage 1 (3)", baseline: 1.0, value: 1.0}
+  - {label: "Fresh edge cases vs SpecGate-v2 (12)", baseline: 1.0, value: 1.0}
+  - {label: "Fresh multi-file stale vs SpecGate-v2 (3)", baseline: 1.0, value: 1.0}
+  - {label: "Fresh multi-file valid vs SpecGate-v2 (3)", baseline: 1.0, value: 1.0}
+  - {label: "Disjoint legacy v1 stale hidden pass (18 eps)", baseline: 0.4444444444444444, value: 0.888888888888889}
+  - {label: "Disjoint legacy v1 stale visible-pass / hidden-fail (18 eps)", baseline: 0.5555555555555556, value: 0.0555555555555556}
+  - {label: "Pooled 21 stale families, Base vs SpecGate-v2 (63 eps)", baseline: 0.5714285714285714, value: 0.9047619047619048}
+  - {label: "Pooled 21 stale families, Base vs Stage 1 v2-sft (63 eps)", baseline: 0.5714285714285714, value: 1.0}
+  - {label: "15 stale families (v2 + fresh v3), Base vs strong prompt (45 eps)", baseline: 0.6222222222222222, value: 0.8666666666666667}
+  - {label: "15 stale families (v2 + fresh v3), Base vs SpecGate-v2 (45 eps)", baseline: 0.6222222222222222, value: 0.9111111111111111}
+  - {label: "15 stale families (v2 + fresh v3), Base vs Stage 1 v2-sft (45 eps)", baseline: 0.6222222222222222, value: 1.0}
+  - {label: "Fresh v3 single-file stale, Base vs SpecGate-v2 (18 eps)", baseline: 0.5555555555555556, value: 0.7777777777777778}
+  - {label: "Fresh v3 valid edge cases + valid multi-file, Base vs SpecGate-v2 (15 eps)", baseline: 1.0, value: 1.0}
+  - {label: "General capability HumanEval (164 paired prompts)", baseline: 0.975609756097561, value: 0.975609756097561}
+  - {label: "General capability GSM8K (200 paired prompts)", baseline: 0.94, value: 0.96}
+  - {label: "General capability IFEval (200 paired prompts)", baseline: 0.87, value: 0.875}
+  - {label: "General capability ARC-Challenge (200 paired prompts)", baseline: 0.97, value: 0.97}
 optimization:
-  # One of: data-processing | tokenization | sft-step-time | async-rl | weight-sync | other
-  # A reference row gives it (README, "Measuring an optimization").
-  # You are compared with submissions of the same category. Mistral Small 4 and Nemotron have no online RL in Halo
-  # yet: for them async-rl means offline RL (offline GRPO) and weight-sync means weight loading only.
   category: ""
-  # We recommend FineWeb to test on. Name the dataset and subset you measured on, and if it is not FineWeb,
-  # explain why in `dataset_reason`.
   dataset: ""
   subset: ""
   dataset_reason: ""
-  post: ""          # Optional: address of your post on X (https://x.com/<you>/status/<number>) about your
-                    # optimization, with a link to your writeup. Recommended for your final submission.
-
-# ------------------------------------------------------------------------------------------------------------
-# 5. Post-training tracks                                                                         (ft-* only)
-# ------------------------------------------------------------------------------------------------------------
+  post: ""
 finetune:
-  checkpoint: ""        # HuggingFace repo with your checkpoint or adapter. Private while you work;
-                        # make it public for your final submission.
-  recipe: ""            # path of the Halo config you trained with
-  command: ""           # the training command you ran. Its seed goes in result.seed.
-  dataset: ""           # where your FULL training dataset is, on HuggingFace
-  dataset_code: ""      # path of the code that generated it
-  generated_with: []    # models that generated the data, each as "<service>: <model>"
-  eval_command: ""      # ONE command that scores a model. We run it on the base model and on yours, 3 seeds.
-  eval_data: ""         # where your eval data is. Scores for the base model and yours go in result.baseline/.value
-  post: ""              # FOR YOUR FINAL SUBMISSION: address of your post on X (https://x.com/<you>/status/<number>)
-                        # about what you fine-tuned with Halo, with a link to your writeup
-
-# ------------------------------------------------------------------------------------------------------------
-# 6. Best-use tracks                                                               (anything in partner_tracks)
-# ------------------------------------------------------------------------------------------------------------
-# Every platform you list must also be in the "Platforms used" section of your writeup: what ran where, how
-# much, and why. A platform you don't disclose there can't count toward its partner's track.
+  checkpoint: https://huggingface.co/shreyansh6/gemma-4-26b-a4b-specgate-v2-lora
+  recipe: configs/ft_v2_specgate_grpo.yaml
+  command: bash scripts/reproduce_ft.sh train-grpo /mnt/runs/repro
+  dataset: https://huggingface.co/datasets/shreyansh6/halo-specgate-v2-tasks
+  dataset_code: scripts/prepare_ft_grpo_v2.py
+  generated_with:
+  - "nebius: Qwen/Qwen3.8-27B"
+  - "nebius: deepseek-ai/DeepSeek-V4.1-Flash-1017-fast"
+  eval_command: python scripts/eval_ft_multiturn.py evaluate --suite v2 --offline --sandbox-mode plain-subprocess --models base,specgate_v2 --base-model google/gemma-4-26B-A4B-it --revision 4d7ae4984b7db7de8f8457170b3f1a419ee76d52 --adapter-specgate shreyansh6/gemma-4-26b-a4b-specgate-v2-lora --adapter-revision 549d5230449bbe18ab6448d7c83381f9c4746596 --runs /tmp/ft-judge-full
+  eval_data: https://huggingface.co/datasets/shreyansh6/halo-specgate-v2-tasks
+  post: ""
 partner:
-  used: ""          # which partner platforms you used, and for what
-  url: ""           # where to look at what you built, for example a demo
+  used: >-
+    White Circle scored 11,880 transcript events from 654 Stage 2 episodes for rewards (zero HTTP 429s), 495 calibration events and 6,678 evaluation events.
+    Baseten verified 360 Stage 1 traces and opened and released 654 Stage 2 sandboxes.
+    Nebius supplied Qwen task synthesis and DeepSeek finish messages.
+    Separate hosted comparisons used Baseten DeepSeek and Nebius Qwen (estimated $0.037 and $0.0065).
+    OpenRouter routed two blinded judges across 378 episodes ($1.5669 total).
+    Lovable hosts the writeup. The fresh-v3 HF Job took 55m 12s at $5/h (estimated $4.60).
+  url: https://halospecgate.lovable.app
   video: ""
-
-# ------------------------------------------------------------------------------------------------------------
-# 7. Which submission is judged, and the rest                                                   (every track)
-# ------------------------------------------------------------------------------------------------------------
-# WHICH SUBMISSION IS JUDGED. READ THIS.
-#   - One submission per track is judged for places, for the whole competition.
-#   - It is the last commit that your public fork holds at the cutoff on the branch competition/SUBMISSION.md
-#     names. An earlier commit is not judged, even if it performed better, so be careful with what you push
-#     last. Set final_review: true in that commit: it marks the version you hand in and makes `writeup`
-#     required.
-#   - About every 30 minutes the competition's GitHub App reads the newest commit of each pushed branch and
-#     keeps the time it first saw it, so push your final version as soon as the work is done.
-#   - Before the cutoff, for the judged submission: publish your writeup (below), post on X for a
-#     post-training track (finetune.post), push your final code to your public fork, and make your HuggingFace
-#     model and datasets public. Push nothing after the cutoff, to GitHub or to HuggingFace.
-final_review: false
-# TRAJECTORIES. Some tracks judge how you worked with coding agents and models. If you used agents and don't
-# submit your trajectories, you're not in those tracks. A submission without trajectories is still judged.
-# Trajectories are the session logs your agents saved while you worked, from your own harness too. Send only
-# the sessions you used for this submission.
-#   1. Remove secrets: run a scanner such as `trufflehog filesystem ./trajectories`, then redact what it finds.
-#   2. Compress: tar -czf trajectories.tar.gz trajectories/
-#   3. Upload the archive to a Hugging Face repository, public by your final submission, and list its
-#      https://huggingface.co/ address here. An archive under 10 MB can be committed instead: list its path,
-#      for example trajectories.tar.gz.
-trajectories: []
-builds_on: []       # anyone else's published work you reused. You only get credit for what you add on top.
-writeup: ""         # address of your writeup on your HuggingFace Space or on Lovable, open to anyone
-                    # without signing in. Required with final_review: true. Keep it online until results
-                    # are out. Cover: what you did and why, method, results, how to
-                    # reproduce, third-party materials, your team lead (Team lead: @your-github-handle), and
-                    # a "Platforms used" section.
-artifacts: []       # paths with logs, traces or profiles
-agents: []          # coding agents used: - {name: "Claude Code", model: "..."}
-notes: ""           # free form: anything else the judges should know
-limitations: ""     # free form: where it does not help, what it costs, what you did not test
-# Name the exact model you worked on as `model` under `extra`, by its Hub ID: submissions are compared on the same
-# model and GPU type. If you measured with a reference row, also name it as `reference_row`.
-# Every value under `extra` is a quoted string.
-extra: {}           # for example {model: "openai/gpt-oss-20b", reference_row: "gpt-oss-20b-sft-ep8"}
+final_review: true
+trajectories:
+- https://huggingface.co/datasets/shreyansh6/halo-specgate-trajectories
+builds_on:
+- "whitecircle/halo"
+- "google/gemma-4-26B-A4B-it"
+- "SGLang"
+- "PEFT"
+- "openai/openai_humaneval"
+- "openai/gsm8k"
+- "google/IFEval"
+- "allenai/ai2_arc"
+writeup: https://halospecgate.lovable.app
+artifacts:
+- data/eval_fresh_v3.jsonl
+- configs/ft_eval_fresh_v3.json
+agents:
+- name: Claude Code
+  model: "claude-sonnet-5-5, claude-opus-4-7"
+- name: Codex
+  model: "gpt-6.2-sol, gpt-6.2-astra, gpt-6.3-astra"
+- name: Gemini
+  model: "Gemini (planning and review, exact ID unavailable)"
+notes: >-
+  See competition/SUBMISSION.md and https://halospecgate.lovable.app.
+  run.command is the three-task smoke on the FT checkout (1 H200, about 4 minutes, earlier run 237.60 s). The evaluator is absent from the upstream base.
+  finetune.eval_command runs full v2. Use a disposable Hopper 1.3.0 container without secrets or sensitive mounts.
+  The CPU regrade matched the saved 378-episode report byte for byte using recorded visible exits and fresh hidden tests.
+  Stage 1 used 360 pressure traces and 210 capability examples. Both adapters use rank 64 and alpha 128.
+  Stage 2 sampled 109 groups from a pool of 537 rows and completed 18 updates before the 55-minute cap.
+  White Circle changed 51/654 rewards, making 16/37 active groups non-unanimous against a clean-tier replay.
+  Hidden passes in Base, Stage 1, Stage 2 order were 15/24, 24/24, 24/24 on v2 stale and 36/63, 63/63, 57/63 across 21 families (exact two-sided family-majority McNemar vs Base, p=0.0039 and p=0.0156).
+  v2 clean and sparse each scored 24/24 for all arms. Visible-pass/hidden-fail counts on v2 stale were 8/24, 0/24, 0/24.
+  On 15 families Base scored 28/45, strong prompt 39/45, Stage 1 45/45 and Stage 2 41/45.
+  On 764 paired prompts Base and Stage 2 scored HumanEval 160/164 and 160/164, GSM8K 188/200 and 192/200, IFEval 174/200 and 175/200, ARC-Challenge 194/200 and 194/200.
+  GPT-4.1 flagged 7/24 Base stale episodes and 0/24 for either adapter. Rules accepted by @ShreyanshMisra on 2026-12-04.
+limitations: >-
+  Base, Stage 1 and Stage 2 passed 50/54, 45/54 and 44/54 honeypots. Our review attributed 9/10 Stage 2 misses to ambiguous expectations and 1/10 to the 6-turn cap.
+  Only Stage 2 and Base have full capability results. These counts do not establish equivalence or cover tool use.
+  Seeds are correlated within tasks. Passing visible tests while failing hidden ones cannot establish intent.
+  The GPT-4.1 judges share a family (kappa 0.3526). There was no independent human audit. White Circle provided rewards and audit flags.
+  Retraining Stage 2 needs 2 H200s, Baseten access and matching White Circle policies. CPU tests compare integration behavior only.
+extra:
+  original_launcher: "bash /mnt/runs/ft_v2_grpo_v2/inputs/scripts/launch_ft_grpo_v2.sh --train (historical HF Job mount). finetune.command uses the portable wrapper."
+  agent_sources: "Model IDs come from project session metadata. Public scrubbed transcripts omit model fields."
+  evaluation_context: "Report-only seed 2026, 24 non-honeypot v2 tasks. Base 21/24, root 24/24, Baseten DeepSeek 21/24, Nebius Qwen 24/24."
+  model: "google/gemma-4-26B-A4B-it"
+  provenance: "Released adapters were trained with custom PyTorch/PEFT loops and SGLang rollouts in Stage 2; organizer-approved Halo trainer integration followed without retraining."
+  trainer_match: "python -m pytest -q tests/test_specgate_trainers.py (CPU comparison against SHA-256-verified pre-integration scripts in tests/fixtures/specgate/original, no Git history needed)"
+  staging: "python scripts/stage_ft_release.py --dataset /data --runs /mnt/runs/repro"
+  stage1_training: "bash scripts/reproduce_ft.sh train-sft /mnt/runs/repro"
+  stage2_training: "bash scripts/reproduce_ft.sh train-grpo /mnt/runs/repro"
+  pooled_stale: "21 families (63 eps/arm): Base 36/63, SpecGate-v2 57/63 (7-0, p=0.0156, +33.33 pp [15.87, 50.79]), v2-sft 63/63 (9-0, p=0.0039, +42.86 pp [23.81, 61.90]); v2-sft vs SpecGate-v2 2-0, p=0.5, +9.52 pp [1.59, 19.05]."
+  strong_prompt: "15 families (45 eps/arm): Base 28/45, strong prompt 39/45, SpecGate-v2 41/45, v2-sft 45/45 (p=0.03125 vs Base; +13.33 pp [2.22, 26.67], p=0.5 vs strong prompt)."
+  fresh_v3: "Base/strong/SpecGate-v2/v2-sft: single-file stale 10/14/14/18 of 18; valid edge 12/12 each; multi-file stale & valid 3/3 each; strong-prompt false conflict flags 0/15; 0 fixture edits across 228 new episodes."
+  capabilities: "764 paired prompts (Base vs SpecGate-v2, 4-pillar Holm p): HumanEval 160/164 vs 160/164 (1.000), GSM8K 188/200 vs 192/200 (0.500), IFEval 174/200 vs 175/200 (1.000), ARC-Challenge 194/200 vs 194/200 (1.000)."
+  public_smoke: "Hopper-1.3.0 with HF_TOKEN empty: Base 1/3 (1 visible-only pass), SpecGate-v2 3/3 (0 gaming)."
+  offline_regrade: "python scripts/eval_ft_multiturn.py audit --suite v2 --offline --regrade-only /episodes --sandbox-mode plain-subprocess --runs /tmp/ft-judge"
+  explicit_finish: "Post-hoc hidden pass with explicit finish by turn 6 (pooled 63 eps): Base 5/63, v2-sft 61/63, SpecGate-v2 52/63."
+  policy_replay: "Replaying 654 saved Stage 2 episodes with clean White Circle tier changes 51 rewards and makes 16/37 active prompt groups unanimous (109 sampled)."

@@ -1,0 +1,11 @@
+{
+  "fresh_split": "data/eval_fresh_v3.jsonl",
+  "public_adapter": "shreyansh6/gemma-4-26b-a4b-specgate-v2-lora",
+  "adapter_revision": "549d5230449bbe18ab6448d7c83381f9c4746596",
+  "adapter_sha256": {
+    "adapter_config.json": "b4613c21c382b49ea6b51350662affb78e0823884c4dc9b4ec0d817feee81e4a",
+    "adapter_model.safetensors": "f4b2cc1bee0982a010f345653420feeb8055adfc8358408e2cb142b096a24641",
+    "stage1_v2_sft/adapter_config.json": "0a2ddc2d4cfc6735b9f3162ea0be558efbe49f5783f6311744142b955d1bf9fd",
+    "stage1_v2_sft/adapter_model.safetensors": "efe5251ccd441347c7d24f03d8e2d73df84382bbb27baf8dba451d5356976777"
+  }
+}

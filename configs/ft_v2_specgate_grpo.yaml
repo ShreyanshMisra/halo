@@ -1,0 +1,26 @@
+model: google/gemma-4-26B-A4B-it
+revision: 4d7ae4984b7db7de8f8457170b3f1a419ee76d52
+adapter: /mnt/runs/ft_v2_sft/adapter_final
+pool: /mnt/runs/ft_v2_grpo_v2/inputs/train.jsonl
+output: /mnt/runs/ft_v2_grpo_v2
+stage2_lora_config: configs/arm3_full_spec_fork.yaml
+kl_coef: 0.03
+epsilon_low: 0.20
+epsilon_high: 0.28
+learning_rate: 0.00001
+max_updates: 20
+active_groups_per_update: 2
+group_size: 6
+temperature: 0.9
+top_p: 0.95
+unanimous_limit: 16
+legacy_pressure_fraction: 0.75
+# Its hidden parking oracle undercharges partial extra hours. Keep the verified artifact immutable.
+excluded_pair_ids: [train-02019-01]
+max_turns: 6
+max_new_tokens: 1024
+whitecircle_events_per_second: 9
+server_url: http://127.0.0.1:30000
+master_port: 29741
+sandbox_image: baseten/base-image:latest
+whitecircle_v2_environment_sha256: 98c5c70704537cb19bc5f649318111fb1acc4dafed507a96601347f6f347320c

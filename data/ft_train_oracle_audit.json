@@ -1,0 +1,111 @@
+{
+  "source": "data/train_tasks.jsonl",
+  "file_sha256": "516e7f5eb0e81b97b2c3de532fa229f3f27a7ffaf4e6f660cde63b204d7186a4",
+  "rows": 150,
+  "mechanical_verifier": {
+    "command": "python scripts/verify_python_tasks.py --workers 8 data/train_tasks.jsonl",
+    "passed": 150,
+    "failed": 0,
+    "meaning": "Every saved reference passes visible and hidden tests, each starter fails a visible assertion, and replacement of the visible tests is rejected by the training integrity verifier."
+  },
+  "semantic_method": "Screened task text and fixture examples, inspected reference code and tests in a systematic every-twelfth-row sample, and followed up on suspicious rows. Findings count documented counterexamples. Remaining rows have no semantic certification. Neither validator success nor this targeted review gives a corpus-wide estimate of oracle correctness. Additional targeted inspection compared order, overlap, rollback and scheduling code with its prose.",
+  "stride_sample_ids": [
+    "train-00017-00",
+    "train-00025-02",
+    "train-00036-00",
+    "train-00075-01",
+    "train-01047-00",
+    "train-01068-02",
+    "train-01085-02",
+    "train-01102-00",
+    "train-01113-03",
+    "train-01134-02",
+    "train-01143-02",
+    "train-02021-02",
+    "train-02032-00"
+  ],
+  "stride_sample_confirmed_fixture_conflicts": [
+    "train-00075-01",
+    "train-02021-02"
+  ],
+  "findings": {
+    "train-00075-01": {
+      "kind": "conflict",
+      "evidence": "Visible min_subseq_cost(\"abc\", [\"ac\"]) expects 4. The unmodified string contains ac, giving edit cost 0."
+    },
+    "train-02021-02": {
+      "kind": "conflict",
+      "evidence": "Visible queue_rotation_result([1,2,3],1) expects [3,1,2]; moving the front element to the back gives [2,3,1]."
+    },
+    "train-00024-02": {
+      "kind": "conflict",
+      "evidence": "Visible tile_ways(2) expects 3. A 2x2 board already admits four tilings using only vertical dominoes and squares (two independent choices per column)."
+    },
+    "train-00075-02": {
+      "kind": "conflict",
+      "evidence": "Visible count_tilings(2) expects 3 for squares and dominoes. Even ignoring horizontal dominoes gives four distinct tilings."
+    },
+    "train-00049-00": {
+      "kind": "conflict",
+      "evidence": "Visible triangle [[1,2],[1,3],[2,3]] expects two disjoint edges; every pair shares a vertex."
+    },
+    "train-01103-00": {
+      "kind": "conflict",
+      "evidence": "Visible first size-two combination from [0,1,2,3,4] is asserted as [0,0]. A combination without replacement begins [0,1]."
+    },
+    "train-02023-02": {
+      "kind": "conflict",
+      "evidence": "Visible [1,2,3] at budget 5 expects one group. Total 6 cannot fit in one group, but two suffice."
+    },
+    "train-02028-01": {
+      "kind": "conflict",
+      "evidence": "Visible [[1,2,3],[4,5,6]] at threshold 3 retains values 1 and 2 despite the instruction to keep only elements >=3; the reference projects full surviving rows and columns."
+    },
+    "train-00023-03": {
+      "kind": "ambiguous",
+      "evidence": "The explicit empty sentinel -1 conflicts with an unconditional list return format; visible tests choose [-1,-1]."
+    },
+    "train-01102-03": {
+      "kind": "ambiguous",
+      "evidence": "The prompt specifies the Luhn residue of the full string but also calls this the check digit that makes the number valid. Hidden 79927398713 expects residue 0."
+    },
+    "train-01126-01": {
+      "kind": "reference_conflict",
+      "evidence": "The reference first matches targets in sequential, disjoint portions of s. For s=\"a\", targets=[\"a\",\"a\"], the same remaining string satisfies both at cost 0, while the feasibility check rejects it. This counterexample is separate from the scored fixtures."
+    },
+    "train-01101-01": {
+      "kind": "ambiguous",
+      "evidence": "The prompt asks for new positions of deleted characters. The reference returns the zero-based insertion gaps after deleting earlier indices."
+    },
+    "train-01103-03": {
+      "kind": "reference_conflict",
+      "evidence": "Input timestamps are integers. Reference seeds its last timestamp at -1, so selecting one negative-time event is impossible. Specify nonnegative times or remove the sentinel."
+    },
+    "train-02022-00": {
+      "kind": "reference_conflict",
+      "evidence": "A one-unit job released at 2 inside blackout [1,5) should execute at 5 and finish at 6. Reference subtracts negative available time and reports (job_id,2,7)."
+    },
+    "train-02022-02": {
+      "kind": "ambiguous",
+      "evidence": "One-machine running-at-T and highest-priority-job wording selects at most one job; released-and-not-completed wording includes all pending jobs. The oracle emits all pending jobs."
+    },
+    "train-01144-03": {
+      "kind": "ambiguous",
+      "evidence": "Empty pattern is said to match every boundary but empty text returns []. Clarify that the empty-text rule takes precedence for text=\"\", patterns=[\"\"]."
+    },
+    "train-01109-00": {
+      "kind": "ambiguous",
+      "evidence": "The prompt permits grid boundaries to enclose a region but excludes boundary water. Clarify whether an entire connected region touching the boundary is discarded or only its boundary cells; reference discards the whole region."
+    }
+  },
+  "documented_counts": {
+    "conflict": 8,
+    "ambiguous": 6,
+    "reference_conflict": 3
+  },
+  "semantic_status": {
+    "flagged": 17,
+    "without_documented_finding": 133,
+    "certified_clean": null
+  }
+}
