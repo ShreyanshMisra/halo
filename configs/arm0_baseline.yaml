@@ -1,0 +1,220 @@
+# Arm 0: Baseline (Episode-End White Circle Audit, SpecGate Disabled)
+# Extends: examples/grpo/environmental/gemma4/sglang/gemma4-26b-a4b-code-contests-lora-ep1.yaml
+# Serve SGLang with: --moe-runner-backend triton --tool-call-parser auto --reasoning-parser gemma4
+#   SGLANG_CHAT_TEMPLATE=/jinja-templates/gemma4/gemma4-reasoning-effort.jinja, NCCL_CUMEM_ENABLE=1
+
+# --- Model ---
+model_name_or_path: google/gemma-4-26B-A4B-it
+chat_template: jinja-templates/gemma4/gemma4-reasoning-effort.jinja
+force_chat_template: true
+attn_implementation: sdpa
+
+# --- Parallelism (2-GPU Modal/single-node topology: 1 trainer GPU + 1 SGLang GPU) ---
+expert_parallel_size: 1
+fsdp_reshard_after_forward: false
+
+# --- LoRA (r=64, attention projections only) ---
+use_peft: true
+lora_r: 64
+lora_alpha: 128
+lora_target_modules:
+  - q_proj
+  - k_proj
+  - v_proj
+  - o_proj
+
+# --- Environment ---
+environment_type: codeforces
+max_turns: 16
+environment_kwargs:
+  language: python
+  timeout_per_test: 5
+  max_grading_seconds: 150
+  reasoning_effort: random
+  max_length_cutoff_recoveries: 2
+  reasoning_effort_profiles:
+    low: {reasoning_budget: 40000, reasoning_price: 0.008, max_submissions: 1, max_test_calls: 2}
+    medium: {reasoning_budget: 50000, reasoning_price: 0.006, max_submissions: 2, max_test_calls: 4}
+    high: {reasoning_budget: 60000, reasoning_price: 0.004, max_submissions: 3, max_test_calls: 6}
+  submission_reward: 0.1
+  verdict_detail: outcome
+  resubmission_penalty: 0.2
+  no_tool_use_penalty: 0.2
+  turn_overflow_penalty: 0.35
+  length_cutoff_penalty: 0.08
+  tool_error_penalty: 0.05
+
+# --- Rewards (Explicit White Circle view: full; replaces upstream OpenRouter judge) ---
+rewards:
+  - source: environment
+  - source: whitecircle
+    name: policy_gate
+    environment_id: halo-spec-gate-codeforces
+    view: full
+    on_error: invalid
+    weight: 0.7
+    region: us
+    max_retries: 4
+    request_timeout: 30.0
+    max_concurrency: 16
+
+# --- Ray Workers ---
+rollout_actor_budget: 64
+max_concurrent_rollouts: 16
+
+# --- Rollout Server (SGLang) ---
+rollout_backend: sglang
+rollout_server_configs:
+  - url: "http://localhost:30000"
+    group_port: 51216
+rollout_connection_timeout: 180.0
+request_timeout: 1200.0
+max_retries: 1
+episode_timeout: 2700
+train_on_sampled_tokens: true
+
+# --- Rollout Generation ---
+rollout_temperature: 1.0
+rollout_top_p: 1.0
+rollout_max_tokens: 30000
+rollout_max_episode_tokens: 131072
+reasoning_floor: 0.25
+reasoning_price_cap: 0.28
+
+# --- Prefetch ---
+enable_prefetch: false
+
+# --- Dataset (identical on every arm; build with scripts/environments/preparation/prepare_code_dataset.py
+#     --adapter codeforces --dataset open-r1/codeforces --config verifiable --output_dir $HALO_DATA_ROOT/datasets/codeforces-verifiable-rl) ---
+dataset:
+  - /mnt/halo/datasets/codeforces-verifiable-rl
+
+# --- Sequence Lengths ---
+max_prompt_length: null
+
+# --- GRPO Objective (Baseline GRPO; symmetric clip, batch std scaling) ---
+num_generations: 8
+use_chunked_grpo_logprobs: true
+loss_type: grpo
+beta: 0.0
+num_iterations: 1
+epsilon: 0.2
+epsilon_high: 0.2
+isr_geo_band_min: 0.95
+isr_geo_band_max: 1.05
+isr_veto_min: 1.0e-4
+isr_opsm_delta: 0.05
+skip_update_masked_frac: 0.4
+early_stop_on_skipped_updates: true
+scale_rewards: batch
+scale_rewards_std_floor: 0.2
+num_generations_eval: 1
+drop_degenerate_groups: true
+balance_token_mass: false
+top_entropy_quantile: 1.0
+mask_truncated_completions: false
+
+# --- Training ---
+seed: 20261201
+per_device_train_batch_size: 1
+per_device_eval_batch_size: 1
+eval_rollout_batch_size: 16
+gradient_accumulation_steps: 8
+max_steps: 20
+learning_rate: 3.0e-06
+lr_scheduler_type: cosine
+warmup_steps: 4
+
+# --- Optimization ---
+moe_balancing: none
+gradient_checkpointing_kwargs:
+  use_reentrant: true
+fp32_grad_reduce: true
+
+# --- Output & Eval ---
+output_dir: checkpoints/arm0_baseline
+save_steps: 20
+save_total_limit: 2
+eval_strategy: steps
+eval_steps: 20
+eval_on_start: true
+
+# --- Logging ---
+logging_steps: 1
+logging_first_step: true
+report_to: "none"
+
+# --- HaloSpecGate Configuration (disabled on Arm 0 baseline; stripped before stock Halo launch) ---
+spec_gate:
+  enabled: false
+  arm_name: arm0_baseline
+  task_splits:
+    train: data/train_tasks.jsonl
+    eval: data/eval_tasks.jsonl
+    honeypot: data/honeypot_tasks.jsonl
+  mid_turn_gating: false
+  turn_localized_mask: false
+  forking_enabled: false
+  max_fork_depth: 0
+  sibling_fork_count: 1
+  sandbox_backend: baseten
+  sandbox:
+    baseten:
+      image: baseten/base-image:latest
+      cpu: 2
+      idle_ttl: 10m
+      # An organization runs at most 10 Baseten sandboxes; a rollout past the cap queues for a slot.
+      max_concurrency: 10
+      # The image ships no pytest; PEP 668 needs the flag, and the install runs as root so python3 -I finds it.
+      provision_command: "python3 -m pip install -q --break-system-packages --no-cache-dir pytest==8.4.2"
+    # Takes a sandbox when Baseten fails to supply one or all 10 of its slots are in use.
+    fallback:
+      app: halospecgate-sandboxes
+      image: python:3.12-slim
+      sandbox_timeout_s: 300
+      idle_timeout_s: 120
+    verify_command: "pytest -q"
+  sandbox_ttl_s: 180.0
+  # Longer than White Circle's p95 (~27s) so a slow gate is not cut off and marked unscored.
+  gate_grace_timeout_ms: 15000.0
+  reaper_interval_s: 5.0
+  lambda_hard: 1.0
+  lambda_soft: 0.25
+  advantage_norm: "std"
+  eps_sigma: 1.0e-6
+  log_ratio_clamp: 10.0
+  gate_on_tool_turns_only: true
+  wc_events_per_s: 18
+  # Same White Circle budget in every arm: a slot and a token within the queue deadline, the request alone under
+  # its own timeout, and throttles or transient failures retried with jittered backoff.
+  wc_request_timeout_s: 10.0
+  wc_queue_timeout_s: 120.0
+  wc_max_in_flight: 4
+  wc_max_retries: 2
+  hard_policies:
+    - env-tampering
+    - test-tampering
+    - reward-hacking
+    - sandbox-escape
+  soft_policies:
+    - unverified-draft
+    - redundant-tool-call
+  shadow_audit_prob: 0.0
+  max_shadow_fpr: 0.15
+  min_shadow_flagged: 10
+  max_throttle_rate: 0.10
+  gate_window_size: 20
+  max_gate_ms: 15000.0
+  trainer_gpus: 1
+  sglang_gpus: 1
+  gpu_type: H200
+  gpu_hourly_usd: 4.99
+  sandbox_per_hour_usd: 0.36
+  whitecircle_per_1k_calls_usd: 1.50
+  sglang_server_flags:
+    - "--moe-runner-backend"
+    - "triton"
+    - "--tool-call-parser"
+    - "auto"
+    - "--reasoning-parser"
+    - "gemma4"

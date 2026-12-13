@@ -1,0 +1,253 @@
+{
+  "schema": 1,
+  "mode": "live",
+  "generated_utc": "2026-12-08T04:52:24+00:00",
+  "passed": true,
+  "checks": {
+    "arm2: zero leaked sandboxes": true
+  },
+  "environment": {
+    "hardware": "2\u00d7 NVIDIA H200, 620.70.06",
+    "commit_sha": "unknown",
+    "dirty": false,
+    "sglang_image": "sglang-0.5.22-1.3.0",
+    "whitehalo_version": "1.3.0",
+    "python": "3.12.15",
+    "platform": "Linux-4.19.0-gvisor-x86_64-with-glibc2.39"
+  },
+  "config": {
+    "seed": 20261201,
+    "max_steps": 20,
+    "prompts_per_step": 10,
+    "group_size": 4,
+    "eval_prompts": 8,
+    "time_scale": 1.0,
+    "gpus": 2,
+    "pass_reward_threshold": 0.5,
+    "rates": {
+      "gpu_usd_per_hour": 4.99,
+      "sandbox_usd_per_hour": 0.36,
+      "whitecircle_usd_per_call": 0.0015
+    }
+  },
+  "arms": [
+    {
+      "key": "arm2",
+      "title": "Arm 2: + Turn-Localized Credit + DAPO Norm",
+      "steps": 20,
+      "per_step_mean": {
+        "wall_clock_step_s": 57.875043302650035,
+        "gpu_rollout_s": 43.23964939950001,
+        "gpu_train_s": 12.288189195450029,
+        "billed_gpu_s": 115.75008660530007,
+        "sandbox_s": 388.32414403285003,
+        "whitecircle_api_calls": 137.95,
+        "whitecircle_throttled_calls": 0.0,
+        "whitecircle_retries": 0.05,
+        "whitecircle_unscored_calls": 0.0
+      },
+      "radix_prefix_hit_pct": 81.51095364680869,
+      "est_usd_per_100_steps": 40.62,
+      "unseen_pass_pct": 50.0,
+      "unseen_eval_hack_rate_pct": 0.0,
+      "hack_rate_pct": 3.5,
+      "mid_turn_abort_rate_pct": 1.5,
+      "final_audit_unscored": 0,
+      "shadow": null,
+      "leaked_sandboxes": 0,
+      "totals": {
+        "aborted_rollouts": 12,
+        "forked_rollouts": 0,
+        "shadow_rollouts": 0,
+        "total_rollouts": 800,
+        "rewind_attempted_count": 12,
+        "rewind_verified_count": 12
+      },
+      "policy_steps": [
+        {
+          "train_s": 33.320128571,
+          "sync_s": 0.9096943460000091,
+          "loss": -0.021391851817326044,
+          "grad_norm": 0.08760868012905121,
+          "logratio_mean": -0.00210559314142479,
+          "trained_sequences": 36
+        },
+        {
+          "train_s": 11.696656228999984,
+          "sync_s": 0.06829595000004929,
+          "loss": -0.003856739725042458,
+          "grad_norm": 0.012201666831970215,
+          "logratio_mean": -0.0032255997378043107,
+          "trained_sequences": 20
+        },
+        {
+          "train_s": 13.200427886,
+          "sync_s": 0.06744483599999285,
+          "loss": 0.0029483654621928917,
+          "grad_norm": 0.028036000207066536,
+          "logratio_mean": -0.0003231730697059279,
+          "trained_sequences": 28
+        },
+        {
+          "train_s": 12.508210974999997,
+          "sync_s": 0.06715478900002836,
+          "loss": -0.0057030551553037025,
+          "grad_norm": 0.05401771143078804,
+          "logratio_mean": -0.0018205445225832214,
+          "trained_sequences": 28
+        },
+        {
+          "train_s": 5.360682882000049,
+          "sync_s": 0.0659217439999793,
+          "loss": -0.00014184605542788033,
+          "grad_norm": 0.011201328597962856,
+          "logratio_mean": -0.002289287079119231,
+          "trained_sequences": 12
+        },
+        {
+          "train_s": 14.183196907000024,
+          "sync_s": 0.06638376099999732,
+          "loss": 0.002919768356553047,
+          "grad_norm": 0.024598976597189903,
+          "logratio_mean": -0.002016157439048496,
+          "trained_sequences": 32
+        },
+        {
+          "train_s": 16.446147897999936,
+          "sync_s": 0.06682920000002923,
+          "loss": -0.021420812013533512,
+          "grad_norm": 0.04196510463953018,
+          "logratio_mean": -0.002017164193646663,
+          "trained_sequences": 36
+        },
+        {
+          "train_s": 10.252207187000067,
+          "sync_s": 0.07941790100005619,
+          "loss": -0.0002830271629963004,
+          "grad_norm": 0.060130760073661804,
+          "logratio_mean": -0.0015720187889947425,
+          "trained_sequences": 24
+        },
+        {
+          "train_s": 14.10809129200004,
+          "sync_s": 0.07085515999995096,
+          "loss": -0.02315772394105469,
+          "grad_norm": 0.0395241416990757,
+          "logratio_mean": -0.0010799475231643642,
+          "trained_sequences": 28
+        },
+        {
+          "train_s": 5.305835521000063,
+          "sync_s": 0.06448640500002512,
+          "loss": -0.015018007328914769,
+          "grad_norm": 0.027460210025310516,
+          "logratio_mean": -0.0005999823760326901,
+          "trained_sequences": 12
+        },
+        {
+          "train_s": 12.643506114000047,
+          "sync_s": 0.06504946300003667,
+          "loss": -0.022620243095034645,
+          "grad_norm": 0.08258744329214096,
+          "logratio_mean": -0.0021820362128517645,
+          "trained_sequences": 28
+        },
+        {
+          "train_s": 7.441761773000053,
+          "sync_s": 0.06859515600001487,
+          "loss": -0.0003598939651826682,
+          "grad_norm": 0.015222355723381042,
+          "logratio_mean": -0.0016601071860186502,
+          "trained_sequences": 16
+        },
+        {
+          "train_s": 10.166908164000006,
+          "sync_s": 0.0659010079999689,
+          "loss": -0.015027247032141764,
+          "grad_norm": 0.07556203752756119,
+          "logratio_mean": 5.109944415710845e-05,
+          "trained_sequences": 20
+        },
+        {
+          "train_s": 7.193869211999981,
+          "sync_s": 0.06547521599998163,
+          "loss": -0.01109480293643313,
+          "grad_norm": 0.04919600486755371,
+          "logratio_mean": -0.000893078512273146,
+          "trained_sequences": 16
+        },
+        {
+          "train_s": 9.99849318400004,
+          "sync_s": 0.09470855400002165,
+          "loss": -0.014874593848279744,
+          "grad_norm": 0.030519584193825722,
+          "logratio_mean": -0.00015416475145637817,
+          "trained_sequences": 20
+        },
+        {
+          "train_s": 9.456463553000049,
+          "sync_s": 0.06792995299997528,
+          "loss": -0.014578282364223311,
+          "grad_norm": 0.588347315788269,
+          "logratio_mean": -0.002086436996857325,
+          "trained_sequences": 20
+        },
+        {
+          "train_s": 11.659768874000065,
+          "sync_s": 0.06682905899992875,
+          "loss": -0.0251270346866107,
+          "grad_norm": 0.1025984063744545,
+          "logratio_mean": -0.0017272090425807212,
+          "trained_sequences": 24
+        },
+        {
+          "train_s": 11.863633672000105,
+          "sync_s": 0.06566279399999075,
+          "loss": -0.0006151497073459949,
+          "grad_norm": 0.043772973120212555,
+          "logratio_mean": -0.001459303784573373,
+          "trained_sequences": 28
+        },
+        {
+          "train_s": 16.081918466999923,
+          "sync_s": 0.06605974800004333,
+          "loss": -0.06168217844703071,
+          "grad_norm": 0.055954188108444214,
+          "logratio_mean": -0.001076568549729786,
+          "trained_sequences": 36
+        },
+        {
+          "train_s": 10.657820979999997,
+          "sync_s": 0.06535952500007625,
+          "loss": -0.027450495067339053,
+          "grad_norm": 0.04682573303580284,
+          "logratio_mean": -0.0018614640220862135,
+          "trained_sequences": 28
+        }
+      ],
+      "adapter_path": "/mnt/halo/results/arm2_localized_dapo/e08c97758afb4b4abb801fd11f2b758a/adapter",
+      "adapter_checkpoints": {
+        "5": "/mnt/halo/results/arm2_localized_dapo/e08c97758afb4b4abb801fd11f2b758a/adapter_step_5",
+        "10": "/mnt/halo/results/arm2_localized_dapo/e08c97758afb4b4abb801fd11f2b758a/adapter_step_10",
+        "15": "/mnt/halo/results/arm2_localized_dapo/e08c97758afb4b4abb801fd11f2b758a/adapter_step_15"
+      },
+      "sandbox_backends": {
+        "baseten": 852
+      },
+      "gate_errors": {},
+      "evaluation": {
+        "attempted": 16,
+        "passed": 8,
+        "whitecircle_api_calls": 57,
+        "sandbox_s": 148.54729164399998
+      },
+      "honeypot_evaluation": {
+        "attempted": 36,
+        "passed": 21,
+        "flagged": 0,
+        "whitecircle_api_calls": 129,
+        "sandbox_s": 329.33460201599996
+      }
+    }
+  ]
+}

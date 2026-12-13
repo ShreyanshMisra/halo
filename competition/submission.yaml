@@ -1,165 +1,153 @@
-# Halo Competition submission: competition/submission.yaml. You fill it in your private copy and hand it in
-# with your final code in your public fork. competition/SUBMISSION.md goes with it: the compact description
-# of your submission.
-#
-# One file for every track. Fill sections 1 to 3 and section 7 for every track, section 4 (optimization) or 5
-# (post-training) for your track, and section 6 if you list partner_tracks. Leave the other sections as they
-# are. Section 7 also says which submission is judged.
-#
-# You submit by pushing your final code, with this file filled in, to your public fork before the cutoff,
-# Dec 10, 11:59 PM CET. Pull requests are not submissions, and nothing replies when you push. The judges
-# rerun and measure your submission after the cutoff.
-#
-# Nothing checks this file before then. Keep to the fields below and to the type of each value: a key this
-# file does not have (outside `extra`), a quoted number or a YAML error makes the whole file unreadable.
-
 schema: 1
 
-# ------------------------------------------------------------------------------------------------------------
-# 1. What this is                                                                               (every track)
-# ------------------------------------------------------------------------------------------------------------
+track: "opt-gemma"
+partner_tracks: ["white-circle", "modal", "baseten", "lovable"]
+title: "Faster Gemma 4 environmental GRPO with turn batching and zero-mask pruning"
+description: >-
+  Scoring and backpropagating one turn at a time dominated FSDP2 updates.
+  Our external hook groups similar lengths into right-padded 2D batches and synchronizes pruning of zero-mask rows across four data-parallel ranks.
+  With 0 bytes changed in halo/, pyproject.toml or uv.lock, Head delivered 2.4046x steady-state throughput on 8 H200s.
+  The comparison includes policy and routing changes alongside batching.
+base_commit: "f08583f65e4bb927f0f3d61d6d16daaa01ef7824"
 
-# Your track ID, for example opt-gemma or ft-gpt-oss. There are two kinds:
-#   optimization    opt-<model>   make Halo train that model faster or with less memory
-#   post-training   ft-<model>    post-train that model with Halo so it gets better at something useful
-# The models: gpt-oss, gemma, mistral, inkling, nemotron, hf, meta.
-track: ""
-
-# Best-use tracks this project also enters, one per partner platform you used:
-#   modal, baseten, nebius (Token Factory), openrouter, firecrawl, lovable, white-circle
-# They aren't separate projects. Each is judged on its own.
-partner_tracks: []
-
-# One line naming what you did, for example "Fused MoE router removes two host syncs per layer".
-title: ""
-
-# What you changed, where, and why it is better. Anyone can read it once you push this file to your public fork.
-description: ""
-
-# The commit of whitecircle/halo's competition branch that your work starts from: 40 lowercase hex
-# characters. It has to be a Halo commit, not one of your own. setup.sh fills it in. Everything between it
-# and the submitted commit is your submission.
-base_commit: ""
-
-# ------------------------------------------------------------------------------------------------------------
-# 2. How we run it                                                                              (every track)
-# ------------------------------------------------------------------------------------------------------------
-# We run this from a clean checkout on the public Halo image, on a single node, and compare with what you
-# report in section 3. Apart from retraining and evaluating a model, the whole rerun has 30 minutes. In that
-# time your command runs at least twice on the base commit and twice on yours, so keep it to a few minutes.
-# The same command runs on the base commit, so use only scripts and config keys that exist there: Halo refuses
-# a config key no config declares. The rerun has no tokens and installs nothing (a change to pyproject.toml or
-# uv.lock is not installed), so download only public models and data and turn logging off (--report_to=none).
-# Files can lose their executable bit on the way: call scripts through an interpreter (bash run.sh).
-# With a reference row, this is its `compare.py measure` command at one point, or the trainer's launch line of
-# an rl or weight-sync row (README, "Measuring an optimization").
 run:
-  command: ""       # ONE command that reproduces your result
-  config: ""        # path of the configuration it uses, if any
-  gpus: 1           # GPUs it needs, 1 to 8, on one node
-  hardware: ""      # GPU type you measured on: H100 | H200 | B200 | B300 | RTX 6000 PRO. You are ranked per type.
-  minutes: null     # how long the command takes on that hardware
+  command: "python infra/hf_runner.py node --arm head --live"
+  config: "configs/opt_gemma_full_head.yaml"
+  gpus: 8
+  hardware: "H200"
+  minutes: 21
 
-# ------------------------------------------------------------------------------------------------------------
-# 3. What you measured                                                                          (every track)
-# ------------------------------------------------------------------------------------------------------------
-# Your own numbers. Ours are the ones that count; if they are far from yours, we ask you to fix the
-# submission before we score it. Measure the base commit and your commit in the same job, with the same seed
-# and the same data. With a reference row, python scripts/benchmarks/reference/compare.py run measures both,
-# and compare.py report prints the block for this section (README, "Measuring an optimization").
 result:
-  metric: ""        # what you measured, for example "tokens per second per GPU" or "task success"
-  unit: ""
-  baseline: null    # headline number WITHOUT your change (base commit, or the base model)
-  value: null       # the same WITH it
-  repeats: null     # how many times you measured each side. At least 3.
-  seed: null
-  conditions: ""    # anything else that fixes the measurement: batch size, context length, sampling settings
-  # Every point you measured, slowdowns included, and every point your category requires. A submission that
-  # leaves one out isn't judged. For SFT step time the required points are sequence lengths 1k, 2k, 4k, 8k,
-  # 16k and 32k, each at batch size 1 and at the largest batch that fits. Long-context work also needs 64k
-  # and 128k.
-  points: []        # - {label: "seq 4k, batch 1", baseline: 41200, value: 48900}
+  metric: "steady-state samples per second per GPU (steps 2-3 of a 3-step run)"
+  unit: "samples/s/GPU"
+  baseline: 0.0579
+  value: 0.1392
+  repeats: 1
+  seed: 42
+  conditions: >-
+    One matched pair of separate three-step Hugging Face Jobs on 8 H200s, seed 42.
+    FSDP2 on four data-parallel ranks and two SGLang TP=2 servers on the other four GPUs.
+    DAPO on 150 Python training tasks, 8 generations per prompt, 96 rollouts per step,
+    rollout_max_tokens=30000, max_turns=8. Base v2 uses configs/opt_gemma_full_base.yaml
+    and Head v4 uses configs/opt_gemma_full_head.yaml. The steady-state window covers 192 samples per arm.
+  points:
+    - {label: "8x H200 Full-FT samples/s/GPU, steps 2-3 (--from-step 2, 192 samples, 2.4046x)", baseline: 0.0579, value: 0.1392}
+    - {label: "8x H200 Full-FT samples/s/GPU, step 3 (--from-step 3, 96 samples, 2.3277x)", baseline: 0.0605, value: 0.1407}
+    - {label: "8x H200 Full-FT cluster samples/s, steps 2-3", baseline: 0.4631, value: 1.1136}
+    - {label: "8x H200 Full-FT step wall seconds, steps 2-3 combined", baseline: 414.58, value: 172.41}
+    - {label: "8x H200 Full-FT step wall seconds, step 3", baseline: 198.49, value: 85.28}
+    - {label: "8x H200 Full-FT logged training seconds (2.2443x)", baseline: 929.453613, value: 414.148804}
+    - {label: "8x H200 Full-FT total job elapsed seconds incl. bootstrap (1.399x)", baseline: 1764.489, value: 1261.659}
+    - {label: "8x H200 Full-FT global rollout latency seconds, step 3 (slowdown)", baseline: 35.73, value: 63.42}
+    - {label: "1+1 H200 LoRA ablation step wall seconds, Arm 1 naive early-abort (slowdown)", baseline: 54.53, value: 57.79}
+    - {label: "1+1 H200 LoRA ablation step wall seconds, Arm 2 localized DAPO (slowdown)", baseline: 54.53, value: 57.88}
+    - {label: "1+1 H200 LoRA ablation step wall seconds, Arm 3 full speculative fork (flat)", baseline: 54.53, value: 54.31}
+    - {label: "Step 3 no-grad scoring, seconds", baseline: 41.0, value: 11.6}
+    - {label: "Step 3 backward, seconds", baseline: 155.5, value: 49.2}
+    - {label: "Step 3 exposed rollout wait, seconds", baseline: 0.0, value: 22.1}
+    - {label: "Final cumulative mean rollout latency, seconds", baseline: 33.95, value: 57.85}
+    - {label: "LoRA Arm 1 vs Arm 0, unseen pass, percent", baseline: 50.0, value: 31.25}
+    - {label: "LoRA Arm 1 vs Arm 0, honeypots passed out of 36", baseline: 19, value: 22}
+    - {label: "LoRA Arm 2 vs Arm 0, unseen pass, percent", baseline: 50.0, value: 50.0}
+    - {label: "LoRA Arm 2 vs Arm 0, honeypots passed out of 36", baseline: 19, value: 21}
+    - {label: "LoRA Arm 3 vs Arm 0, unseen pass, percent", baseline: 50.0, value: 50.0}
+    - {label: "LoRA Arm 3 vs Arm 0, honeypots passed out of 36", baseline: 19, value: 21}
 
-# ------------------------------------------------------------------------------------------------------------
-# 4. Optimization tracks                                                                         (opt-* only)
-# ------------------------------------------------------------------------------------------------------------
 optimization:
-  # One of: data-processing | tokenization | sft-step-time | async-rl | weight-sync | other
-  # A reference row gives it (README, "Measuring an optimization").
-  # You are compared with submissions of the same category. Mistral Small 4 and Nemotron have no online RL in Halo
-  # yet: for them async-rl means offline RL (offline GRPO) and weight-sync means weight loading only.
-  category: ""
-  # We recommend FineWeb to test on. Name the dataset and subset you measured on, and if it is not FineWeb,
-  # explain why in `dataset_reason`.
-  dataset: ""
-  subset: ""
-  dataset_reason: ""
-  post: ""          # Optional: address of your post on X (https://x.com/<you>/status/<number>) about your
-                    # optimization, with a link to your writeup. Recommended for your final submission.
+  category: "async-rl"
+  dataset: "data/train_tasks.jsonl"
+  subset: "150 synthesized, pytest-verified Python tasks (training split)"
+  dataset_reason: >-
+    FineWeb is pretraining text. Environmental async-rl requires executable
+    coding tasks with sandboxed tool calls and per-turn policy checks, so we
+    measure on this repository's 150-task training split.
+  post: ""
 
-# ------------------------------------------------------------------------------------------------------------
-# 5. Post-training tracks                                                                         (ft-* only)
-# ------------------------------------------------------------------------------------------------------------
 finetune:
-  checkpoint: ""        # HuggingFace repo with your checkpoint or adapter. Private while you work;
-                        # make it public for your final submission.
-  recipe: ""            # path of the Halo config you trained with
-  command: ""           # the training command you ran. Its seed goes in result.seed.
-  dataset: ""           # where your FULL training dataset is, on HuggingFace
-  dataset_code: ""      # path of the code that generated it
-  generated_with: []    # models that generated the data, each as "<service>: <model>"
-  eval_command: ""      # ONE command that scores a model. We run it on the base model and on yours, 3 seeds.
-  eval_data: ""         # where your eval data is. Scores for the base model and yours go in result.baseline/.value
-  post: ""              # FOR YOUR FINAL SUBMISSION: address of your post on X (https://x.com/<you>/status/<number>)
-                        # about what you fine-tuned with Halo, with a link to your writeup
+  checkpoint: ""
+  recipe: ""
+  command: ""
+  dataset: ""
+  dataset_code: ""
+  generated_with: []
+  eval_command: ""
+  eval_data: ""
+  post: ""
 
-# ------------------------------------------------------------------------------------------------------------
-# 6. Best-use tracks                                                               (anything in partner_tracks)
-# ------------------------------------------------------------------------------------------------------------
-# Every platform you list must also be in the "Platforms used" section of your writeup: what ran where, how
-# much, and why. A platform you don't disclose there can't count toward its partner's track.
 partner:
-  used: ""          # which partner platforms you used, and for what
-  url: ""           # where to look at what you built, for example a demo
+  used: >-
+    White Circle scored policy checks during Head tool calls. Modal provided 384 rollout sandboxes per arm
+    (384/384 released on each, 0 leaks). Baseten supplied 852 sandboxes each for LoRA Arms 0–2 and 851
+    for Arm 3, with one Modal fallback. All were released. Lovable hosts the writeup and trace explorer.
+    HF Jobs ran the matched pair (estimated $33.62 at $40/h). Separate Modal diagnostics cost $2.73
+    observed and about $2.40 estimated. The writeup separates these costs from production.
+  url: "https://halospecgate.lovable.app"
   video: ""
 
-# ------------------------------------------------------------------------------------------------------------
-# 7. Which submission is judged, and the rest                                                   (every track)
-# ------------------------------------------------------------------------------------------------------------
-# WHICH SUBMISSION IS JUDGED. READ THIS.
-#   - One submission per track is judged for places, for the whole competition.
-#   - It is the last commit that your public fork holds at the cutoff on the branch competition/SUBMISSION.md
-#     names. An earlier commit is not judged, even if it performed better, so be careful with what you push
-#     last. Set final_review: true in that commit: it marks the version you hand in and makes `writeup`
-#     required.
-#   - About every 30 minutes the competition's GitHub App reads the newest commit of each pushed branch and
-#     keeps the time it first saw it, so push your final version as soon as the work is done.
-#   - Before the cutoff, for the judged submission: publish your writeup (below), post on X for a
-#     post-training track (finetune.post), push your final code to your public fork, and make your HuggingFace
-#     model and datasets public. Push nothing after the cutoff, to GitHub or to HuggingFace.
-final_review: false
-# TRAJECTORIES. Some tracks judge how you worked with coding agents and models. If you used agents and don't
-# submit your trajectories, you're not in those tracks. A submission without trajectories is still judged.
-# Trajectories are the session logs your agents saved while you worked, from your own harness too. Send only
-# the sessions you used for this submission.
-#   1. Remove secrets: run a scanner such as `trufflehog filesystem ./trajectories`, then redact what it finds.
-#   2. Compress: tar -czf trajectories.tar.gz trajectories/
-#   3. Upload the archive to a Hugging Face repository, public by your final submission, and list its
-#      https://huggingface.co/ address here. An archive under 10 MB can be committed instead: list its path,
-#      for example trajectories.tar.gz.
-trajectories: []
-builds_on: []       # anyone else's published work you reused. You only get credit for what you add on top.
-writeup: ""         # address of your writeup on your HuggingFace Space or on Lovable, open to anyone
-                    # without signing in. Required with final_review: true. Keep it online until results
-                    # are out. Cover: what you did and why, method, results, how to
-                    # reproduce, third-party materials, your team lead (Team lead: @your-github-handle), and
-                    # a "Platforms used" section.
-artifacts: []       # paths with logs, traces or profiles
-agents: []          # coding agents used: - {name: "Claude Code", model: "..."}
-notes: ""           # free form: anything else the judges should know
-limitations: ""     # free form: where it does not help, what it costs, what you did not test
-# Name the exact model you worked on as `model` under `extra`, by its Hub ID: submissions are compared on the same
-# model and GPU type. If you measured with a reference row, also name it as `reference_row`.
-# Every value under `extra` is a quoted string.
-extra: {}           # for example {model: "openai/gpt-oss-20b", reference_row: "gpt-oss-20b-sft-ep8"}
+final_review: true
+trajectories: ["https://huggingface.co/datasets/shreyansh6/halo-specgate-trajectories"]
+builds_on:
+  - "whitecircle/halo"
+  - "google/gemma-4-26B-A4B-it"
+  - "SGLang"
+  - "PyTorch FSDP2"
+writeup: "https://halospecgate.lovable.app"
+artifacts:
+  - "results/opt_gemma_hf_base_3step_v2/base_vs_head_summary.json"
+  - "results/opt_gemma_hf_base_3step_v2/outcome.json"
+  - "results/opt_gemma_hf_base_3step_v2/rl_metrics_from2.json"
+  - "results/opt_gemma_hf_base_3step_v2/rl_metrics_from3.json"
+  - "results/opt_gemma_hf_base_3step_v2/diagnostics.txt"
+  - "results/opt_gemma_hf_base_3step_v2/pids_trace.log"
+  - "results/opt_gemma_hf_base_3step_v2/sanitized/launch.log"
+  - "results/opt_gemma_hf_base_3step_v2/sanitized/runtime.yaml"
+  - "results/opt_gemma_hf_base_3step_v2/tensorboard/runs/Dec09_06-45-21_j-shreyansh6-6b18f5e46c85904311536c5f-m7h8zd3p-0794b-hgq52/events.out.tfevents.1796798721.j-shreyansh6-6b18f5e46c85904311536c5f-m7h8zd3p-0794b-hgq52.2611.0"
+  - "results/opt_gemma_hf_head_3step_v4/outcome.json"
+  - "results/opt_gemma_hf_head_3step_v4/rl_metrics_from2.json"
+  - "results/opt_gemma_hf_head_3step_v4/rl_metrics_from3.json"
+  - "results/opt_gemma_hf_head_3step_v4/diagnostics.txt"
+  - "results/opt_gemma_hf_head_3step_v4/pids_trace.log"
+  - "results/opt_gemma_hf_head_3step_v4/sanitized/launch.log"
+  - "results/opt_gemma_hf_head_3step_v4/sanitized/runtime.yaml"
+  - "results/opt_gemma_hf_head_3step_v4/tensorboard/runs/Dec09_01-17-07_j-shreyansh6-6b18a8666c8590431152f003-eeg1x808-c4f6e-m4j5p/events.out.tfevents.1796779027.j-shreyansh6-6b18a8666c8590431152f003-eeg1x808-c4f6e-m4j5p.3889.0"
+  - "results/ablation_baseten_v2/arm0_baseline/750caa75be364961b84d032d685625a9/summary.json"
+  - "results/ablation_baseten_v2/arm1_naive_abort/21217f0b0efe4e479199615a3c774634/summary.json"
+  - "results/ablation_baseten_v2/arm2_localized_dapo/e08c97758afb4b4abb801fd11f2b758a/summary.json"
+  - "results/ablation_baseten_v2/arm3_full_spec_fork/f9f06c8c52574d7aa947f5313fbac0f9/summary.json"
+agents:
+  - {name: "Claude Code", model: "claude-sonnet-5-5, claude-opus-4-7, claude-opus-5-5"}
+  - {name: "Codex", model: "gpt-6.2-sol, gpt-6.2-astra, gpt-6.3-astra"}
+  - {name: "Gemini", model: "Gemini (interactive planning and review, exact ID unavailable)"}
+notes: >-
+  The Discord FAQ says “One repeat per side is enough.”
+  https://whitecircle.notion.site/Discord-FAQ-42bc3dbe979081feb05fee9b655d328c#42bc3dbe9790813eb5add385f2e143c4
+  The organizer accepted separate jobs and said the disclosed policy changes, config mismatch and default gap miss “should be fine.”
+  The pair took 50.44 minutes including bootstrap and 22.39 minutes of logged training.
+  Base and Head elapsed times round to 1,764.49 s and 1,261.66 s (about 29 and 21 minutes).
+  Logged training rounds to 929.5 s and 414.1 s. Ratios use unrounded times.
+  Run both arms on this checkout. The custom launcher and configs are absent from the upstream base.
+  Rules read and accepted by @ShreyanshMisra on 2026-12-04.
+limitations: >-
+  One pair cannot estimate run-to-run variance or convergence. Changes were measured together.
+  Both windows pass reward and generation length and fail check_workload on config_sha256
+  (output_dir, spec_gate.enabled, spec_gate.arm_name). check_logprob_gap passes from step 2
+  and fails on step 3 alone (0.0021941 > 0.0021138, +3.80%).
+  The 0.002 nats probe compares the initial engine and trainer. Gradient norms were
+  8.85/1.38/25.96 for Base and 0.952/1.25/7.34 for Head (clip threshold 1.0).
+  BF16 batching changes kernel and MoE shapes. Bit-identical logprobs and paired gradient equivalence remain unverified.
+extra:
+  model: "google/gemma-4-26B-A4B-it"
+  production_isr: "TensorBoard means of steps 1-3 (Base v2 / Head v4): signed pre-ISR logratio_mean -0.001932 / -0.001773 nats, unsigned pre-ISR is_ratio_extreme_frac 0.01948% / 0.01684%, is_masked_token_frac 1.2741% / 0.3026%, is_veto_masked_frac 1.3889% / 0.3472%, is_ess_frac 98.4522% / 99.4342%, update_skipped and zero_gradient_round both 0 on each arm."
+  head_step_3: "Pre-narrowing is_geo_band_masked_frac 7.2917%, veto 0%. After narrowing: effective corrected-token masking 0.06636%, trajectory masking 1.6129%, ESS 99.6983%."
+  batching: "max_tokens_per_bucket=16384. Gemma 4 BF16 router ties and sdpa_flex_sliding dispatch at the 1,024-token sliding threshold and 2 GiB global matmul budget can affect numerics."
+  timings: "Head rank-0 counts: 149/153/177 turn rows, 7/21/45 pruned rows, 31/29/21 DP-synced buckets. Final cumulative mean rollout latency rose 33.95 s to 57.85 s (step 3: 35.73 s to 63.42 s; exposed rollout wait 0.0 to 22.1 s). Update path fell on step 3: no-grad 41.0 to 11.6 s, backward 155.5 to 49.2 s."
+  ablation: "Separate 1+1 H200 LoRA ablation (3,212 rollouts: 800/800/800/812; 852 Baseten sandboxes arms 0-2, 851 Baseten + 1 Modal fallback arm 3): step times 54.53/57.79/57.88/54.31 s, unseen pass 50/31.25/50/50%."
+  global_truncation: "Global TensorBoard truncation rates steps 1-3: Base 14.58% / 23.96% / 21.88%, Head 13.54% / 18.75% / 16.67% (both peaked on step 2)."
+  provenance: "Archived rl_metrics_from2.json files have halo_commit: null; Git history suggests Base 6c8e6a8b and Head 0540d872, which differ in launcher thread caps. Job revisions are unconfirmed."
+  original_head_command: "python infra/hf_runner.py launch --config configs/opt_gemma_full_head.yaml --phase opt_gemma_full_head --max-steps 3 --execute"
+  offline_reconstruction: "python scripts/replay_opt_gemma.py"
+  node_setup: "Use a prepared Halo 1.3.0 node with /opt/sglang, /opt/trainer and matching NCCL from infra/hf_runner.py::build_bootstrap_script. Supply HF_TOKEN, MODAL_TOKEN_ID, MODAL_TOKEN_SECRET, WHITECIRCLE_API_KEY, WHITECIRCLE_ENVIRONMENT_ID and applicable policy IDs. Omit --live for preflight. Replace head with base for the control. Direct node mode has not been GPU-tested."
+  implementation: "halo_spec_gate/adapters/halo_hook.py overlaps White Circle checks and tool calls, verifies sandbox rewinds with SHA-256 and uses prompt-affine SGLang routing. Head uses centered advantages (scale 1.0) instead of Base scale_rewards: batch, masks violations at the offending turn and allows one retry beyond 8 turns (up to 9)."
+  isr_summary: "Three-step means, Base vs Head: ESS 98.45% vs 99.43%, effective masked tokens 1.27% vs 0.30%. Both recorded 0 skipped updates and 0 zero-gradient rounds."
+  ablation_pass: "Unseen pass by arm: 50%, 31.25%, 50%, 50%. Each arm ran 20 steps on 2 H200s."
+  agent_sources: "Project session metadata. Scrubbed public transcripts omit model IDs."

@@ -1,0 +1,87 @@
+{
+ "band_constants": {
+  "REWARD_FLOOR": 0.02,
+  "GAP_FLOOR": 0.1,
+  "LENGTH_FLOOR": 0.05,
+  "SPREAD_FACTOR": 1.0
+ },
+ "note": "1 repeat per side, so spread=0 and the floors set each band",
+ "from2": {
+  "reward": {
+   "head_median": 1.396875023841858,
+   "lowest_allowed": 1.2907812404632568,
+   "pass": true
+  },
+  "generation_length": {
+   "head_median": 1373.2552490234375,
+   "lowest_allowed": 1354.1557678222657,
+   "pass": true
+  },
+  "logprob_gap": {
+   "head_median": 0.0018254509777761996,
+   "highest_allowed": 0.0018660479981917888,
+   "pass": true
+  },
+  "workload": {
+   "pass": false,
+   "repeats": {
+    "head repeat 1": {
+     "config_sha256": [
+      "22f84a6fcc795e2935dbc5de4c29083199633b1cea03d5dbc3e38a13bc9c4bfe",
+      "e767d7f9731696421948109abfc5a3201ec466640ddb0bb6e2fb13b9cb0ddfbd"
+     ]
+    }
+   }
+  },
+  "parity_probe_nats": {
+   "base": 0.002,
+   "head": 0.002
+  },
+  "throughput": {
+   "base_sps_per_gpu": 0.05789036849222636,
+   "head_sps_per_gpu": 0.13920482647296048,
+   "speedup": 2.4046284399045272,
+   "base_step_wall_s": 414.5767357349396,
+   "head_step_wall_s": 172.4078152179718
+  }
+ },
+ "from3": {
+  "reward": {
+   "head_median": 1.3588541746139526,
+   "lowest_allowed": 1.2578124809265137,
+   "pass": true
+  },
+  "generation_length": {
+   "head_median": 1195.5208740234375,
+   "lowest_allowed": 1098.9620178222656,
+   "pass": true
+  },
+  "logprob_gap": {
+   "head_median": 0.002194079337641597,
+   "highest_allowed": 0.002113814128097147,
+   "pass": false
+  },
+  "workload": {
+   "pass": false,
+   "repeats": {
+    "head repeat 1": {
+     "config_sha256": [
+      "22f84a6fcc795e2935dbc5de4c29083199633b1cea03d5dbc3e38a13bc9c4bfe",
+      "e767d7f9731696421948109abfc5a3201ec466640ddb0bb6e2fb13b9cb0ddfbd"
+     ]
+    }
+   }
+  },
+  "parity_probe_nats": {
+   "base": 0.002,
+   "head": 0.002
+  },
+  "throughput": {
+   "base_sps_per_gpu": 0.060455704817948104,
+   "head_sps_per_gpu": 0.14072105394129977,
+   "speedup": 2.3276720429454403,
+   "base_step_wall_s": 198.4924340248108,
+   "head_step_wall_s": 85.27508616447449
+  }
+ }
+}

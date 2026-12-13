@@ -1,0 +1,13 @@
+{
+  "arm_name": "opt_gemma_full_head",
+  "returncode": 0,
+  "failure": null,
+  "elapsed_s": 1261.659,
+  "sandbox_counts": {
+    "opened": {
+      "modal": 384
+    },
+    "released": 384,
+    "leaked": 0
+  }
+}

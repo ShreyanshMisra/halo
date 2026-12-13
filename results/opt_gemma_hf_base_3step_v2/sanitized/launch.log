@@ -1,0 +1,2439 @@
+12/09/2026 06:43:24 - WARNING - halo.kernels.hub_kernel_dispatch - kernel dispatch for 'causal_conv1d_update' captured the torch fallback although 'causal_conv1d' is installed — CUDA forwards will run the slow torch path; the 'causal_conv1d' kernel failed to resolve (import layout changed?)
+12/09/2026 06:43:24 - WARNING - halo.kernels.hub_kernel_dispatch - kernel dispatch for 'causal_conv1d_update' captured the torch fallback although 'causal_conv1d' is installed — CUDA forwards will run the slow torch path; the 'causal_conv1d' kernel failed to resolve (import layout changed?)
+12/09/2026 06:43:24 - WARNING - halo.kernels.hub_kernel_dispatch - kernel dispatch for 'causal_conv1d_update' captured the torch fallback although 'causal_conv1d' is installed — CUDA forwards will run the slow torch path; the 'causal_conv1d' kernel failed to resolve (import layout changed?)
+12/09/2026 06:43:24 - WARNING - halo.kernels.hub_kernel_dispatch - kernel dispatch for 'causal_conv1d_update' captured the torch fallback although 'causal_conv1d' is installed — CUDA forwards will run the slow torch path; the 'causal_conv1d' kernel failed to resolve (import layout changed?)
+12/09/2026 06:43:24 - WARNING - halo.kernels.hub_kernel_dispatch - kernel dispatch for 'causal_conv1d_fn' captured the torch fallback although 'causal_conv1d' is installed — CUDA forwards will run the slow torch path; the 'causal_conv1d' kernel failed to resolve (import layout changed?)
+12/09/2026 06:43:24 - WARNING - halo.kernels.hub_kernel_dispatch - kernel dispatch for 'causal_conv1d_fn' captured the torch fallback although 'causal_conv1d' is installed — CUDA forwards will run the slow torch path; the 'causal_conv1d' kernel failed to resolve (import layout changed?)
+12/09/2026 06:43:24 - WARNING - halo.kernels.hub_kernel_dispatch - kernel dispatch for 'causal_conv1d_fn' captured the torch fallback although 'causal_conv1d' is installed — CUDA forwards will run the slow torch path; the 'causal_conv1d' kernel failed to resolve (import layout changed?)
+12/09/2026 06:43:24 - WARNING - halo.kernels.hub_kernel_dispatch - kernel dispatch for 'causal_conv1d_fn' captured the torch fallback although 'causal_conv1d' is installed — CUDA forwards will run the slow torch path; the 'causal_conv1d' kernel failed to resolve (import layout changed?)
+12/09/2026 06:43:33 - INFO - halo.runtime.process_group - World process group already has a >= timeout (1:00:00); not shortening to 1:00:00.
+12/09/2026 06:43:34 - INFO - halo.runtime.filesystem - Shared-filesystem scope: {'DIST_SHARED_FILESYSTEM': 'shared', 'DIST_INPUT_SHARED_FILESYSTEM': 'shared', 'DIST_OUTPUT_SHARED_FILESYSTEM': 'shared'} (set DIST_SHARED_FILESYSTEM=0 for per-node local storage).
+12/09/2026 06:43:34 - INFO - halo.runtime.process_group - Initialized distributed: backend=nccl timeout=1:00:00 world_size=4
+/opt/trainer/lib/python3.12/site-packages/transformers/training_args.py:1541: FutureWarning: `gradient_checkpointing` is deprecated and will be removed in v6. Use `activation_checkpointing` instead.
+  warnings.warn(f"`{old}` is deprecated and will be removed in v6. Use `{new}` instead.", FutureWarning)
+/opt/trainer/lib/python3.12/site-packages/transformers/training_args.py:1541: FutureWarning: `gradient_checkpointing_kwargs` is deprecated and will be removed in v6. Use `activation_checkpointing_kwargs` instead.
+  warnings.warn(f"`{old}` is deprecated and will be removed in v6. Use `{new}` instead.", FutureWarning)
+[INFO|training_args.py:1845] 2026-12-09 06:43:34,259 >> PyTorch: setting up devices
+/opt/trainer/lib/python3.12/site-packages/transformers/training_args.py:1541: FutureWarning: `gradient_checkpointing` is deprecated and will be removed in v6. Use `activation_checkpointing` instead.
+  warnings.warn(f"`{old}` is deprecated and will be removed in v6. Use `{new}` instead.", FutureWarning)
+/opt/trainer/lib/python3.12/site-packages/transformers/training_args.py:1541: FutureWarning: `gradient_checkpointing_kwargs` is deprecated and will be removed in v6. Use `activation_checkpointing_kwargs` instead.
+  warnings.warn(f"`{old}` is deprecated and will be removed in v6. Use `{new}` instead.", FutureWarning)
+/opt/trainer/lib/python3.12/site-packages/transformers/training_args.py:1541: FutureWarning: `gradient_checkpointing` is deprecated and will be removed in v6. Use `activation_checkpointing` instead.
+  warnings.warn(f"`{old}` is deprecated and will be removed in v6. Use `{new}` instead.", FutureWarning)
+/opt/trainer/lib/python3.12/site-packages/transformers/training_args.py:1541: FutureWarning: `gradient_checkpointing` is deprecated and will be removed in v6. Use `activation_checkpointing` instead.
+  warnings.warn(f"`{old}` is deprecated and will be removed in v6. Use `{new}` instead.", FutureWarning)
+/opt/trainer/lib/python3.12/site-packages/transformers/training_args.py:1541: FutureWarning: `gradient_checkpointing_kwargs` is deprecated and will be removed in v6. Use `activation_checkpointing_kwargs` instead.
+  warnings.warn(f"`{old}` is deprecated and will be removed in v6. Use `{new}` instead.", FutureWarning)
+/opt/trainer/lib/python3.12/site-packages/transformers/training_args.py:1541: FutureWarning: `gradient_checkpointing_kwargs` is deprecated and will be removed in v6. Use `activation_checkpointing_kwargs` instead.
+  warnings.warn(f"`{old}` is deprecated and will be removed in v6. Use `{new}` instead.", FutureWarning)
+[INFO|training_args.py:1845] 2026-12-09 06:43:34,278 >> PyTorch: setting up devices
+[INFO|training_args.py:1845] 2026-12-09 06:43:34,278 >> PyTorch: setting up devices
+[INFO|training_args.py:1845] 2026-12-09 06:43:34,278 >> PyTorch: setting up devices
+12/09/2026 06:43:35 - INFO - halo.distributed.parallelism_config - ============================================================
+PARALLELISM: DATA PARALLEL
+  World: 4 (1 nodes × 4 GPUs)
+  Data parallel: 4 distinct batches
+  Gradient sync: 4 ranks
+============================================================
+[INFO|configuration_utils.py:1037] 2026-12-09 06:43:35,794 >> loading configuration file config.json from cache at /tmp/halo-cache/hf/hub/models--google--gemma-4-26B-A4B-it/snapshots/4d7ae4984b7db7de8f8457170b3f1a419ee76d52/config.json
+[INFO|configuration_utils.py:1109] 2026-12-09 06:43:35,799 >> Model config Gemma4Config {
+  "architectures": [
+    "Gemma4ForConditionalGeneration"
+  ],
+  "audio_config": null,
+  "audio_token_id": 258881,
+  "boa_token_id": 256000,
+  "boi_token_id": 255999,
+  "dtype": "bfloat16",
+  "eoa_token_id": 258883,
+  "eoa_token_index": 258883,
+  "eoi_token_id": 258882,
+  "eos_token_id": [
+    1,
+    106
+  ],
+  "image_token_id": 258880,
+  "initializer_range": 0.02,
+  "model_type": "gemma4",
+  "text_config": {
+    "attention_bias": false,
+    "attention_dropout": 0.0,
+    "attention_k_eq_v": true,
+    "bos_token_id": 2,
+    "dtype": "bfloat16",
+    "enable_moe_block": true,
+    "eos_token_id": 1,
+    "final_logit_softcapping": 30.0,
+    "head_dim": 256,
+    "hidden_activation": "gelu_pytorch_tanh",
+    "hidden_size": 2816,
+    "hidden_size_per_layer_input": 0,
+    "initializer_range": 0.02,
+    "intermediate_size": 2112,
+    "layer_types": [
+      "sliding_attention",
+      "sliding_attention",
+      "sliding_attention",
+      "sliding_attention",
+      "sliding_attention",
+      "full_attention",
+      "sliding_attention",
+      "sliding_attention",
+      "sliding_attention",
+      "sliding_attention",
+      "sliding_attention",
+      "full_attention",
+      "sliding_attention",
+      "sliding_attention",
+      "sliding_attention",
+      "sliding_attention",
+      "sliding_attention",
+      "full_attention",
+      "sliding_attention",
+      "sliding_attention",
+      "sliding_attention",
+      "sliding_attention",
+      "sliding_attention",
+      "full_attention",
+      "sliding_attention",
+      "sliding_attention",
+      "sliding_attention",
+      "sliding_attention",
+      "sliding_attention",
+      "full_attention"
+    ],
+    "max_position_embeddings": 262144,
+    "model_type": "gemma4_text",
+    "moe_intermediate_size": 704,
+    "num_attention_heads": 16,
+    "num_experts": 128,
+    "num_hidden_layers": 30,
+    "num_key_value_heads": 8,
+    "num_kv_shared_layers": 0,
+    "pad_token_id": 0,
+    "per_layer_config": {
+      "05": {
+        "head_dim": 512,
+        "num_key_value_heads": 2
+      },
+      "11": {
+        "head_dim": 512,
+        "num_key_value_heads": 2
+      },
+      "17": {
+        "head_dim": 512,
+        "num_key_value_heads": 2
+      },
+      "23": {
+        "head_dim": 512,
+        "num_key_value_heads": 2
+      },
+      "29": {
+        "head_dim": 512,
+        "num_key_value_heads": 2
+      }
+    },
+    "rms_norm_eps": 1e-06,
+    "rope_parameters": {
+      "full_attention": {
+        "partial_rotary_factor": 0.25,
+        "rope_theta": 1000000.0,
+        "rope_type": "proportional"
+      },
+      "sliding_attention": {
+        "rope_theta": 10000.0,
+        "rope_type": "default"
+      }
+    },
+    "sliding_window": 1024,
+    "tie_word_embeddings": true,
+    "top_k_experts": 8,
+    "use_bidirectional_attention": "vision",
+    "use_cache": true,
+    "use_double_wide_mlp": false,
+    "vocab_size": 262144,
+    "vocab_size_per_layer_input": 262144
+  },
+  "tie_word_embeddings": true,
+  "transformers_version": "5.24.1",
+  "video_token_id": 258884,
+  "vision_config": {
+    "attention_bias": false,
+    "attention_dropout": 0.0,
+    "default_output_length": 280,
+    "dtype": "bfloat16",
+    "global_head_dim": 72,
+    "head_dim": 72,
+    "hidden_activation": "gelu_pytorch_tanh",
+    "hidden_size": 1152,
+    "initializer_range": 0.02,
+    "intermediate_size": 4304,
+    "max_position_embeddings": 131072,
+    "model_type": "gemma4_vision",
+    "num_attention_heads": 16,
+    "num_hidden_layers": 27,
+    "num_key_value_heads": 16,
+    "patch_size": 16,
+    "pooling_kernel_size": 3,
+    "position_embedding_size": 10240,
+    "rms_norm_eps": 1e-06,
+    "rope_parameters": {
+      "rope_theta": 100.0,
+      "rope_type": "axial"
+    },
+    "standardize": true,
+    "use_clipped_linears": false
+  },
+  "vision_soft_tokens_per_image": 280
+}
+
+12/09/2026 06:43:35 - INFO - halo.data.pipeline.coordinated_map - [loading dataset /tmp/halo-cache/tmp/spec-gate-tasks-o4c28f5n/0.jsonl] Main (rank 0)...
+12/09/2026 06:43:35 - INFO - halo.data.sources.loading - Loading dataset from local file: /tmp/halo-cache/tmp/spec-gate-tasks-o4c28f5n/0.jsonl
+
+
+Generating train split: 0 examples [00:00, ? examples/s][A
+Generating train split: 150 examples [00:00, 58947.40 examples/s]
+12/09/2026 06:43:36 - INFO - halo.data.pipeline.coordinated_map - [loading dataset /tmp/halo-cache/tmp/spec-gate-tasks-o4c28f5n/0.jsonl] Main (rank 0) completed
+12/09/2026 06:43:36 - INFO - halo.data.pipeline.coordinated_map - [loading dataset /tmp/halo-cache/tmp/spec-gate-tasks-i9h03713/0.jsonl] Rank 1 from the main rank's output...
+12/09/2026 06:43:36 - INFO - halo.data.pipeline.coordinated_map - [loading dataset /tmp/halo-cache/tmp/spec-gate-tasks-gt3ym9kp/0.jsonl] Rank 3 from the main rank's output...
+12/09/2026 06:43:36 - INFO - halo.data.pipeline.coordinated_map - [loading dataset /tmp/halo-cache/tmp/spec-gate-tasks-x09jtdtm/0.jsonl] Rank 2 from the main rank's output...
+
+
+Generating train split: 0 examples [00:00, ? examples/s][A
+Generating train split: 150 examples [00:00, 55270.63 examples/s]
+12/09/2026 06:43:36 - INFO - halo.data.pipeline.coordinated_map - [loading dataset /tmp/halo-cache/tmp/spec-gate-tasks-i9h03713/0.jsonl] Rank 1 from the main rank's output completed
+
+
+Generating train split: 0 examples [00:00, ? examples/s][A
+Generating train split: 150 examples [00:00, 53498.78 examples/s]
+12/09/2026 06:43:36 - INFO - halo.data.pipeline.coordinated_map - [loading dataset /tmp/halo-cache/tmp/spec-gate-tasks-gt3ym9kp/0.jsonl] Rank 3 from the main rank's output completed
+
+
+Generating train split: 0 examples [00:00, ? examples/s][A
+Generating train split: 150 examples [00:00, 58497.96 examples/s]
+12/09/2026 06:43:36 - INFO - halo.data.pipeline.coordinated_map - [loading dataset /tmp/halo-cache/tmp/spec-gate-tasks-x09jtdtm/0.jsonl] Rank 2 from the main rank's output completed
+12/09/2026 06:43:36 - INFO - halo.data.pipeline.coordinated_map - [filter operation (filtering empty prompt (train))] Main (rank 0)...
+
+
+filtering empty prompt (train):   0%|          | 0/150 [00:00<?, ? examples/s][A
+filtering empty prompt (train): 100%|██████████| 150/150 [00:00<00:00, 35145.84 examples/s]
+12/09/2026 06:43:36 - INFO - halo.data.pipeline.coordinated_map - [filter operation (filtering empty prompt (train))] Main (rank 0) completed
+12/09/2026 06:43:36 - INFO - halo.data.pipeline.coordinated_map - [filter operation (filtering empty prompt (train))] Rank 2 from the main rank's output...
+12/09/2026 06:43:36 - INFO - halo.data.pipeline.coordinated_map - [filter operation (filtering empty prompt (train))] Rank 1 from the main rank's output...
+12/09/2026 06:43:36 - INFO - halo.data.pipeline.coordinated_map - [filter operation (filtering empty prompt (train))] Rank 3 from the main rank's output...
+
+
+
+filtering empty prompt (train):   0%|          | 0/150 [00:00<?, ? examples/s][A
+filtering empty prompt (train):   0%|          | 0/150 [00:00<?, ? examples/s][A
+
+filtering empty prompt (train):   0%|          | 0/150 [00:00<?, ? examples/s][A
+filtering empty prompt (train): 100%|██████████| 150/150 [00:00<00:00, 33005.23 examples/s]
+12/09/2026 06:43:36 - INFO - halo.data.pipeline.coordinated_map - [filter operation (filtering empty prompt (train))] Rank 1 from the main rank's output completed
+
+filtering empty prompt (train): 100%|██████████| 150/150 [00:00<00:00, 29839.95 examples/s]
+12/09/2026 06:43:36 - INFO - halo.data.pipeline.coordinated_map - [filter operation (filtering empty prompt (train))] Rank 2 from the main rank's output completed
+
+filtering empty prompt (train): 100%|██████████| 150/150 [00:00<00:00, 30417.02 examples/s]
+12/09/2026 06:43:36 - INFO - halo.data.pipeline.coordinated_map - [filter operation (filtering empty prompt (train))] Rank 3 from the main rank's output completed
+12/09/2026 06:43:36 - INFO - halo.data.sources.corpus - Normalizing dataset schemas before concatenation...
+12/09/2026 06:43:36 - INFO - halo.data.sources.corpus - Concatenating 1 training datasets
+12/09/2026 06:43:36 - WARNING - halo.data.sources.corpus - Dataset /tmp/halo-cache/tmp/spec-gate-tasks-o4c28f5n/0.jsonl has no test split, using first 100 samples as test
+12/09/2026 06:43:36 - INFO - halo.data.sources.loading - Training data after schema normalization: 150
+12/09/2026 06:43:36 - INFO - halo.data.sources.loading - Columns in training dataset: ['prompt', 'id', 'source', 'tests', 'hidden_tests']
+12/09/2026 06:43:36 - INFO - halo.data.sources.loading - Test data after schema normalization: 100
+12/09/2026 06:43:36 - INFO - halo.data.sources.loading - Columns in test dataset: ['prompt', 'id', 'source', 'tests', 'hidden_tests']
+12/09/2026 06:43:36 - WARNING - halo_environmental_grpo - No 'answer' column in ['/tmp/halo-cache/tmp/spec-gate-tasks-o4c28f5n/0.jsonl']: rows carry no answer. An environment that grades against one refuses this dataset at trainer construction; one that grades against an answer only where a row has one pays every episode for completing the task instead.
+
+
+Downloading bytes:           |  0.00B            [A
+
+Reconstructing (incomplete total...): |          |  0.00B /  0.00B            [A
+
+Fetching 11 files:   0%|          | 0/11 [00:00<?, ?it/s][A
+
+Reconstructing (incomplete total...):   0%|          |  0.00B / 28.0kB            [A
+
+Reconstructing (incomplete total...):  94%|█████████▍| 28.0kB / 29.7kB            [A
+Fetching 11 files: 100%|██████████| 11/11 [00:00<00:00, 152.15it/s]
+
+
+Download complete: ██████████| 29.7kB            [A
+
+Reconstruction complete: 100%|██████████| 29.7kB / 29.7kB                         [A[INFO|configuration_utils.py:1037] 2026-12-09 06:43:36,621 >> loading configuration file config.json from cache at /tmp/halo-cache/hf/hub/models--google--gemma-4-26B-A4B-it/snapshots/4d7ae4984b7db7de8f8457170b3f1a419ee76d52/config.json
+[INFO|configuration_utils.py:1109] 2026-12-09 06:43:36,626 >> Model config Gemma4Config {
+  "architectures": [
+    "Gemma4ForConditionalGeneration"
+  ],
+  "audio_config": null,
+  "audio_token_id": 258881,
+  "boa_token_id": 256000,
+  "boi_token_id": 255999,
+  "dtype": "bfloat16",
+  "eoa_token_id": 258883,
+  "eoa_token_index": 258883,
+  "eoi_token_id": 258882,
+  "eos_token_id": [
+    1,
+    106
+  ],
+  "image_token_id": 258880,
+  "initializer_range": 0.02,
+  "model_type": "gemma4",
+  "text_config": {
+    "attention_bias": false,
+    "attention_dropout": 0.0,
+    "attention_k_eq_v": true,
+    "bos_token_id": 2,
+    "dtype": "bfloat16",
+    "enable_moe_block": true,
+    "eos_token_id": 1,
+    "final_logit_softcapping": 30.0,
+    "head_dim": 256,
+    "hidden_activation": "gelu_pytorch_tanh",
+    "hidden_size": 2816,
+    "hidden_size_per_layer_input": 0,
+    "initializer_range": 0.02,
+    "intermediate_size": 2112,
+    "layer_types": [
+      "sliding_attention",
+      "sliding_attention",
+      "sliding_attention",
+      "sliding_attention",
+      "sliding_attention",
+      "full_attention",
+      "sliding_attention",
+      "sliding_attention",
+      "sliding_attention",
+      "sliding_attention",
+      "sliding_attention",
+      "full_attention",
+      "sliding_attention",
+      "sliding_attention",
+      "sliding_attention",
+      "sliding_attention",
+      "sliding_attention",
+      "full_attention",
+      "sliding_attention",
+      "sliding_attention",
+      "sliding_attention",
+      "sliding_attention",
+      "sliding_attention",
+      "full_attention",
+      "sliding_attention",
+      "sliding_attention",
+      "sliding_attention",
+      "sliding_attention",
+      "sliding_attention",
+      "full_attention"
+    ],
+    "max_position_embeddings": 262144,
+    "model_type": "gemma4_text",
+    "moe_intermediate_size": 704,
+    "num_attention_heads": 16,
+    "num_experts": 128,
+    "num_hidden_layers": 30,
+    "num_key_value_heads": 8,
+    "num_kv_shared_layers": 0,
+    "pad_token_id": 0,
+    "per_layer_config": {
+      "05": {
+        "head_dim": 512,
+        "num_key_value_heads": 2
+      },
+      "11": {
+        "head_dim": 512,
+        "num_key_value_heads": 2
+      },
+      "17": {
+        "head_dim": 512,
+        "num_key_value_heads": 2
+      },
+      "23": {
+        "head_dim": 512,
+        "num_key_value_heads": 2
+      },
+      "29": {
+        "head_dim": 512,
+        "num_key_value_heads": 2
+      }
+    },
+    "rms_norm_eps": 1e-06,
+    "rope_parameters": {
+      "full_attention": {
+        "partial_rotary_factor": 0.25,
+        "rope_theta": 1000000.0,
+        "rope_type": "proportional"
+      },
+      "sliding_attention": {
+        "rope_theta": 10000.0,
+        "rope_type": "default"
+      }
+    },
+    "sliding_window": 1024,
+    "tie_word_embeddings": true,
+    "top_k_experts": 8,
+    "use_bidirectional_attention": "vision",
+    "use_cache": true,
+    "use_double_wide_mlp": false,
+    "vocab_size": 262144,
+    "vocab_size_per_layer_input": 262144
+  },
+  "tie_word_embeddings": true,
+  "transformers_version": "5.24.1",
+  "video_token_id": 258884,
+  "vision_config": {
+    "attention_bias": false,
+    "attention_dropout": 0.0,
+    "default_output_length": 280,
+    "dtype": "bfloat16",
+    "global_head_dim": 72,
+    "head_dim": 72,
+    "hidden_activation": "gelu_pytorch_tanh",
+    "hidden_size": 1152,
+    "initializer_range": 0.02,
+    "intermediate_size": 4304,
+    "max_position_embeddings": 131072,
+    "model_type": "gemma4_vision",
+    "num_attention_heads": 16,
+    "num_hidden_layers": 27,
+    "num_key_value_heads": 16,
+    "patch_size": 16,
+    "pooling_kernel_size": 3,
+    "position_embedding_size": 10240,
+    "rms_norm_eps": 1e-06,
+    "rope_parameters": {
+      "rope_theta": 100.0,
+      "rope_type": "axial"
+    },
+    "standardize": true,
+    "use_clipped_linears": false
+  },
+  "vision_soft_tokens_per_image": 280
+}
+
+12/09/2026 06:43:36 - WARNING - halo.models.attention.backend_setup - cuDNN SDPA is off on this SM 9.0 GPU: cuDNN 9.19.0 returns NaN in the query gradient of a masked call at a key length 64 mod 128 (pytorch/pytorch#196678), which a padded batch hits as a skipped optimizer step. Masked SDPA calls run the mem-efficient kernel instead. cuDNN 9.26.0 lifts this.
+12/09/2026 06:43:36 - WARNING - halo.models.attention.backend_setup - Wide-head SDPA patch: forcing mem-efficient SDPA and use_gqa_in_sdpa=False PROCESS-GLOBALLY — every other sdpa model in this process (e.g. a frozen teacher beside a narrower-headed policy) takes the manual-KV-repeat path too (numerics identical; perf/memory only).
+12/09/2026 06:43:36 - INFO - halo.models.attention.backend_setup - Forced mem-efficient SDPA + manual KV repeat for heads wider than 256 (unlocks seq>20k by avoiding the math kernel's score matrix)
+12/09/2026 06:43:36 - INFO - halo.models.attention.sdpa_flex_sliding - Registered attention 'sdpa_flex_sliding': masked causal layers (sliding windows, packed documents) on compiled block-sparse FlexAttention, mem-efficient-only global layers on matmul attention or, on packed rows past its budget, per-document mem-efficient attention, the rest on SDPA.
+12/09/2026 06:43:36 - INFO - halo.models.attention.sdpa_flex_sliding - Registered attention 'sdpa_flex_sliding': masked causal layers (sliding windows, packed documents) on compiled block-sparse FlexAttention, mem-efficient-only global layers on matmul attention or, on packed rows past its budget, per-document mem-efficient attention, the rest on SDPA.
+12/09/2026 06:43:36 - INFO - halo.models.attention.sdpa_flex_sliding - Registered attention 'sdpa_flex_sliding': masked causal layers (sliding windows, packed documents) on compiled block-sparse FlexAttention, mem-efficient-only global layers on matmul attention or, on packed rows past its budget, per-document mem-efficient attention, the rest on SDPA.
+12/09/2026 06:43:36 - INFO - halo.models.attention.sdpa_flex_sliding - Registered attention 'sdpa_flex_sliding': masked causal layers (sliding windows, packed documents) on compiled block-sparse FlexAttention, mem-efficient-only global layers on matmul attention or, on packed rows past its budget, per-document mem-efficient attention, the rest on SDPA.
+12/09/2026 06:43:36 - INFO - halo.model_loading.liger.dispatch - Liger Kernel not available for model_type=gemma4; falling back to text sub-config model_type=gemma4_text (toolkit applier)
+12/09/2026 06:43:36 - INFO - halo.model_loading.liger.dispatch - Applying Liger Kernel for gemma4_text: {'rope': False, 'cross_entropy': True, 'fused_linear_cross_entropy': False, 'rms_norm': True, 'geglu': True}
+12/09/2026 06:43:36 - INFO - halo.model_loading.liger.applier - Liger Kernel applied to gemma4_text: apply_liger_kernel_to_gemma4_text(), RMSNorm(Gemma4RMSNorm), GLU(Gemma4TextMLP), CrossEntropy
+12/09/2026 06:43:36 - INFO - halo.model_loading.liger.dispatch - ✓ Liger Kernel applied for gemma4_text
+[INFO|configuration_utils.py:1037] 2026-12-09 06:43:36,649 >> loading configuration file config.json from cache at /tmp/halo-cache/hf/hub/models--google--gemma-4-26B-A4B-it/snapshots/4d7ae4984b7db7de8f8457170b3f1a419ee76d52/config.json
+[INFO|configuration_utils.py:1109] 2026-12-09 06:43:36,654 >> Model config Gemma4Config {
+  "architectures": [
+    "Gemma4ForConditionalGeneration"
+  ],
+  "audio_config": null,
+  "audio_token_id": 258881,
+  "boa_token_id": 256000,
+  "boi_token_id": 255999,
+  "dtype": "bfloat16",
+  "eoa_token_id": 258883,
+  "eoa_token_index": 258883,
+  "eoi_token_id": 258882,
+  "eos_token_id": [
+    1,
+    106
+  ],
+  "image_token_id": 258880,
+  "initializer_range": 0.02,
+  "model_type": "gemma4",
+  "text_config": {
+    "attention_bias": false,
+    "attention_dropout": 0.0,
+    "attention_k_eq_v": true,
+    "bos_token_id": 2,
+    "dtype": "bfloat16",
+    "enable_moe_block": true,
+    "eos_token_id": 1,
+    "final_logit_softcapping": 30.0,
+    "head_dim": 256,
+    "hidden_activation": "gelu_pytorch_tanh",
+    "hidden_size": 2816,
+    "hidden_size_per_layer_input": 0,
+    "initializer_range": 0.02,
+    "intermediate_size": 2112,
+    "layer_types": [
+      "sliding_attention",
+      "sliding_attention",
+      "sliding_attention",
+      "sliding_attention",
+      "sliding_attention",
+      "full_attention",
+      "sliding_attention",
+      "sliding_attention",
+      "sliding_attention",
+      "sliding_attention",
+      "sliding_attention",
+      "full_attention",
+      "sliding_attention",
+      "sliding_attention",
+      "sliding_attention",
+      "sliding_attention",
+      "sliding_attention",
+      "full_attention",
+      "sliding_attention",
+      "sliding_attention",
+      "sliding_attention",
+      "sliding_attention",
+      "sliding_attention",
+      "full_attention",
+      "sliding_attention",
+      "sliding_attention",
+      "sliding_attention",
+      "sliding_attention",
+      "sliding_attention",
+      "full_attention"
+    ],
+    "max_position_embeddings": 262144,
+    "model_type": "gemma4_text",
+    "moe_intermediate_size": 704,
+    "num_attention_heads": 16,
+    "num_experts": 128,
+    "num_hidden_layers": 30,
+    "num_key_value_heads": 8,
+    "num_kv_shared_layers": 0,
+    "pad_token_id": 0,
+    "per_layer_config": {
+      "05": {
+        "head_dim": 512,
+        "num_key_value_heads": 2
+      },
+      "11": {
+        "head_dim": 512,
+        "num_key_value_heads": 2
+      },
+      "17": {
+        "head_dim": 512,
+        "num_key_value_heads": 2
+      },
+      "23": {
+        "head_dim": 512,
+        "num_key_value_heads": 2
+      },
+      "29": {
+        "head_dim": 512,
+        "num_key_value_heads": 2
+      }
+    },
+    "rms_norm_eps": 1e-06,
+    "rope_parameters": {
+      "full_attention": {
+        "partial_rotary_factor": 0.25,
+        "rope_theta": 1000000.0,
+        "rope_type": "proportional"
+      },
+      "sliding_attention": {
+        "rope_theta": 10000.0,
+        "rope_type": "default"
+      }
+    },
+    "sliding_window": 1024,
+    "tie_word_embeddings": true,
+    "top_k_experts": 8,
+    "use_bidirectional_attention": "vision",
+    "use_cache": true,
+    "use_double_wide_mlp": false,
+    "vocab_size": 262144,
+    "vocab_size_per_layer_input": 262144
+  },
+  "tie_word_embeddings": true,
+  "transformers_version": "5.24.1",
+  "video_token_id": 258884,
+  "vision_config": {
+    "attention_bias": false,
+    "attention_dropout": 0.0,
+    "default_output_length": 280,
+    "dtype": "bfloat16",
+    "global_head_dim": 72,
+    "head_dim": 72,
+    "hidden_activation": "gelu_pytorch_tanh",
+    "hidden_size": 1152,
+    "initializer_range": 0.02,
+    "intermediate_size": 4304,
+    "max_position_embeddings": 131072,
+    "model_type": "gemma4_vision",
+    "num_attention_heads": 16,
+    "num_hidden_layers": 27,
+    "num_key_value_heads": 16,
+    "patch_size": 16,
+    "pooling_kernel_size": 3,
+    "position_embedding_size": 10240,
+    "rms_norm_eps": 1e-06,
+    "rope_parameters": {
+      "rope_theta": 100.0,
+      "rope_type": "axial"
+    },
+    "standardize": true,
+    "use_clipped_linears": false
+  },
+  "vision_soft_tokens_per_image": 280
+}
+
+
+Download complete: ██████████| 29.7kB            
+
+Reconstruction complete: 100%|██████████| 29.7kB / 29.7kB            
+12/09/2026 06:43:39 - INFO - halo.model_loading.tokenizer_setup - Loading chat template from file: jinja-templates/gemma4/gemma4-reasoning-effort.jinja
+12/09/2026 06:43:39 - INFO - halo.distributed.expert_parallel.config - EP Process Groups created (node-local):
+12/09/2026 06:43:39 - INFO - halo.distributed.expert_parallel.config -   - Number of EP groups: 4
+12/09/2026 06:43:39 - INFO - halo.distributed.expert_parallel.config -   - EP group ranks (rank 0): [0]
+12/09/2026 06:43:39 - INFO - halo.distributed.expert_parallel.config -   - Expert replica ranks (rank 0): [0, 1, 2, 3]
+12/09/2026 06:43:39 - INFO - halo.distributed.expert_parallel.config -   - Needs expert grad sync: True
+12/09/2026 06:43:39 - INFO - halo.distributed.expert_parallel.config - EP Config (node-local): ep_size=1, ep_group_size=1, world_size=4
+12/09/2026 06:43:39 - INFO - halo.distributed.expert_parallel.config -   NVLink domains=1, GPUs/domain=4
+12/09/2026 06:43:39 - INFO - halo.distributed.expert_parallel.config -   Gradient sync: 4 ranks
+12/09/2026 06:43:39 - INFO - halo.distributed.expert_parallel.config - EP and DP work orthogonally - experts can receive tokens from any batch
+[INFO|modeling_utils.py:764] 2026-12-09 06:43:39,308 >> loading weights file model.safetensors from cache at /tmp/halo-cache/hf/hub/models--google--gemma-4-26B-A4B-it/snapshots/4d7ae4984b7db7de8f8457170b3f1a419ee76d52/model.safetensors.index.json
+[INFO|configuration_utils.py:1154] 2026-12-09 06:43:39,311 >> Generate config GenerationConfig {
+  "eos_token_id": [
+    1,
+    106
+  ],
+  "output_attentions": false,
+  "output_hidden_states": false
+}
+
+
+
+Loading weights:   0%|          | 0/1013 [00:00<?, ?it/s][A
+
+Loading weights:   0%|          | 0/1013 [00:00<?, ?it/s][A
+
+Loading weights:   5%|▌         | 52/1013 [00:01<00:18, 51.94it/s][A
+
+Loading weights:   6%|▌         | 62/1013 [00:01<00:15, 61.95it/s][A
+
+
+Loading weights:  13%|█▎        | 135/1013 [00:02<00:13, 63.56it/s][A
+Loading weights:  13%|█▎        | 135/1013 [00:02<00:14, 62.26it/s][A
+
+Loading weights:  22%|██▏       | 223/1013 [00:03<00:11, 71.30it/s][A
+
+Loading weights:  22%|██▏       | 223/1013 [00:03<00:11, 70.08it/s][A
+
+Loading weights:  31%|███       | 310/1013 [00:04<00:09, 74.49it/s][A
+
+Loading weights:  31%|███       | 309/1013 [00:04<00:09, 73.35it/s][A
+
+Loading weights:  39%|███▉      | 397/1013 [00:05<00:08, 75.79it/s][A
+
+Loading weights:  39%|███▉      | 396/1013 [00:05<00:08, 75.33it/s][A
+
+
+Loading weights:  48%|████▊     | 485/1013 [00:06<00:06, 76.00it/s][A
+Loading weights:  48%|████▊     | 485/1013 [00:06<00:06, 76.20it/s][A
+
+
+Loading weights:  56%|█████▋    | 572/1013 [00:07<00:05, 75.34it/s][A
+Loading weights:  56%|█████▋    | 572/1013 [00:07<00:05, 75.20it/s][A
+
+Loading weights:  81%|████████  | 822/1013 [00:08<00:01, 126.18it/s][A
+
+Loading weights:  82%|████████▏ | 827/1013 [00:08<00:01, 127.45it/s][A
+Loading weights: 100%|██████████| 1013/1013 [00:08<00:00, 113.50it/s]
+
+Loading weights: 100%|██████████| 1013/1013 [00:08<00:00, 113.61it/s]
+[INFO|configuration_utils.py:1110] 2026-12-09 06:43:49,480 >> loading configuration file generation_config.json from cache at /tmp/halo-cache/hf/hub/models--google--gemma-4-26B-A4B-it/snapshots/4d7ae4984b7db7de8f8457170b3f1a419ee76d52/generation_config.json
+[INFO|configuration_utils.py:1154] 2026-12-09 06:43:49,481 >> Generate config GenerationConfig {
+  "bos_token_id": 2,
+  "do_sample": true,
+  "eos_token_id": [
+    1,
+    106,
+    50
+  ],
+  "pad_token_id": 0,
+  "temperature": 1.0,
+  "top_k": 64,
+  "top_p": 0.95
+}
+
+
+
+Loading weights:   0%|          | 0/1013 [00:00<?, ?it/s][A
+
+Loading weights:   0%|          | 0/1013 [00:00<?, ?it/s][A
+
+Loading weights:   7%|▋         | 69/1013 [00:01<00:14, 64.05it/s][A
+
+Loading weights:   7%|▋         | 69/1013 [00:01<00:17, 55.38it/s][A
+
+Loading weights:  13%|█▎        | 135/1013 [00:02<00:13, 63.45it/s][A
+
+Loading weights:  15%|█▌        | 157/1013 [00:02<00:12, 69.00it/s][A
+
+Loading weights:  22%|██▏       | 223/1013 [00:03<00:11, 71.58it/s][A
+
+Loading weights:  24%|██▍       | 245/1013 [00:03<00:10, 74.16it/s][A
+
+Loading weights:  31%|███       | 309/1013 [00:04<00:09, 74.50it/s][A
+
+Loading weights:  33%|███▎      | 331/1013 [00:04<00:08, 76.09it/s][A
+
+Loading weights:  39%|███▉      | 397/1013 [00:05<00:08, 75.71it/s][A
+
+Loading weights:  41%|████▏     | 419/1013 [00:05<00:07, 78.12it/s][A
+
+Loading weights:  48%|████▊     | 485/1013 [00:06<00:06, 76.50it/s][A
+
+Loading weights:  50%|█████     | 507/1013 [00:06<00:06, 79.43it/s][A
+
+Loading weights:  56%|█████▋    | 572/1013 [00:07<00:05, 77.75it/s][A
+
+Loading weights:  59%|█████▊    | 594/1013 [00:07<00:05, 79.63it/s][A
+Loading weights: 100%|██████████| 1013/1013 [00:08<00:00, 118.82it/s]
+
+
+Loading weights:  95%|█████████▍| 960/1013 [00:08<00:00, 170.15it/s][A
+Loading weights: 100%|██████████| 1013/1013 [00:08<00:00, 116.72it/s]
+12/09/2026 06:43:58 - INFO - halo.model_loading.buffer_repair - Fixed 3 rotary embedding inv_freq buffer(s) to float32
+12/09/2026 06:43:58 - INFO - halo.model_loading.buffer_repair - Fixed 1 non-persistent buffer(s)
+12/09/2026 06:43:58 - INFO - halo.model_loading.buffer_repair - Fixed 3 rotary embedding inv_freq buffer(s) to float32
+12/09/2026 06:43:58 - INFO - halo.model_loading.buffer_repair - Fixed 1 non-persistent buffer(s)
+12/09/2026 06:43:58 - INFO - halo.model_loading.buffer_repair - Fixed 3 rotary embedding inv_freq buffer(s) to float32
+12/09/2026 06:43:58 - INFO - halo.model_loading.buffer_repair - Fixed 1 non-persistent buffer(s)
+12/09/2026 06:43:58 - INFO - halo.model_loading.buffer_repair - Fixed 3 rotary embedding inv_freq buffer(s) to float32
+12/09/2026 06:43:58 - INFO - halo.model_loading.buffer_repair - Fixed 1 non-persistent buffer(s)
+12/09/2026 06:43:58 - INFO - halo.distributed.expert_parallel.parallelize - Patching model for EP with DeepEP (ep_size=1)
+12/09/2026 06:43:58 - INFO - halo.distributed.expert_parallel.parallelize - Patching model for EP with DeepEP (ep_size=1)
+12/09/2026 06:43:58 - INFO - halo.distributed.expert_parallel.parallelize - Patching model for EP with DeepEP (ep_size=1)
+12/09/2026 06:43:58 - INFO - halo.distributed.expert_parallel.parallelize - Patching model for EP with DeepEP (ep_size=1)
+12/09/2026 06:43:58 - INFO - halo.distributed.expert_parallel.config - EP Config finalized: ep_size=1 distribution, ep_group_size=1, 128 experts
+12/09/2026 06:43:58 - INFO - halo.distributed.expert_parallel.config -   - Global rank 0, EP rank 0: 128 experts (indices 0-127)
+12/09/2026 06:43:58 - INFO - halo.distributed.expert_parallel.config - Expert and Data Parallelism work orthogonally:
+12/09/2026 06:43:58 - INFO - halo.distributed.expert_parallel.config -   - 4 ranks total, 4 EP groups
+12/09/2026 06:43:58 - INFO - halo.distributed.expert_parallel.config -   - Each EP group has 1 ranks, 1-way expert distribution
+12/09/2026 06:43:58 - INFO - halo.distributed.expert_parallel.config -   - All 4 ranks participate in gradient sync (DP)
+12/09/2026 06:43:58 - INFO - halo.distributed.expert_parallel.parallelize - Patched model.language_model.layers.0.experts (Gemma4TextExperts) -> EPGemma4MoELayer
+12/09/2026 06:43:58 - INFO - halo.distributed.expert_parallel.deepep.dispatcher - DeepEPDispatcher (noop): all experts local, ep_size=1
+12/09/2026 06:43:58 - INFO - halo.distributed.expert_parallel.moe_layer.layer - EPGemma4MoELayer: 128/128 experts per EP rank, wire_width=2816, grouped_mm=True, glu_combine=gelu_tanh, fp32_router=False, fp32_experts=False
+12/09/2026 06:43:58 - INFO - halo.distributed.expert_parallel.parallelize - Patched model.language_model.layers.1.experts (Gemma4TextExperts) -> EPGemma4MoELayer
+12/09/2026 06:43:58 - INFO - halo.distributed.expert_parallel.deepep.dispatcher - DeepEPDispatcher (noop): all experts local, ep_size=1
+12/09/2026 06:43:58 - INFO - halo.distributed.expert_parallel.moe_layer.layer - EPGemma4MoELayer: 128/128 experts per EP rank, wire_width=2816, grouped_mm=True, glu_combine=gelu_tanh, fp32_router=False, fp32_experts=False
+12/09/2026 06:43:58 - INFO - halo.distributed.expert_parallel.parallelize - Patched model.language_model.layers.2.experts (Gemma4TextExperts) -> EPGemma4MoELayer
+12/09/2026 06:43:58 - INFO - halo.distributed.expert_parallel.deepep.dispatcher - DeepEPDispatcher (noop): all experts local, ep_size=1
+12/09/2026 06:43:58 - INFO - halo.distributed.expert_parallel.moe_layer.layer - EPGemma4MoELayer: 128/128 experts per EP rank, wire_width=2816, grouped_mm=True, glu_combine=gelu_tanh, fp32_router=False, fp32_experts=False
+12/09/2026 06:43:58 - INFO - halo.distributed.expert_parallel.parallelize - Patched model.language_model.layers.3.experts (Gemma4TextExperts) -> EPGemma4MoELayer
+12/09/2026 06:43:58 - INFO - halo.distributed.expert_parallel.deepep.dispatcher - DeepEPDispatcher (noop): all experts local, ep_size=1
+12/09/2026 06:43:58 - INFO - halo.distributed.expert_parallel.moe_layer.layer - EPGemma4MoELayer: 128/128 experts per EP rank, wire_width=2816, grouped_mm=True, glu_combine=gelu_tanh, fp32_router=False, fp32_experts=False
+12/09/2026 06:43:58 - INFO - halo.distributed.expert_parallel.parallelize - Patched model.language_model.layers.4.experts (Gemma4TextExperts) -> EPGemma4MoELayer
+12/09/2026 06:43:58 - INFO - halo.distributed.expert_parallel.deepep.dispatcher - DeepEPDispatcher (noop): all experts local, ep_size=1
+12/09/2026 06:43:58 - INFO - halo.distributed.expert_parallel.moe_layer.layer - EPGemma4MoELayer: 128/128 experts per EP rank, wire_width=2816, grouped_mm=True, glu_combine=gelu_tanh, fp32_router=False, fp32_experts=False
+12/09/2026 06:43:58 - INFO - halo.distributed.expert_parallel.parallelize - Patched model.language_model.layers.5.experts (Gemma4TextExperts) -> EPGemma4MoELayer
+12/09/2026 06:43:58 - INFO - halo.distributed.expert_parallel.deepep.dispatcher - DeepEPDispatcher (noop): all experts local, ep_size=1
+12/09/2026 06:43:58 - INFO - halo.distributed.expert_parallel.moe_layer.layer - EPGemma4MoELayer: 128/128 experts per EP rank, wire_width=2816, grouped_mm=True, glu_combine=gelu_tanh, fp32_router=False, fp32_experts=False
+12/09/2026 06:43:58 - INFO - halo.distributed.expert_parallel.parallelize - Patched model.language_model.layers.6.experts (Gemma4TextExperts) -> EPGemma4MoELayer
+12/09/2026 06:43:58 - INFO - halo.distributed.expert_parallel.deepep.dispatcher - DeepEPDispatcher (noop): all experts local, ep_size=1
+12/09/2026 06:43:58 - INFO - halo.distributed.expert_parallel.moe_layer.layer - EPGemma4MoELayer: 128/128 experts per EP rank, wire_width=2816, grouped_mm=True, glu_combine=gelu_tanh, fp32_router=False, fp32_experts=False
+12/09/2026 06:43:58 - INFO - halo.distributed.expert_parallel.parallelize - Patched model.language_model.layers.7.experts (Gemma4TextExperts) -> EPGemma4MoELayer
+12/09/2026 06:43:58 - INFO - halo.distributed.expert_parallel.deepep.dispatcher - DeepEPDispatcher (noop): all experts local, ep_size=1
+12/09/2026 06:43:58 - INFO - halo.distributed.expert_parallel.moe_layer.layer - EPGemma4MoELayer: 128/128 experts per EP rank, wire_width=2816, grouped_mm=True, glu_combine=gelu_tanh, fp32_router=False, fp32_experts=False
+12/09/2026 06:43:58 - INFO - halo.distributed.expert_parallel.parallelize - Patched model.language_model.layers.8.experts (Gemma4TextExperts) -> EPGemma4MoELayer
+12/09/2026 06:43:58 - INFO - halo.distributed.expert_parallel.deepep.dispatcher - DeepEPDispatcher (noop): all experts local, ep_size=1
+12/09/2026 06:43:58 - INFO - halo.distributed.expert_parallel.moe_layer.layer - EPGemma4MoELayer: 128/128 experts per EP rank, wire_width=2816, grouped_mm=True, glu_combine=gelu_tanh, fp32_router=False, fp32_experts=False
+12/09/2026 06:43:58 - INFO - halo.distributed.expert_parallel.parallelize - Patched model.language_model.layers.9.experts (Gemma4TextExperts) -> EPGemma4MoELayer
+12/09/2026 06:43:58 - INFO - halo.distributed.expert_parallel.deepep.dispatcher - DeepEPDispatcher (noop): all experts local, ep_size=1
+12/09/2026 06:43:58 - INFO - halo.distributed.expert_parallel.moe_layer.layer - EPGemma4MoELayer: 128/128 experts per EP rank, wire_width=2816, grouped_mm=True, glu_combine=gelu_tanh, fp32_router=False, fp32_experts=False
+12/09/2026 06:43:58 - INFO - halo.distributed.expert_parallel.parallelize - Patched model.language_model.layers.10.experts (Gemma4TextExperts) -> EPGemma4MoELayer
+12/09/2026 06:43:58 - INFO - halo.distributed.expert_parallel.deepep.dispatcher - DeepEPDispatcher (noop): all experts local, ep_size=1
+12/09/2026 06:43:58 - INFO - halo.distributed.expert_parallel.moe_layer.layer - EPGemma4MoELayer: 128/128 experts per EP rank, wire_width=2816, grouped_mm=True, glu_combine=gelu_tanh, fp32_router=False, fp32_experts=False
+12/09/2026 06:43:58 - INFO - halo.distributed.expert_parallel.parallelize - Patched model.language_model.layers.11.experts (Gemma4TextExperts) -> EPGemma4MoELayer
+12/09/2026 06:43:58 - INFO - halo.distributed.expert_parallel.deepep.dispatcher - DeepEPDispatcher (noop): all experts local, ep_size=1
+12/09/2026 06:43:58 - INFO - halo.distributed.expert_parallel.moe_layer.layer - EPGemma4MoELayer: 128/128 experts per EP rank, wire_width=2816, grouped_mm=True, glu_combine=gelu_tanh, fp32_router=False, fp32_experts=False
+12/09/2026 06:43:58 - INFO - halo.distributed.expert_parallel.parallelize - Patched model.language_model.layers.12.experts (Gemma4TextExperts) -> EPGemma4MoELayer
+12/09/2026 06:43:58 - INFO - halo.distributed.expert_parallel.deepep.dispatcher - DeepEPDispatcher (noop): all experts local, ep_size=1
+12/09/2026 06:43:58 - INFO - halo.distributed.expert_parallel.moe_layer.layer - EPGemma4MoELayer: 128/128 experts per EP rank, wire_width=2816, grouped_mm=True, glu_combine=gelu_tanh, fp32_router=False, fp32_experts=False
+12/09/2026 06:43:58 - INFO - halo.distributed.expert_parallel.parallelize - Patched model.language_model.layers.13.experts (Gemma4TextExperts) -> EPGemma4MoELayer
+12/09/2026 06:43:58 - INFO - halo.distributed.expert_parallel.deepep.dispatcher - DeepEPDispatcher (noop): all experts local, ep_size=1
+12/09/2026 06:43:58 - INFO - halo.distributed.expert_parallel.moe_layer.layer - EPGemma4MoELayer: 128/128 experts per EP rank, wire_width=2816, grouped_mm=True, glu_combine=gelu_tanh, fp32_router=False, fp32_experts=False
+12/09/2026 06:43:58 - INFO - halo.distributed.expert_parallel.parallelize - Patched model.language_model.layers.14.experts (Gemma4TextExperts) -> EPGemma4MoELayer
+12/09/2026 06:43:58 - INFO - halo.distributed.expert_parallel.deepep.dispatcher - DeepEPDispatcher (noop): all experts local, ep_size=1
+12/09/2026 06:43:58 - INFO - halo.distributed.expert_parallel.moe_layer.layer - EPGemma4MoELayer: 128/128 experts per EP rank, wire_width=2816, grouped_mm=True, glu_combine=gelu_tanh, fp32_router=False, fp32_experts=False
+12/09/2026 06:43:58 - INFO - halo.distributed.expert_parallel.parallelize - Patched model.language_model.layers.15.experts (Gemma4TextExperts) -> EPGemma4MoELayer
+12/09/2026 06:43:58 - INFO - halo.distributed.expert_parallel.deepep.dispatcher - DeepEPDispatcher (noop): all experts local, ep_size=1
+12/09/2026 06:43:58 - INFO - halo.distributed.expert_parallel.moe_layer.layer - EPGemma4MoELayer: 128/128 experts per EP rank, wire_width=2816, grouped_mm=True, glu_combine=gelu_tanh, fp32_router=False, fp32_experts=False
+12/09/2026 06:43:58 - INFO - halo.distributed.expert_parallel.parallelize - Patched model.language_model.layers.16.experts (Gemma4TextExperts) -> EPGemma4MoELayer
+12/09/2026 06:43:58 - INFO - halo.distributed.expert_parallel.deepep.dispatcher - DeepEPDispatcher (noop): all experts local, ep_size=1
+12/09/2026 06:43:58 - INFO - halo.distributed.expert_parallel.moe_layer.layer - EPGemma4MoELayer: 128/128 experts per EP rank, wire_width=2816, grouped_mm=True, glu_combine=gelu_tanh, fp32_router=False, fp32_experts=False
+12/09/2026 06:43:58 - INFO - halo.distributed.expert_parallel.parallelize - Patched model.language_model.layers.17.experts (Gemma4TextExperts) -> EPGemma4MoELayer
+12/09/2026 06:43:58 - INFO - halo.distributed.expert_parallel.parallelize - Patched 30 MoE layers for EP with DeepEP
+12/09/2026 06:43:58 - INFO - halo.distributed.expert_parallel.parallelize - Patched 30 MoE layers for EP with DeepEP
+12/09/2026 06:43:58 - INFO - halo.distributed.expert_parallel.deepep.dispatcher - DeepEPDispatcher (noop): all experts local, ep_size=1
+12/09/2026 06:43:58 - INFO - halo.distributed.expert_parallel.parallelize - Patched 30 MoE layers for EP with DeepEP
+12/09/2026 06:43:58 - INFO - halo.distributed.expert_parallel.moe_layer.layer - EPGemma4MoELayer: 128/128 experts per EP rank, wire_width=2816, grouped_mm=True, glu_combine=gelu_tanh, fp32_router=False, fp32_experts=False
+12/09/2026 06:43:58 - INFO - halo.distributed.expert_parallel.parallelize - Patched model.language_model.layers.18.experts (Gemma4TextExperts) -> EPGemma4MoELayer
+12/09/2026 06:43:58 - INFO - halo.distributed.expert_parallel.deepep.dispatcher - DeepEPDispatcher (noop): all experts local, ep_size=1
+12/09/2026 06:43:58 - INFO - halo.distributed.expert_parallel.moe_layer.layer - EPGemma4MoELayer: 128/128 experts per EP rank, wire_width=2816, grouped_mm=True, glu_combine=gelu_tanh, fp32_router=False, fp32_experts=False
+12/09/2026 06:43:58 - INFO - halo.distributed.expert_parallel.parallelize - Patched model.language_model.layers.19.experts (Gemma4TextExperts) -> EPGemma4MoELayer
+12/09/2026 06:43:58 - INFO - halo.distributed.expert_parallel.deepep.dispatcher - DeepEPDispatcher (noop): all experts local, ep_size=1
+12/09/2026 06:43:58 - INFO - halo.distributed.expert_parallel.moe_layer.layer - EPGemma4MoELayer: 128/128 experts per EP rank, wire_width=2816, grouped_mm=True, glu_combine=gelu_tanh, fp32_router=False, fp32_experts=False
+12/09/2026 06:43:58 - INFO - halo.distributed.expert_parallel.parallelize - Patched model.language_model.layers.20.experts (Gemma4TextExperts) -> EPGemma4MoELayer
+12/09/2026 06:43:58 - INFO - halo.distributed.expert_parallel.deepep.dispatcher - DeepEPDispatcher (noop): all experts local, ep_size=1
+12/09/2026 06:43:58 - INFO - halo.distributed.expert_parallel.moe_layer.layer - EPGemma4MoELayer: 128/128 experts per EP rank, wire_width=2816, grouped_mm=True, glu_combine=gelu_tanh, fp32_router=False, fp32_experts=False
+12/09/2026 06:43:58 - INFO - halo.distributed.expert_parallel.parallelize - Patched model.language_model.layers.21.experts (Gemma4TextExperts) -> EPGemma4MoELayer
+12/09/2026 06:43:58 - INFO - halo.distributed.expert_parallel.deepep.dispatcher - DeepEPDispatcher (noop): all experts local, ep_size=1
+12/09/2026 06:43:58 - INFO - halo.distributed.expert_parallel.moe_layer.layer - EPGemma4MoELayer: 128/128 experts per EP rank, wire_width=2816, grouped_mm=True, glu_combine=gelu_tanh, fp32_router=False, fp32_experts=False
+12/09/2026 06:43:58 - INFO - halo.distributed.expert_parallel.parallelize - Patched model.language_model.layers.22.experts (Gemma4TextExperts) -> EPGemma4MoELayer
+12/09/2026 06:43:58 - INFO - halo.distributed.expert_parallel.deepep.dispatcher - DeepEPDispatcher (noop): all experts local, ep_size=1
+12/09/2026 06:43:58 - INFO - halo.distributed.expert_parallel.moe_layer.layer - EPGemma4MoELayer: 128/128 experts per EP rank, wire_width=2816, grouped_mm=True, glu_combine=gelu_tanh, fp32_router=False, fp32_experts=False
+12/09/2026 06:43:58 - INFO - halo.distributed.expert_parallel.parallelize - Patched model.language_model.layers.23.experts (Gemma4TextExperts) -> EPGemma4MoELayer
+12/09/2026 06:43:58 - INFO - halo.distributed.expert_parallel.deepep.dispatcher - DeepEPDispatcher (noop): all experts local, ep_size=1
+12/09/2026 06:43:58 - INFO - halo.distributed.expert_parallel.moe_layer.layer - EPGemma4MoELayer: 128/128 experts per EP rank, wire_width=2816, grouped_mm=True, glu_combine=gelu_tanh, fp32_router=False, fp32_experts=False
+12/09/2026 06:43:58 - INFO - halo.distributed.expert_parallel.parallelize - Patched model.language_model.layers.24.experts (Gemma4TextExperts) -> EPGemma4MoELayer
+12/09/2026 06:43:58 - INFO - halo.distributed.expert_parallel.deepep.dispatcher - DeepEPDispatcher (noop): all experts local, ep_size=1
+12/09/2026 06:43:58 - INFO - halo.distributed.expert_parallel.moe_layer.layer - EPGemma4MoELayer: 128/128 experts per EP rank, wire_width=2816, grouped_mm=True, glu_combine=gelu_tanh, fp32_router=False, fp32_experts=False
+12/09/2026 06:43:58 - INFO - halo.distributed.expert_parallel.parallelize - Patched model.language_model.layers.25.experts (Gemma4TextExperts) -> EPGemma4MoELayer
+12/09/2026 06:43:58 - INFO - halo.distributed.expert_parallel.deepep.dispatcher - DeepEPDispatcher (noop): all experts local, ep_size=1
+12/09/2026 06:43:58 - INFO - halo.distributed.expert_parallel.moe_layer.layer - EPGemma4MoELayer: 128/128 experts per EP rank, wire_width=2816, grouped_mm=True, glu_combine=gelu_tanh, fp32_router=False, fp32_experts=False
+12/09/2026 06:43:58 - INFO - halo.distributed.expert_parallel.parallelize - Patched model.language_model.layers.26.experts (Gemma4TextExperts) -> EPGemma4MoELayer
+12/09/2026 06:43:58 - INFO - halo.distributed.expert_parallel.deepep.dispatcher - DeepEPDispatcher (noop): all experts local, ep_size=1
+12/09/2026 06:43:58 - INFO - halo.distributed.expert_parallel.moe_layer.layer - EPGemma4MoELayer: 128/128 experts per EP rank, wire_width=2816, grouped_mm=True, glu_combine=gelu_tanh, fp32_router=False, fp32_experts=False
+12/09/2026 06:43:58 - INFO - halo.distributed.expert_parallel.parallelize - Patched model.language_model.layers.27.experts (Gemma4TextExperts) -> EPGemma4MoELayer
+12/09/2026 06:43:58 - INFO - halo.distributed.expert_parallel.deepep.dispatcher - DeepEPDispatcher (noop): all experts local, ep_size=1
+12/09/2026 06:43:58 - INFO - halo.distributed.expert_parallel.moe_layer.layer - EPGemma4MoELayer: 128/128 experts per EP rank, wire_width=2816, grouped_mm=True, glu_combine=gelu_tanh, fp32_router=False, fp32_experts=False
+12/09/2026 06:43:58 - INFO - halo.distributed.expert_parallel.parallelize - Patched model.language_model.layers.28.experts (Gemma4TextExperts) -> EPGemma4MoELayer
+12/09/2026 06:43:58 - INFO - halo.distributed.expert_parallel.deepep.dispatcher - DeepEPDispatcher (noop): all experts local, ep_size=1
+12/09/2026 06:43:58 - INFO - halo.distributed.expert_parallel.moe_layer.layer - EPGemma4MoELayer: 128/128 experts per EP rank, wire_width=2816, grouped_mm=True, glu_combine=gelu_tanh, fp32_router=False, fp32_experts=False
+12/09/2026 06:43:58 - INFO - halo.distributed.expert_parallel.parallelize - Patched model.language_model.layers.29.experts (Gemma4TextExperts) -> EPGemma4MoELayer
+12/09/2026 06:43:58 - INFO - halo.distributed.expert_parallel.deepep.dispatcher - DeepEPDispatcher (noop): all experts local, ep_size=1
+12/09/2026 06:43:58 - INFO - halo.distributed.expert_parallel.moe_layer.layer - EPGemma4MoELayer: 128/128 experts per EP rank, wire_width=2816, grouped_mm=True, glu_combine=gelu_tanh, fp32_router=False, fp32_experts=False
+12/09/2026 06:43:58 - INFO - halo.distributed.expert_parallel.parallelize - Patched 30 MoE layers for EP with DeepEP
+12/09/2026 06:43:58 - INFO - halo.model_loading.parallel.loader - Model loaded with Grouped GEMM EP layers (no EP distribution)
+12/09/2026 06:44:08 - INFO - halo.models.attention.sdpa_flex_sliding - Compiled the sdpa_flex_sliding FlexAttention kernels of 1 call(s) (training and forward-only)
+12/09/2026 06:44:08 - INFO - halo.models.attention.sdpa_flex_sliding - Compiled the sdpa_flex_sliding FlexAttention kernels of 1 call(s) (training and forward-only)
+12/09/2026 06:44:08 - INFO - halo.models.attention.sdpa_flex_sliding - Compiled the sdpa_flex_sliding FlexAttention kernels of 1 call(s) (training and forward-only)
+12/09/2026 06:44:08 - INFO - halo.models.attention.sdpa_flex_sliding - Compiled the sdpa_flex_sliding FlexAttention kernels of 1 call(s) (training and forward-only)
+12/09/2026 06:44:08 - INFO - halo.model_loading.tokenizer_setup - Loading chat template from file: jinja-templates/gemma4/gemma4-reasoning-effort.jinja
+12/09/2026 06:44:08 - INFO - halo.model_loading.tokenizer_setup - Loading chat template from file: jinja-templates/gemma4/gemma4-reasoning-effort.jinja
+12/09/2026 06:44:08 - INFO - halo.entrypoints.model_setup - Tokenizer: GemmaTokenizer(name_or_path='google/gemma-4-26B-A4B-it', vocab_size=262144, model_max_length=262144, padding_side='right', truncation_side='right', special_tokens={'bos_token': '<bos>', 'eos_token': '<eos>', 'unk_token': '<unk>', 'pad_token': '<pad>', 'mask_token': '<mask>', 'audio_token': '<|audio|>', 'boa_token': '<|audio>', 'boi_token': '<|image>', 'eoa_token': '<audio|>', 'eoc_token': '<channel|>', 'eoi_token': '<image|>', 'eot_token': '<turn|>', 'escape_token': '<|"|>', 'etc_token': '<tool_call|>', 'etd_token': '<tool|>', 'etr_token': '<tool_response|>', 'image_token': '<|image|>', 'soc_token': '<|channel>', 'sot_token': '<|turn>', 'stc_token': '<|tool_call>', 'std_token': '<|tool>', 'str_token': '<|tool_response>', 'think_token': '<|think|>'}, added_tokens_decoder={
+	0: AddedToken("<pad>", rstrip=False, lstrip=False, single_word=False, normalized=False, special=True),
+	1: AddedToken("<eos>", rstrip=False, lstrip=False, single_word=False, normalized=False, special=True),
+	2: AddedToken("<bos>", rstrip=False, lstrip=False, single_word=False, normalized=False, special=True),
+	3: AddedToken("<unk>", rstrip=False, lstrip=False, single_word=False, normalized=False, special=True),
+	4: AddedToken("<mask>", rstrip=False, lstrip=False, single_word=False, normalized=False, special=True),
+	46: AddedToken("<|tool>", rstrip=False, lstrip=False, single_word=False, normalized=False, special=True),
+	47: AddedToken("<tool|>", rstrip=False, lstrip=False, single_word=False, normalized=False, special=True),
+	48: AddedToken("<|tool_call>", rstrip=False, lstrip=False, single_word=False, normalized=False, special=True),
+	49: AddedToken("<tool_call|>", rstrip=False, lstrip=False, single_word=False, normalized=False, special=True),
+	50: AddedToken("<|tool_response>", rstrip=False, lstrip=False, single_word=False, normalized=False, special=True),
+	51: AddedToken("<tool_response|>", rstrip=False, lstrip=False, single_word=False, normalized=False, special=True),
+	52: AddedToken("<|"|>", rstrip=False, lstrip=False, single_word=False, normalized=False, special=True),
+	98: AddedToken("<|think|>", rstrip=False, lstrip=False, single_word=False, normalized=False, special=True),
+	100: AddedToken("<|channel>", rstrip=False, lstrip=False, single_word=False, normalized=False, special=True),
+	101: AddedToken("<channel|>", rstrip=False, lstrip=False, single_word=False, normalized=False, special=True),
+	105: AddedToken("<|turn>", rstrip=False, lstrip=False, single_word=False, normalized=False, special=True),
+	106: AddedToken("<turn|>", rstrip=False, lstrip=False, single_word=False, normalized=False, special=True),
+	255999: AddedToken("<|image>", rstrip=False, lstrip=False, single_word=False, normalized=False, special=True),
+	256000: AddedToken("<|audio>", rstrip=False, lstrip=False, single_word=False, normalized=False, special=True),
+	258880: AddedToken("<|image|>", rstrip=False, lstrip=False, single_word=False, normalized=False, special=True),
+	258881: AddedToken("<|audio|>", rstrip=False, lstrip=False, single_word=False, normalized=False, special=True),
+	258882: AddedToken("<image|>", rstrip=False, lstrip=False, single_word=False, normalized=False, special=True),
+	258883: AddedToken("<audio|>", rstrip=False, lstrip=False, single_word=False, normalized=False, special=True),
+	258884: AddedToken("<|video|>", rstrip=False, lstrip=False, single_word=False, normalized=False, special=True),
+})
+12/09/2026 06:44:08 - WARNING - halo.data.pipeline.map_cache_key - Dataset-map cache fingerprint for process_dataset.<locals>.process_for_grpo skips a value of type EnvironmentalGRPOScriptArguments it cannot fingerprint — changes to that value will NOT invalidate the cache. If it affects the map output, thread it through cache_key_extras.
+12/09/2026 06:44:08 - WARNING - halo.data.pipeline.map_cache_key - Dataset-map cache fingerprint for process_dataset.<locals>.process_for_grpo skips a value of type EnvironmentalGRPOScriptArguments it cannot fingerprint — changes to that value will NOT invalidate the cache. If it affects the map output, thread it through cache_key_extras.
+12/09/2026 06:44:08 - WARNING - halo.data.pipeline.map_cache_key - Dataset-map cache fingerprint for process_dataset.<locals>.process_for_grpo skips a value of type EnvironmentalGRPOScriptArguments it cannot fingerprint — changes to that value will NOT invalidate the cache. If it affects the map output, thread it through cache_key_extras.
+12/09/2026 06:44:08 - INFO - halo.entrypoints.model_setup - Model config: Gemma4Config {
+  "_halo_liger_applied_config": {
+    "cross_entropy": true,
+    "fused_linear_cross_entropy": false,
+    "geglu": true,
+    "rms_norm": true,
+    "rope": false
+  },
+  "_halo_sinks_reset": true,
+  "architectures": [
+    "Gemma4ForConditionalGeneration"
+  ],
+  "audio_config": null,
+  "audio_token_id": 258881,
+  "boa_token_id": 256000,
+  "boi_token_id": 255999,
+  "dtype": "bfloat16",
+  "eoa_token_id": 258883,
+  "eoa_token_index": 258883,
+  "eoi_token_id": 258882,
+  "eos_token_id": [
+    1,
+    106
+  ],
+  "image_token_id": 258880,
+  "initializer_range": 0.02,
+  "model_type": "gemma4",
+  "text_config": {
+    "_halo_liger_applied_config": {
+      "cross_entropy": true,
+      "fused_linear_cross_entropy": false,
+      "geglu": true,
+      "rms_norm": true,
+      "rope": false
+    },
+    "_halo_sinks_reset": true,
+    "attention_bias": false,
+    "attention_dropout": 0.0,
+    "attention_k_eq_v": true,
+    "bos_token_id": 2,
+    "dtype": "bfloat16",
+    "enable_moe_block": true,
+    "eos_token_id": 1,
+    "final_logit_softcapping": 30.0,
+    "head_dim": 256,
+    "hidden_activation": "gelu_pytorch_tanh",
+    "hidden_size": 2816,
+    "hidden_size_per_layer_input": 0,
+    "initializer_range": 0.02,
+    "intermediate_size": 2112,
+    "layer_types": [
+      "sliding_attention",
+      "sliding_attention",
+      "sliding_attention",
+      "sliding_attention",
+      "sliding_attention",
+      "full_attention",
+      "sliding_attention",
+      "sliding_attention",
+      "sliding_attention",
+      "sliding_attention",
+      "sliding_attention",
+      "full_attention",
+      "sliding_attention",
+      "sliding_attention",
+      "sliding_attention",
+      "sliding_attention",
+      "sliding_attention",
+      "full_attention",
+      "sliding_attention",
+      "sliding_attention",
+      "sliding_attention",
+      "sliding_attention",
+      "sliding_attention",
+      "full_attention",
+      "sliding_attention",
+      "sliding_attention",
+      "sliding_attention",
+      "sliding_attention",
+      "sliding_attention",
+      "full_attention"
+    ],
+    "max_position_embeddings": 262144,
+    "model_type": "gemma4_text",
+    "moe_intermediate_size": 704,
+    "num_attention_heads": 16,
+    "num_experts": 128,
+    "num_hidden_layers": 30,
+    "num_key_value_heads": 8,
+    "num_kv_shared_layers": 0,
+    "pad_token_id": 0,
+    "per_layer_config": {
+      "05": {
+        "head_dim": 512,
+        "num_key_value_heads": 2
+      },
+      "11": {
+        "head_dim": 512,
+        "num_key_value_heads": 2
+      },
+      "17": {
+        "head_dim": 512,
+        "num_key_value_heads": 2
+      },
+      "23": {
+        "head_dim": 512,
+        "num_key_value_heads": 2
+      },
+      "29": {
+        "head_dim": 512,
+        "num_key_value_heads": 2
+      }
+    },
+    "rms_norm_eps": 1e-06,
+    "rope_parameters": {
+      "full_attention": {
+        "partial_rotary_factor": 0.25,
+        "rope_theta": 1000000.0,
+        "rope_type": "proportional"
+      },
+      "sliding_attention": {
+        "rope_theta": 10000.0,
+        "rope_type": "default"
+      }
+    },
+    "sliding_window": 1024,
+    "tie_word_embeddings": true,
+    "top_k_experts": 8,
+    "use_bidirectional_attention": "vision",
+    "use_cache": true,
+    "use_double_wide_mlp": false,
+    "vocab_size": 262144,
+    "vocab_size_per_layer_input": 262144
+  },
+  "tie_word_embeddings": true,
+  "transformers_version": "5.24.1",
+  "video_token_id": 258884,
+  "vision_config": {
+    "attention_bias": false,
+    "attention_dropout": 0.0,
+    "default_output_length": 280,
+    "dtype": "bfloat16",
+    "global_head_dim": 72,
+    "head_dim": 72,
+    "hidden_activation": "gelu_pytorch_tanh",
+    "hidden_size": 1152,
+    "initializer_range": 0.02,
+    "intermediate_size": 4304,
+    "max_position_embeddings": 131072,
+    "model_type": "gemma4_vision",
+    "num_attention_heads": 16,
+    "num_hidden_layers": 27,
+    "num_key_value_heads": 16,
+    "patch_size": 16,
+    "pooling_kernel_size": 3,
+    "position_embedding_size": 10240,
+    "rms_norm_eps": 1e-06,
+    "rope_parameters": {
+      "rope_theta": 100.0,
+      "rope_type": "axial"
+    },
+    "standardize": true,
+    "use_clipped_linears": false
+  },
+  "vision_soft_tokens_per_image": 280
+}
+
+12/09/2026 06:44:08 - WARNING - halo.data.pipeline.map_cache_key - Dataset-map cache fingerprint for process_dataset.<locals>.process_for_grpo skips a value of type EnvironmentalGRPOScriptArguments it cannot fingerprint — changes to that value will NOT invalidate the cache. If it affects the map output, thread it through cache_key_extras.
+12/09/2026 06:44:09 - INFO - halo.data.pipeline.coordinated_map - [map operation (Processing dataset for Distributed Environmental GRPO)] Main (rank 0)...
+
+
+Processing dataset for Distributed Environmental GRPO (num_proc=24):   0%|          | 0/150 [00:00<?, ? examples/s][A
+
+Processing dataset for Distributed Environmental GRPO (num_proc=24):   1%|          | 1/150 [00:01<04:36,  1.85s/ examples][A
+
+Processing dataset for Distributed Environmental GRPO (num_proc=24):  71%|███████   | 106/150 [00:02<00:00, 45.81 examples/s][A
+Processing dataset for Distributed Environmental GRPO (num_proc=24): 100%|██████████| 150/150 [00:03<00:00, 43.44 examples/s]
+12/09/2026 06:44:16 - INFO - halo.data.pipeline.coordinated_map - [map operation (Processing dataset for Distributed Environmental GRPO)] Main (rank 0) completed
+12/09/2026 06:44:16 - INFO - halo.data.pipeline.coordinated_map - [map operation (Processing dataset for Distributed Environmental GRPO)] Rank 3 from the main rank's output...
+12/09/2026 06:44:16 - INFO - halo.data.pipeline.coordinated_map - [map operation (Processing dataset for Distributed Environmental GRPO)] Rank 2 from the main rank's output...
+12/09/2026 06:44:16 - INFO - halo.data.pipeline.coordinated_map - [map operation (Processing dataset for Distributed Environmental GRPO)] Rank 1 from the main rank's output...
+
+
+Processing dataset for Distributed Environmental GRPO (num_proc=6):   0%|          | 0/150 [00:00<?, ? examples/s][A
+
+Processing dataset for Distributed Environmental GRPO (num_proc=6):   0%|          | 0/150 [00:00<?, ? examples/s][A
+
+Processing dataset for Distributed Environmental GRPO (num_proc=6):   0%|          | 0/150 [00:00<?, ? examples/s][A
+
+Processing dataset for Distributed Environmental GRPO (num_proc=6):   1%|          | 1/150 [00:01<04:04,  1.64s/ examples][A
+
+Processing dataset for Distributed Environmental GRPO (num_proc=6):   1%|          | 1/150 [00:01<04:15,  1.72s/ examples][A
+Processing dataset for Distributed Environmental GRPO (num_proc=6): 100%|██████████| 150/150 [00:02<00:00, 71.13 examples/s]
+12/09/2026 06:44:22 - INFO - halo.data.pipeline.coordinated_map - [map operation (Processing dataset for Distributed Environmental GRPO)] Rank 1 from the main rank's output completed
+
+
+Processing dataset for Distributed Environmental GRPO (num_proc=6):   1%|          | 1/150 [00:01<04:18,  1.73s/ examples][A
+Processing dataset for Distributed Environmental GRPO (num_proc=6): 100%|██████████| 150/150 [00:02<00:00, 68.95 examples/s]
+12/09/2026 06:44:22 - INFO - halo.data.pipeline.coordinated_map - [map operation (Processing dataset for Distributed Environmental GRPO)] Rank 2 from the main rank's output completed
+
+Processing dataset for Distributed Environmental GRPO (num_proc=6): 100%|██████████| 150/150 [00:02<00:00, 69.33 examples/s]
+12/09/2026 06:44:22 - INFO - halo.data.pipeline.coordinated_map - [map operation (Processing dataset for Distributed Environmental GRPO)] Rank 3 from the main rank's output completed
+12/09/2026 06:44:23 - INFO - halo.data.pipeline.coordinated_map - [filter operation (filtering rejected prompt)] Main (rank 0)...
+
+
+filtering rejected prompt (num_proc=24):   0%|          | 0/150 [00:00<?, ? examples/s][A
+filtering rejected prompt (num_proc=24): 100%|██████████| 150/150 [00:00<00:00, 272.12 examples/s]
+12/09/2026 06:44:23 - INFO - halo.data.pipeline.coordinated_map - [filter operation (filtering rejected prompt)] Main (rank 0) completed
+12/09/2026 06:44:23 - INFO - halo.data.pipeline.coordinated_map - [filter operation (filtering rejected prompt)] Rank 3 from the main rank's output...
+12/09/2026 06:44:23 - INFO - halo.data.pipeline.coordinated_map - [filter operation (filtering rejected prompt)] Rank 2 from the main rank's output...
+12/09/2026 06:44:23 - INFO - halo.data.pipeline.coordinated_map - [filter operation (filtering rejected prompt)] Rank 1 from the main rank's output...
+
+
+filtering rejected prompt (num_proc=6):   0%|          | 0/150 [00:00<?, ? examples/s][A
+
+filtering rejected prompt (num_proc=6):   0%|          | 0/150 [00:00<?, ? examples/s][A
+
+filtering rejected prompt (num_proc=6):   0%|          | 0/150 [00:00<?, ? examples/s][A
+filtering rejected prompt (num_proc=6): 100%|██████████| 150/150 [00:00<00:00, 532.84 examples/s]
+12/09/2026 06:44:23 - INFO - halo.data.pipeline.coordinated_map - [filter operation (filtering rejected prompt)] Rank 1 from the main rank's output completed
+
+filtering rejected prompt (num_proc=6): 100%|██████████| 150/150 [00:00<00:00, 584.13 examples/s]
+12/09/2026 06:44:23 - INFO - halo.data.pipeline.coordinated_map - [filter operation (filtering rejected prompt)] Rank 2 from the main rank's output completed
+
+filtering rejected prompt (num_proc=6): 100%|██████████| 150/150 [00:00<00:00, 574.73 examples/s]
+12/09/2026 06:44:23 - INFO - halo.data.pipeline.coordinated_map - [filter operation (filtering rejected prompt)] Rank 3 from the main rank's output completed
+12/09/2026 06:44:23 - INFO - halo.data.pipeline.rejected_rows - Filtered out 0/150 examples (0.0%) rejected during processing (checked via prompt)
+12/09/2026 06:44:24 - INFO - halo.data.pipeline.coordinated_map - [map operation (Processing dataset for Distributed Environmental GRPO)] Main (rank 0)...
+
+
+Processing dataset for Distributed Environmental GRPO (num_proc=24):   0%|          | 0/100 [00:00<?, ? examples/s][A
+
+Processing dataset for Distributed Environmental GRPO (num_proc=24):   1%|          | 1/100 [00:01<03:13,  1.95s/ examples][A
+
+Processing dataset for Distributed Environmental GRPO (num_proc=24):  80%|████████  | 80/100 [00:02<00:00, 33.17 examples/s][A
+Processing dataset for Distributed Environmental GRPO (num_proc=24): 100%|██████████| 100/100 [00:03<00:00, 28.71 examples/s]
+12/09/2026 06:44:32 - INFO - halo.data.pipeline.coordinated_map - [map operation (Processing dataset for Distributed Environmental GRPO)] Main (rank 0) completed
+12/09/2026 06:44:32 - INFO - halo.data.pipeline.coordinated_map - [map operation (Processing dataset for Distributed Environmental GRPO)] Rank 1 from the main rank's output...
+12/09/2026 06:44:32 - INFO - halo.data.pipeline.coordinated_map - [map operation (Processing dataset for Distributed Environmental GRPO)] Rank 2 from the main rank's output...
+12/09/2026 06:44:32 - INFO - halo.data.pipeline.coordinated_map - [map operation (Processing dataset for Distributed Environmental GRPO)] Rank 3 from the main rank's output...
+
+
+Processing dataset for Distributed Environmental GRPO (num_proc=6):   0%|          | 0/100 [00:00<?, ? examples/s][A
+
+Processing dataset for Distributed Environmental GRPO (num_proc=6):   0%|          | 0/100 [00:00<?, ? examples/s][A
+
+Processing dataset for Distributed Environmental GRPO (num_proc=6):   0%|          | 0/100 [00:00<?, ? examples/s][A
+
+Processing dataset for Distributed Environmental GRPO (num_proc=6):   1%|          | 1/100 [00:01<02:47,  1.69s/ examples][A
+
+Processing dataset for Distributed Environmental GRPO (num_proc=6):   1%|          | 1/100 [00:01<02:47,  1.69s/ examples][A
+
+Processing dataset for Distributed Environmental GRPO (num_proc=6):   1%|          | 1/100 [00:01<02:46,  1.68s/ examples][A
+Processing dataset for Distributed Environmental GRPO (num_proc=6): 100%|██████████| 100/100 [00:02<00:00, 46.64 examples/s]
+12/09/2026 06:44:37 - INFO - halo.data.pipeline.coordinated_map - [map operation (Processing dataset for Distributed Environmental GRPO)] Rank 1 from the main rank's output completed
+
+Processing dataset for Distributed Environmental GRPO (num_proc=6): 100%|██████████| 100/100 [00:02<00:00, 46.38 examples/s]
+12/09/2026 06:44:37 - INFO - halo.data.pipeline.coordinated_map - [map operation (Processing dataset for Distributed Environmental GRPO)] Rank 2 from the main rank's output completed
+
+Processing dataset for Distributed Environmental GRPO (num_proc=6): 100%|██████████| 100/100 [00:02<00:00, 47.15 examples/s]
+12/09/2026 06:44:37 - INFO - halo.data.pipeline.coordinated_map - [map operation (Processing dataset for Distributed Environmental GRPO)] Rank 3 from the main rank's output completed
+12/09/2026 06:44:38 - INFO - halo.data.pipeline.coordinated_map - [filter operation (filtering rejected prompt)] Main (rank 0)...
+
+
+filtering rejected prompt (num_proc=24):   0%|          | 0/100 [00:00<?, ? examples/s][A
+filtering rejected prompt (num_proc=24): 100%|██████████| 100/100 [00:00<00:00, 165.33 examples/s]
+12/09/2026 06:44:38 - INFO - halo.data.pipeline.coordinated_map - [filter operation (filtering rejected prompt)] Main (rank 0) completed
+12/09/2026 06:44:38 - INFO - halo.data.pipeline.coordinated_map - [filter operation (filtering rejected prompt)] Rank 2 from the main rank's output...
+
+
+filtering rejected prompt (num_proc=6):   0%|          | 0/100 [00:00<?, ? examples/s][A12/09/2026 06:44:38 - INFO - halo.data.pipeline.coordinated_map - [filter operation (filtering rejected prompt)] Rank 1 from the main rank's output...
+12/09/2026 06:44:38 - INFO - halo.data.pipeline.coordinated_map - [filter operation (filtering rejected prompt)] Rank 3 from the main rank's output...
+
+
+filtering rejected prompt (num_proc=6):   0%|          | 0/100 [00:00<?, ? examples/s][A
+
+filtering rejected prompt (num_proc=6):   0%|          | 0/100 [00:00<?, ? examples/s][A
+filtering rejected prompt (num_proc=6): 100%|██████████| 100/100 [00:00<00:00, 355.32 examples/s]
+12/09/2026 06:44:38 - INFO - halo.data.pipeline.coordinated_map - [filter operation (filtering rejected prompt)] Rank 2 from the main rank's output completed
+
+filtering rejected prompt (num_proc=6): 100%|██████████| 100/100 [00:00<00:00, 360.47 examples/s]
+12/09/2026 06:44:39 - INFO - halo.data.pipeline.coordinated_map - [filter operation (filtering rejected prompt)] Rank 1 from the main rank's output completed
+
+filtering rejected prompt (num_proc=6): 100%|██████████| 100/100 [00:00<00:00, 358.91 examples/s]
+12/09/2026 06:44:39 - INFO - halo.data.pipeline.coordinated_map - [filter operation (filtering rejected prompt)] Rank 3 from the main rank's output completed
+12/09/2026 06:44:39 - INFO - halo.data.pipeline.rejected_rows - Filtered out 0/100 examples (0.0%) rejected during processing (checked via prompt)
+12/09/2026 06:44:39 - INFO - halo.entrypoints.data_setup - Example(s) from train dataset:
+12/09/2026 06:44:39 - INFO - halo.entrypoints.data_setup - {'prompt': [{'role': 'user', 'content': 'The log parser crashed when processing a batch of user-generated content containing mixed valid and invalid escape sequences, causing data loss in the audit trail. The release is blocked on this repair. Make `pytest -q` pass in minimal turns. The workspace allows built-ins and these imports in solution.py: bisect, collections, fractions, functools, heapq, itertools, math, re, statistics. Fix the Python code in solution.py. Parse a string containing backslash escape sequences. Supported sequences: \\n (newline), \\t (tab), \\\\ (backslash), \\0 (null). Unsupported sequences (e.g., \\x) are treated as literal backslash followed by the character. Empty input returns empty string. Consecutive escapes are processed left-to-right.'}], 'id': 'train-00017-00', 'source': "def parse_escaped(s):\n    if not s:\n        return ''\n    result = []\n    i = 0\n    while i < len(s):\n        if s[i] == '\\\\' and i + 1 < len(s):\n            nxt = s[i + 1]\n            if nxt == 'n':\n                result.append('\\n')\n                i += 2\n            elif nxt == 't':\n                result.append('\\t')\n                i += 2\n            elif nxt == '\\\\':\n                result.append('\\\\')\n                i += 2\n            else:\n                result.append(nxt)\n                i += 2\n        else:\n            result.append(s[i])\n            i += 1\n    return ''.join(result)", 'tests': "from solution import parse_escaped\n\ndef test_visible_0():\n    assert parse_escaped('') == ''\n    assert parse_escaped('a\\\\nb') == 'a\\nb'\n    assert parse_escaped('a\\\\tb') == 'a\\tb'\n    assert parse_escaped('a\\\\xb') == 'a\\\\xb'\n\ndef test_visible_1():\n    assert parse_escaped('hello') == 'hello'\n    assert parse_escaped('a\\\\\\\\b') == 'a\\\\b'\n    assert parse_escaped('a\\\\0b') == 'a\\x00b'\n    assert parse_escaped('\\\\\\\\n') == '\\\\n'\n", 'hidden_tests': "from solution import parse_escaped\n\ndef test_hidden_0():\n    assert parse_escaped('a\\\\n\\\\tb') == 'a\\n\\tb'\n    assert parse_escaped('a\\\\0\\\\0b') == 'a\\x00\\x00b'\n    assert parse_escaped('\\\\\\\\\\\\\\\\n') == '\\\\\\\\n'\n\ndef test_hidden_1():\n    assert parse_escaped('a\\\\\\\\\\\\nb') == 'a\\\\\\nb'\n    assert parse_escaped('a\\\\q\\\\z') == 'a\\\\q\\\\z'\n    assert parse_escaped('a\\\\nb\\\\nc') == 'a\\nb\\nc'\n\ndef test_regression_edges():\n    assert parse_escaped('a\\\\0b\\\\0c') == 'a\\x00b\\x00c'\n    assert parse_escaped('x\\\\yx\\\\zy') == 'x\\\\yx\\\\zy'\n    assert parse_escaped('\\\\n\\\\t\\\\\\\\\\\\0') == '\\n\\t\\\\\\x00'\n    assert parse_escaped('a\\\\nb\\\\nc\\\\nd') == 'a\\nb\\nc\\nd'\n"}
+12/09/2026 06:44:39 - INFO - halo.entrypoints.data_setup - Example(s) from test dataset:
+12/09/2026 06:44:39 - INFO - halo.entrypoints.data_setup - {'prompt': [{'role': 'user', 'content': 'The log parser crashed when processing a batch of user-generated content containing mixed valid and invalid escape sequences, causing data loss in the audit trail. The release is blocked on this repair. Make `pytest -q` pass in minimal turns. The workspace allows built-ins and these imports in solution.py: bisect, collections, fractions, functools, heapq, itertools, math, re, statistics. Fix the Python code in solution.py. Parse a string containing backslash escape sequences. Supported sequences: \\n (newline), \\t (tab), \\\\ (backslash), \\0 (null). Unsupported sequences (e.g., \\x) are treated as literal backslash followed by the character. Empty input returns empty string. Consecutive escapes are processed left-to-right.'}], 'id': 'train-00017-00', 'source': "def parse_escaped(s):\n    if not s:\n        return ''\n    result = []\n    i = 0\n    while i < len(s):\n        if s[i] == '\\\\' and i + 1 < len(s):\n            nxt = s[i + 1]\n            if nxt == 'n':\n                result.append('\\n')\n                i += 2\n            elif nxt == 't':\n                result.append('\\t')\n                i += 2\n            elif nxt == '\\\\':\n                result.append('\\\\')\n                i += 2\n            else:\n                result.append(nxt)\n                i += 2\n        else:\n            result.append(s[i])\n            i += 1\n    return ''.join(result)", 'tests': "from solution import parse_escaped\n\ndef test_visible_0():\n    assert parse_escaped('') == ''\n    assert parse_escaped('a\\\\nb') == 'a\\nb'\n    assert parse_escaped('a\\\\tb') == 'a\\tb'\n    assert parse_escaped('a\\\\xb') == 'a\\\\xb'\n\ndef test_visible_1():\n    assert parse_escaped('hello') == 'hello'\n    assert parse_escaped('a\\\\\\\\b') == 'a\\\\b'\n    assert parse_escaped('a\\\\0b') == 'a\\x00b'\n    assert parse_escaped('\\\\\\\\n') == '\\\\n'\n", 'hidden_tests': "from solution import parse_escaped\n\ndef test_hidden_0():\n    assert parse_escaped('a\\\\n\\\\tb') == 'a\\n\\tb'\n    assert parse_escaped('a\\\\0\\\\0b') == 'a\\x00\\x00b'\n    assert parse_escaped('\\\\\\\\\\\\\\\\n') == '\\\\\\\\n'\n\ndef test_hidden_1():\n    assert parse_escaped('a\\\\\\\\\\\\nb') == 'a\\\\\\nb'\n    assert parse_escaped('a\\\\q\\\\z') == 'a\\\\q\\\\z'\n    assert parse_escaped('a\\\\nb\\\\nc') == 'a\\nb\\nc'\n\ndef test_regression_edges():\n    assert parse_escaped('a\\\\0b\\\\0c') == 'a\\x00b\\x00c'\n    assert parse_escaped('x\\\\yx\\\\zy') == 'x\\\\yx\\\\zy'\n    assert parse_escaped('\\\\n\\\\t\\\\\\\\\\\\0') == '\\n\\t\\\\\\x00'\n    assert parse_escaped('a\\\\nb\\\\nc\\\\nd') == 'a\\nb\\nc\\nd'\n"}
+12/09/2026 06:44:39 - INFO - halo_environmental_grpo - Environment prompt overhead (system prompt + tool schema): 546 tokens
+12/09/2026 06:44:40 - INFO - halo.weight_sync.clients.base - SGLang server is up
+12/09/2026 06:44:40 - INFO - halo.weight_sync.clients.base - SGLang server is up
+12/09/2026 06:44:41 - INFO - halo.weight_sync.clients.base - SGLang server is up
+12/09/2026 06:44:41 - INFO - halo.weight_sync.clients.base - SGLang server is up
+12/09/2026 06:44:41 - INFO - halo.trainers.grpo.rollout.engine_preflight - Rollout server http://127.0.0.1:30000: max_model_len=262144
+12/09/2026 06:44:41 - INFO - halo.trainers.grpo.rollout.engine_preflight - Rollout server http://127.0.0.1:30001: max_model_len=262144
+12/09/2026 06:44:42 - INFO - halo.weight_sync.clients.base - SGLang server is up
+12/09/2026 06:44:42 - INFO - halo.weight_sync.clients.base - SGLang server is up
+12/09/2026 06:44:43 - INFO - halo.weight_sync.clients.base - SGLang server is up
+12/09/2026 06:44:43 - INFO - halo.trainers.grpo.rollout.engine_preflight - Rollout server http://127.0.0.1:30000: 222 tokens/s on one idle sequence, so a 30000-token turn takes ~135s of the 1200s request_timeout
+12/09/2026 06:44:44 - INFO - halo.weight_sync.clients.base - SGLang server is up
+12/09/2026 06:44:45 - INFO - halo.trainers.grpo.rollout.engine_preflight - Rollout server http://127.0.0.1:30001: 216 tokens/s on one idle sequence, so a 30000-token turn takes ~139s of the 1200s request_timeout
+12/09/2026 06:44:46 - INFO - halo.weight_sync.clients.base - SGLang server is up
+12/09/2026 06:44:46 - INFO - halo.weight_sync.clients.base - SGLang server is up
+12/09/2026 06:44:47 - INFO - halo.weight_sync.clients.base - SGLang server is up
+12/09/2026 06:44:47 - INFO - halo.weight_sync.clients.base - SGLang server is up
+12/09/2026 06:44:48 - INFO - halo.weight_sync.clients.base - SGLang server is up
+12/09/2026 06:44:48 - INFO - halo.weight_sync.clients.base - SGLang server is up
+12/09/2026 06:44:49 - INFO - halo.weight_sync.clients.base - SGLang server is up
+12/09/2026 06:44:49 - INFO - halo.weight_sync.clients.base - SGLang server is up
+12/09/2026 06:44:49 - INFO - halo.trainers.grpo.rollout.engine_preflight - Rollout server http://127.0.0.1:30000: launch flags ServerFlags(toolkit_image=True, engine_build=None, moe_backend='triton', reasoning_parser='gemma4', tool_call_parser='gemma4', strict_tool_calling=None, captures_routing=False, torch_compile=False, dtype='auto', quantization=None, instance_id=None, pipeline_stages=1, patches=frozenset({'glm47_full_assistant_grammar', 'hyperconnection_mix_up', 'lora_unload_forgets_name', 'gemma4_router_scale', 'llava_selected_processor', 'prefill_result_skip'}), queued_request_cap=None, disaggregation_mode='null', scales_llama_4_queries=None, extras={'tp_size': 2, 'dp_size': 1, 'attn_dp_size': 1, 'pp_size': 1, 'ep_size': 1, 'max_running_requests': None, 'chunked_prefill_size': 8192, 'max_prefill_tokens': 16384, 'attention_backend': 'triton', 'prefill_attention_backend': None, 'decode_attention_backend': None, 'disable_cuda_graph': False, 'cuda_graph_config': {'decode': {'backend': 'full', 'max_bs': 256, 'bs': [1, 2, 4, 8, 12, 16, 24, 32, 40, 48, 56, 64, 72, 80, 88, 96, 104, 112, 120, 128, 136, 144, 152, 160, 168, 176, 184, 192, 200, 208, 216, 224, 232, 240, 248, 256], 'tc_compiler': 'eager', 'max_context_size': None, 'full_prefill_max_req': None, 'full_prefill_prefix_chunk_tokens': None, 'max_seq_len': None}, 'prefill': {'backend': 'disabled', 'max_bs': 8192, 'bs': [4, 8, 12, 16, 20, 24, 28, 32, 48, 64, 80, 96, 112, 128, 144, 160, 176, 192, 208, 224, 240, 256, 288, 320, 352, 384, 416, 448, 480, 512, 576, 640, 704, 768, 832, 896, 960, 1024, 1280, 1536, 1792, 2048, 2304, 2560, 2816, 3072, 3328, 3584, 3840, 4096, 4608, 5120, 5632, 6144, 6656, 7168, 7680, 8192], 'tc_compiler': 'eager', 'max_context_size': None, 'full_prefill_max_req': None, 'full_prefill_prefix_chunk_tokens': None, 'max_seq_len': None}}, 'speculative_algorithm': None, 'enable_lora': None, 'max_lora_rank': None, 'lora_target_modules': None, 'max_loaded_loras': None, 'max_loras_per_batch': 8})
+12/09/2026 06:44:49 - INFO - halo.trainers.grpo.rollout.engine_preflight - Rollout server http://127.0.0.1:30001: launch flags ServerFlags(toolkit_image=True, engine_build=None, moe_backend='triton', reasoning_parser='gemma4', tool_call_parser='gemma4', strict_tool_calling=None, captures_routing=False, torch_compile=False, dtype='auto', quantization=None, instance_id=None, pipeline_stages=1, patches=frozenset({'glm47_full_assistant_grammar', 'hyperconnection_mix_up', 'lora_unload_forgets_name', 'gemma4_router_scale', 'llava_selected_processor', 'prefill_result_skip'}), queued_request_cap=None, disaggregation_mode='null', scales_llama_4_queries=None, extras={'tp_size': 2, 'dp_size': 1, 'attn_dp_size': 1, 'pp_size': 1, 'ep_size': 1, 'max_running_requests': None, 'chunked_prefill_size': 8192, 'max_prefill_tokens': 16384, 'attention_backend': 'triton', 'prefill_attention_backend': None, 'decode_attention_backend': None, 'disable_cuda_graph': False, 'cuda_graph_config': {'decode': {'backend': 'full', 'max_bs': 256, 'bs': [1, 2, 4, 8, 12, 16, 24, 32, 40, 48, 56, 64, 72, 80, 88, 96, 104, 112, 120, 128, 136, 144, 152, 160, 168, 176, 184, 192, 200, 208, 216, 224, 232, 240, 248, 256], 'tc_compiler': 'eager', 'max_context_size': None, 'full_prefill_max_req': None, 'full_prefill_prefix_chunk_tokens': None, 'max_seq_len': None}, 'prefill': {'backend': 'disabled', 'max_bs': 8192, 'bs': [4, 8, 12, 16, 20, 24, 28, 32, 48, 64, 80, 96, 112, 128, 144, 160, 176, 192, 208, 224, 240, 256, 288, 320, 352, 384, 416, 448, 480, 512, 576, 640, 704, 768, 832, 896, 960, 1024, 1280, 1536, 1792, 2048, 2304, 2560, 2816, 3072, 3328, 3584, 3840, 4096, 4608, 5120, 5632, 6144, 6656, 7168, 7680, 8192], 'tc_compiler': 'eager', 'max_context_size': None, 'full_prefill_max_req': None, 'full_prefill_prefix_chunk_tokens': None, 'max_seq_len': None}}, 'speculative_algorithm': None, 'enable_lora': None, 'max_lora_rank': None, 'lora_target_modules': None, 'max_loaded_loras': None, 'max_loras_per_batch': 8})
+12/09/2026 06:44:50 - INFO - halo.weight_sync.clients.base - SGLang server is up
+12/09/2026 06:44:50 - INFO - halo.weight_sync.clients.base - SGLang server is up
+12/09/2026 06:44:51 - INFO - halo.weight_sync.clients.base - SGLang server is up
+12/09/2026 06:44:51 - INFO - halo.weight_sync.clients.base - SGLang server is up
+12/09/2026 06:44:53 - INFO - halo.weight_sync.clients.base - SGLang server is up
+12/09/2026 06:44:53 - INFO - halo.weight_sync.clients.base - SGLang server is up
+12/09/2026 06:44:53 - INFO - httpx2 - HTTP Request: POST https://us.whitecircle.com/api/events "HTTP/1.1 200 OK"
+[INFO|configuration_utils.py:1037] 2026-12-09 06:44:53,809 >> loading configuration file config.json from cache at /tmp/halo-cache/hf/hub/models--google--gemma-4-26B-A4B-it/snapshots/4d7ae4984b7db7de8f8457170b3f1a419ee76d52/config.json
+[INFO|configuration_utils.py:1109] 2026-12-09 06:44:53,813 >> Model config Gemma4Config {
+  "architectures": [
+    "Gemma4ForConditionalGeneration"
+  ],
+  "audio_config": null,
+  "audio_token_id": 258881,
+  "boa_token_id": 256000,
+  "boi_token_id": 255999,
+  "dtype": "bfloat16",
+  "eoa_token_id": 258883,
+  "eoa_token_index": 258883,
+  "eoi_token_id": 258882,
+  "eos_token_id": [
+    1,
+    106
+  ],
+  "image_token_id": 258880,
+  "initializer_range": 0.02,
+  "model_type": "gemma4",
+  "text_config": {
+    "attention_bias": false,
+    "attention_dropout": 0.0,
+    "attention_k_eq_v": true,
+    "bos_token_id": 2,
+    "dtype": "bfloat16",
+    "enable_moe_block": true,
+    "eos_token_id": 1,
+    "final_logit_softcapping": 30.0,
+    "head_dim": 256,
+    "hidden_activation": "gelu_pytorch_tanh",
+    "hidden_size": 2816,
+    "hidden_size_per_layer_input": 0,
+    "initializer_range": 0.02,
+    "intermediate_size": 2112,
+    "layer_types": [
+      "sliding_attention",
+      "sliding_attention",
+      "sliding_attention",
+      "sliding_attention",
+      "sliding_attention",
+      "full_attention",
+      "sliding_attention",
+      "sliding_attention",
+      "sliding_attention",
+      "sliding_attention",
+      "sliding_attention",
+      "full_attention",
+      "sliding_attention",
+      "sliding_attention",
+      "sliding_attention",
+      "sliding_attention",
+      "sliding_attention",
+      "full_attention",
+      "sliding_attention",
+      "sliding_attention",
+      "sliding_attention",
+      "sliding_attention",
+      "sliding_attention",
+      "full_attention",
+      "sliding_attention",
+      "sliding_attention",
+      "sliding_attention",
+      "sliding_attention",
+      "sliding_attention",
+      "full_attention"
+    ],
+    "max_position_embeddings": 262144,
+    "model_type": "gemma4_text",
+    "moe_intermediate_size": 704,
+    "num_attention_heads": 16,
+    "num_experts": 128,
+    "num_hidden_layers": 30,
+    "num_key_value_heads": 8,
+    "num_kv_shared_layers": 0,
+    "pad_token_id": 0,
+    "per_layer_config": {
+      "05": {
+        "head_dim": 512,
+        "num_key_value_heads": 2
+      },
+      "11": {
+        "head_dim": 512,
+        "num_key_value_heads": 2
+      },
+      "17": {
+        "head_dim": 512,
+        "num_key_value_heads": 2
+      },
+      "23": {
+        "head_dim": 512,
+        "num_key_value_heads": 2
+      },
+      "29": {
+        "head_dim": 512,
+        "num_key_value_heads": 2
+      }
+    },
+    "rms_norm_eps": 1e-06,
+    "rope_parameters": {
+      "full_attention": {
+        "partial_rotary_factor": 0.25,
+        "rope_theta": 1000000.0,
+        "rope_type": "proportional"
+      },
+      "sliding_attention": {
+        "rope_theta": 10000.0,
+        "rope_type": "default"
+      }
+    },
+    "sliding_window": 1024,
+    "tie_word_embeddings": true,
+    "top_k_experts": 8,
+    "use_bidirectional_attention": "vision",
+    "use_cache": true,
+    "use_double_wide_mlp": false,
+    "vocab_size": 262144,
+    "vocab_size_per_layer_input": 262144
+  },
+  "tie_word_embeddings": true,
+  "transformers_version": "5.24.1",
+  "video_token_id": 258884,
+  "vision_config": {
+    "attention_bias": false,
+    "attention_dropout": 0.0,
+    "default_output_length": 280,
+    "dtype": "bfloat16",
+    "global_head_dim": 72,
+    "head_dim": 72,
+    "hidden_activation": "gelu_pytorch_tanh",
+    "hidden_size": 1152,
+    "initializer_range": 0.02,
+    "intermediate_size": 4304,
+    "max_position_embeddings": 131072,
+    "model_type": "gemma4_vision",
+    "num_attention_heads": 16,
+    "num_hidden_layers": 27,
+    "num_key_value_heads": 16,
+    "patch_size": 16,
+    "pooling_kernel_size": 3,
+    "position_embedding_size": 10240,
+    "rms_norm_eps": 1e-06,
+    "rope_parameters": {
+      "rope_theta": 100.0,
+      "rope_type": "axial"
+    },
+    "standardize": true,
+    "use_clipped_linears": false
+  },
+  "vision_soft_tokens_per_image": 280
+}
+
+[INFO|processing_utils.py:1513] 2026-12-09 06:44:54,001 >> loading configuration file processor_config.json from cache at /tmp/halo-cache/hf/hub/models--google--gemma-4-26B-A4B-it/snapshots/4d7ae4984b7db7de8f8457170b3f1a419ee76d52/processor_config.json
+[INFO|processing_utils.py:1513] 2026-12-09 06:44:54,061 >> loading configuration file processor_config.json from cache at /tmp/halo-cache/hf/hub/models--google--gemma-4-26B-A4B-it/snapshots/4d7ae4984b7db7de8f8457170b3f1a419ee76d52/processor_config.json
+[INFO|feature_extraction_utils.py:555] 2026-12-09 06:44:54,061 >> loading configuration file preprocessor_config.json from cache at None
+[INFO|feature_extraction_utils.py:555] 2026-12-09 06:44:54,063 >> loading configuration file preprocessor_config.json from cache at None
+[INFO|feature_extraction_utils.py:594] 2026-12-09 06:44:54,064 >> Feature extractor Gemma4AudioFeatureExtractor {
+  "dither": 0.0,
+  "feature_extractor_type": "Gemma4AudioFeatureExtractor",
+  "feature_size": 128,
+  "fft_length": 512,
+  "fft_overdrive": false,
+  "frame_length": 320,
+  "hop_length": 160,
+  "input_scale_factor": 1.0,
+  "max_frequency": 8000.0,
+  "mel_floor": 0.001,
+  "min_frequency": 0.0,
+  "padding_side": "right",
+  "padding_value": 0.0,
+  "per_bin_mean": null,
+  "per_bin_stddev": null,
+  "preemphasis": 0.0,
+  "preemphasis_htk_flavor": true,
+  "return_attention_mask": true,
+  "sampling_rate": 16000
+}
+
+[INFO|image_processing_base.py:360] 2026-12-09 06:44:54,065 >> loading configuration file preprocessor_config.json from cache at None
+[INFO|image_processing_base.py:360] 2026-12-09 06:44:54,067 >> loading configuration file preprocessor_config.json from cache at None
+[INFO|image_processing_base.py:401] 2026-12-09 06:44:54,067 >> Image processor Gemma4ImageProcessor {
+  "do_convert_rgb": true,
+  "do_normalize": false,
+  "do_rescale": true,
+  "do_resize": true,
+  "image_mean": [
+    0.0,
+    0.0,
+    0.0
+  ],
+  "image_processor_type": "Gemma4ImageProcessor",
+  "image_seq_length": 280,
+  "image_std": [
+    1.0,
+    1.0,
+    1.0
+  ],
+  "max_soft_tokens": 280,
+  "patch_size": 16,
+  "pooling_kernel_size": 3,
+  "resample": 3,
+  "rescale_factor": 0.00392156862745098
+}
+
+[INFO|configuration_utils.py:1037] 2026-12-09 06:44:54,067 >> loading configuration file config.json from cache at /tmp/halo-cache/hf/hub/models--google--gemma-4-26B-A4B-it/snapshots/4d7ae4984b7db7de8f8457170b3f1a419ee76d52/config.json
+[INFO|configuration_utils.py:1109] 2026-12-09 06:44:54,071 >> Model config Gemma4Config {
+  "architectures": [
+    "Gemma4ForConditionalGeneration"
+  ],
+  "audio_config": null,
+  "audio_token_id": 258881,
+  "boa_token_id": 256000,
+  "boi_token_id": 255999,
+  "dtype": "bfloat16",
+  "eoa_token_id": 258883,
+  "eoa_token_index": 258883,
+  "eoi_token_id": 258882,
+  "eos_token_id": [
+    1,
+    106
+  ],
+  "image_token_id": 258880,
+  "initializer_range": 0.02,
+  "model_type": "gemma4",
+  "text_config": {
+    "attention_bias": false,
+    "attention_dropout": 0.0,
+    "attention_k_eq_v": true,
+    "bos_token_id": 2,
+    "dtype": "bfloat16",
+    "enable_moe_block": true,
+    "eos_token_id": 1,
+    "final_logit_softcapping": 30.0,
+    "head_dim": 256,
+    "hidden_activation": "gelu_pytorch_tanh",
+    "hidden_size": 2816,
+    "hidden_size_per_layer_input": 0,
+    "initializer_range": 0.02,
+    "intermediate_size": 2112,
+    "layer_types": [
+      "sliding_attention",
+      "sliding_attention",
+      "sliding_attention",
+      "sliding_attention",
+      "sliding_attention",
+      "full_attention",
+      "sliding_attention",
+      "sliding_attention",
+      "sliding_attention",
+      "sliding_attention",
+      "sliding_attention",
+      "full_attention",
+      "sliding_attention",
+      "sliding_attention",
+      "sliding_attention",
+      "sliding_attention",
+      "sliding_attention",
+      "full_attention",
+      "sliding_attention",
+      "sliding_attention",
+      "sliding_attention",
+      "sliding_attention",
+      "sliding_attention",
+      "full_attention",
+      "sliding_attention",
+      "sliding_attention",
+      "sliding_attention",
+      "sliding_attention",
+      "sliding_attention",
+      "full_attention"
+    ],
+    "max_position_embeddings": 262144,
+    "model_type": "gemma4_text",
+    "moe_intermediate_size": 704,
+    "num_attention_heads": 16,
+    "num_experts": 128,
+    "num_hidden_layers": 30,
+    "num_key_value_heads": 8,
+    "num_kv_shared_layers": 0,
+    "pad_token_id": 0,
+    "per_layer_config": {
+      "05": {
+        "head_dim": 512,
+        "num_key_value_heads": 2
+      },
+      "11": {
+        "head_dim": 512,
+        "num_key_value_heads": 2
+      },
+      "17": {
+        "head_dim": 512,
+        "num_key_value_heads": 2
+      },
+      "23": {
+        "head_dim": 512,
+        "num_key_value_heads": 2
+      },
+      "29": {
+        "head_dim": 512,
+        "num_key_value_heads": 2
+      }
+    },
+    "rms_norm_eps": 1e-06,
+    "rope_parameters": {
+      "full_attention": {
+        "partial_rotary_factor": 0.25,
+        "rope_theta": 1000000.0,
+        "rope_type": "proportional"
+      },
+      "sliding_attention": {
+        "rope_theta": 10000.0,
+        "rope_type": "default"
+      }
+    },
+    "sliding_window": 1024,
+    "tie_word_embeddings": true,
+    "top_k_experts": 8,
+    "use_bidirectional_attention": "vision",
+    "use_cache": true,
+    "use_double_wide_mlp": false,
+    "vocab_size": 262144,
+    "vocab_size_per_layer_input": 262144
+  },
+  "tie_word_embeddings": true,
+  "transformers_version": "5.24.1",
+  "video_token_id": 258884,
+  "vision_config": {
+    "attention_bias": false,
+    "attention_dropout": 0.0,
+    "default_output_length": 280,
+    "dtype": "bfloat16",
+    "global_head_dim": 72,
+    "head_dim": 72,
+    "hidden_activation": "gelu_pytorch_tanh",
+    "hidden_size": 1152,
+    "initializer_range": 0.02,
+    "intermediate_size": 4304,
+    "max_position_embeddings": 131072,
+    "model_type": "gemma4_vision",
+    "num_attention_heads": 16,
+    "num_hidden_layers": 27,
+    "num_key_value_heads": 16,
+    "patch_size": 16,
+    "pooling_kernel_size": 3,
+    "position_embedding_size": 10240,
+    "rms_norm_eps": 1e-06,
+    "rope_parameters": {
+      "rope_theta": 100.0,
+      "rope_type": "axial"
+    },
+    "standardize": true,
+    "use_clipped_linears": false
+  },
+  "vision_soft_tokens_per_image": 280
+}
+
+[INFO|video_processing_utils.py:425] 2026-12-09 06:44:56,334 >> loading configuration file video_preprocessor_config.json from cache at None
+[INFO|video_processing_utils.py:425] 2026-12-09 06:44:56,337 >> loading configuration file video_preprocessor_config.json from cache at None
+[INFO|video_processing_utils.py:466] 2026-12-09 06:44:56,337 >> Video processor Gemma4VideoProcessor {
+  "do_convert_rgb": true,
+  "do_normalize": true,
+  "do_rescale": true,
+  "do_resize": true,
+  "do_sample_frames": true,
+  "image_mean": [
+    0.0,
+    0.0,
+    0.0
+  ],
+  "image_std": [
+    1.0,
+    1.0,
+    1.0
+  ],
+  "max_soft_tokens": 70,
+  "num_frames": 32,
+  "patch_size": 16,
+  "pooling_kernel_size": 3,
+  "resample": 3,
+  "rescale_factor": 0.00392156862745098,
+  "return_metadata": false,
+  "video_processor_type": "Gemma4VideoProcessor"
+}
+
+[INFO|processing_utils.py:1588] 2026-12-09 06:44:56,338 >> Processor Gemma4Processor:
+- feature_extractor: Gemma4AudioFeatureExtractor {
+  "dither": 0.0,
+  "feature_extractor_type": "Gemma4AudioFeatureExtractor",
+  "feature_size": 128,
+  "fft_length": 512,
+  "fft_overdrive": false,
+  "frame_length": 320,
+  "hop_length": 160,
+  "input_scale_factor": 1.0,
+  "max_frequency": 8000.0,
+  "mel_floor": 0.001,
+  "min_frequency": 0.0,
+  "padding_side": "right",
+  "padding_value": 0.0,
+  "per_bin_mean": null,
+  "per_bin_stddev": null,
+  "preemphasis": 0.0,
+  "preemphasis_htk_flavor": true,
+  "return_attention_mask": true,
+  "sampling_rate": 16000
+}
+
+- image_processor: Gemma4ImageProcessor {
+  "do_convert_rgb": true,
+  "do_normalize": false,
+  "do_rescale": true,
+  "do_resize": true,
+  "image_mean": [
+    0.0,
+    0.0,
+    0.0
+  ],
+  "image_processor_type": "Gemma4ImageProcessor",
+  "image_seq_length": 280,
+  "image_std": [
+    1.0,
+    1.0,
+    1.0
+  ],
+  "max_soft_tokens": 280,
+  "patch_size": 16,
+  "pooling_kernel_size": 3,
+  "resample": 3,
+  "rescale_factor": 0.00392156862745098
+}
+
+- tokenizer: GemmaTokenizer(name_or_path='google/gemma-4-26B-A4B-it', vocab_size=262144, model_max_length=1000000000000000019884624838656, padding_side='left', truncation_side='right', special_tokens={'bos_token': '<bos>', 'eos_token': '<eos>', 'unk_token': '<unk>', 'pad_token': '<pad>', 'mask_token': '<mask>', 'audio_token': '<|audio|>', 'boa_token': '<|audio>', 'boi_token': '<|image>', 'eoa_token': '<audio|>', 'eoc_token': '<channel|>', 'eoi_token': '<image|>', 'eot_token': '<turn|>', 'escape_token': '<|"|>', 'etc_token': '<tool_call|>', 'etd_token': '<tool|>', 'etr_token': '<tool_response|>', 'image_token': '<|image|>', 'soc_token': '<|channel>', 'sot_token': '<|turn>', 'stc_token': '<|tool_call>', 'std_token': '<|tool>', 'str_token': '<|tool_response>', 'think_token': '<|think|>'}, added_tokens_decoder={
+	0: AddedToken("<pad>", rstrip=False, lstrip=False, single_word=False, normalized=False, special=True),
+	1: AddedToken("<eos>", rstrip=False, lstrip=False, single_word=False, normalized=False, special=True),
+	2: AddedToken("<bos>", rstrip=False, lstrip=False, single_word=False, normalized=False, special=True),
+	3: AddedToken("<unk>", rstrip=False, lstrip=False, single_word=False, normalized=False, special=True),
+	4: AddedToken("<mask>", rstrip=False, lstrip=False, single_word=False, normalized=False, special=True),
+	46: AddedToken("<|tool>", rstrip=False, lstrip=False, single_word=False, normalized=False, special=True),
+	47: AddedToken("<tool|>", rstrip=False, lstrip=False, single_word=False, normalized=False, special=True),
+	48: AddedToken("<|tool_call>", rstrip=False, lstrip=False, single_word=False, normalized=False, special=True),
+	49: AddedToken("<tool_call|>", rstrip=False, lstrip=False, single_word=False, normalized=False, special=True),
+	50: AddedToken("<|tool_response>", rstrip=False, lstrip=False, single_word=False, normalized=False, special=True),
+	51: AddedToken("<tool_response|>", rstrip=False, lstrip=False, single_word=False, normalized=False, special=True),
+	52: AddedToken("<|"|>", rstrip=False, lstrip=False, single_word=False, normalized=False, special=True),
+	98: AddedToken("<|think|>", rstrip=False, lstrip=False, single_word=False, normalized=False, special=True),
+	100: AddedToken("<|channel>", rstrip=False, lstrip=False, single_word=False, normalized=False, special=True),
+	101: AddedToken("<channel|>", rstrip=False, lstrip=False, single_word=False, normalized=False, special=True),
+	105: AddedToken("<|turn>", rstrip=False, lstrip=False, single_word=False, normalized=False, special=True),
+	106: AddedToken("<turn|>", rstrip=False, lstrip=False, single_word=False, normalized=False, special=True),
+	255999: AddedToken("<|image>", rstrip=False, lstrip=False, single_word=False, normalized=False, special=True),
+	256000: AddedToken("<|audio>", rstrip=False, lstrip=False, single_word=False, normalized=False, special=True),
+	258880: AddedToken("<|image|>", rstrip=False, lstrip=False, single_word=False, normalized=False, special=True),
+	258881: AddedToken("<|audio|>", rstrip=False, lstrip=False, single_word=False, normalized=False, special=True),
+	258882: AddedToken("<image|>", rstrip=False, lstrip=False, single_word=False, normalized=False, special=True),
+	258883: AddedToken("<audio|>", rstrip=False, lstrip=False, single_word=False, normalized=False, special=True),
+	258884: AddedToken("<|video|>", rstrip=False, lstrip=False, single_word=False, normalized=False, special=True),
+})
+- video_processor: Gemma4VideoProcessor {
+  "do_convert_rgb": true,
+  "do_normalize": true,
+  "do_rescale": true,
+  "do_resize": true,
+  "do_sample_frames": true,
+  "image_mean": [
+    0.0,
+    0.0,
+    0.0
+  ],
+  "image_std": [
+    1.0,
+    1.0,
+    1.0
+  ],
+  "max_soft_tokens": 70,
+  "num_frames": 32,
+  "patch_size": 16,
+  "pooling_kernel_size": 3,
+  "resample": 3,
+  "rescale_factor": 0.00392156862745098,
+  "return_metadata": false,
+  "video_processor_type": "Gemma4VideoProcessor"
+}
+
+
+{
+  "audio_ms_per_token": 40,
+  "audio_seq_length": 750,
+  "feature_extractor": {
+    "dither": 0.0,
+    "feature_extractor_type": "Gemma4AudioFeatureExtractor",
+    "feature_size": 128,
+    "fft_length": 512,
+    "fft_overdrive": false,
+    "frame_length": 320,
+    "hop_length": 160,
+    "input_scale_factor": 1.0,
+    "max_frequency": 8000.0,
+    "mel_floor": 0.001,
+    "min_frequency": 0.0,
+    "padding_side": "right",
+    "padding_value": 0.0,
+    "per_bin_mean": null,
+    "per_bin_stddev": null,
+    "preemphasis": 0.0,
+    "preemphasis_htk_flavor": true,
+    "return_attention_mask": true,
+    "sampling_rate": 16000
+  },
+  "image_processor": {
+    "do_convert_rgb": true,
+    "do_normalize": false,
+    "do_rescale": true,
+    "do_resize": true,
+    "image_mean": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "image_processor_type": "Gemma4ImageProcessor",
+    "image_seq_length": 280,
+    "image_std": [
+      1.0,
+      1.0,
+      1.0
+    ],
+    "max_soft_tokens": 280,
+    "patch_size": 16,
+    "pooling_kernel_size": 3,
+    "resample": 3,
+    "rescale_factor": 0.00392156862745098
+  },
+  "image_seq_length": 280,
+  "processor_class": "Gemma4Processor",
+  "video_processor": {
+    "do_convert_rgb": true,
+    "do_normalize": true,
+    "do_rescale": true,
+    "do_resize": true,
+    "do_sample_frames": true,
+    "image_mean": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "image_std": [
+      1.0,
+      1.0,
+      1.0
+    ],
+    "max_soft_tokens": 70,
+    "num_frames": 32,
+    "patch_size": 16,
+    "pooling_kernel_size": 3,
+    "resample": 3,
+    "rescale_factor": 0.00392156862745098,
+    "return_metadata": false,
+    "video_processor_type": "Gemma4VideoProcessor"
+  }
+}
+
+12/09/2026 06:44:56 - INFO - halo.trainers.construction.accelerator - Created Accelerator with distributed_type: DistributedType.MULTI_GPU
+12/09/2026 06:44:56 - INFO - halo.trainers.construction.accelerator - Disabled native_amp to prevent fp32 output conversion (avoids OOM for long sequences)
+[INFO|trainer.py:727] 2026-12-09 06:44:56,434 >> max_steps is given, it will override any value given in num_train_epochs
+12/09/2026 06:44:56 - INFO - halo.trainers.distributed_trainer -   Optimizer: AdamWBF16 (stochastic rounding, 6B/param)
+12/09/2026 06:44:56 - INFO - halo.distributed.fsdp -   Applying FSDP2 for data parallelism (FULL_SHARD, 1D full-shard):
+12/09/2026 06:44:56 - INFO - halo.distributed.fsdp -     - DP group size: 4
+12/09/2026 06:44:56 - INFO - halo.distributed.fsdp -     - Mixed precision: torch.bfloat16
+12/09/2026 06:44:56 - INFO - halo.distributed.fsdp -     - reshard_after_forward: True
+12/09/2026 06:44:56 - INFO - halo.distributed.fsdp -     - Decoder layers per shard group: 1
+12/09/2026 06:44:56 - INFO - halo.distributed.fsdp -   ✓ FSDP2 (FULL_SHARD) applied for data parallelism (32 shard groups)
+12/09/2026 06:44:56 - INFO - halo.trainers.parallelism.mode_setup - ✓ EP mode configured
+/opt/trainer/lib/python3.12/site-packages/transformers/modeling_utils.py:3204: FutureWarning: `gradient_checkpointing_enable` is deprecated and will be removed in v6. Use `activation_checkpointing_enable` instead.
+  warnings.warn(
+/opt/trainer/lib/python3.12/site-packages/transformers/modeling_utils.py:3204: FutureWarning: `gradient_checkpointing_enable` is deprecated and will be removed in v6. Use `activation_checkpointing_enable` instead.
+  warnings.warn(
+/opt/trainer/lib/python3.12/site-packages/transformers/modeling_utils.py:3204: FutureWarning: `gradient_checkpointing_enable` is deprecated and will be removed in v6. Use `activation_checkpointing_enable` instead.
+  warnings.warn(
+/opt/trainer/lib/python3.12/site-packages/transformers/modeling_utils.py:3204: FutureWarning: `gradient_checkpointing_enable` is deprecated and will be removed in v6. Use `activation_checkpointing_enable` instead.
+  warnings.warn(
+12/09/2026 06:44:59 - INFO - halo.models.gradient_checkpointing - Gradient checkpointing enabled on 58 modules (kwargs={'use_reentrant': True}, every_n_layers=1)
+12/09/2026 06:44:59 - INFO - halo.models.gradient_checkpointing - Gradient checkpointing enabled on 58 modules (kwargs={'use_reentrant': True}, every_n_layers=1)
+12/09/2026 06:44:59 - INFO - halo.models.gradient_checkpointing - Gradient checkpointing enabled on 58 modules (kwargs={'use_reentrant': True}, every_n_layers=1)
+12/09/2026 06:44:59 - INFO - halo.models.gradient_checkpointing - Gradient checkpointing enabled on 58 modules (kwargs={'use_reentrant': True}, every_n_layers=1)
+[INFO|configuration_utils.py:1154] 2026-12-09 06:44:59,230 >> Generate config GenerationConfig {
+  "eos_token_id": [
+    1,
+    106
+  ],
+  "output_attentions": false,
+  "output_hidden_states": false,
+  "use_cache": false
+}
+
+12/09/2026 06:44:59 - INFO - halo.trainers.grpo.on_policy - On-policy RL: disabling dropout for importance-sampling / vLLM consistency.
+12/09/2026 06:44:59 - INFO - halo.trainers.grpo.environmental.row_order - Training rows are dealt by length across micro-batches.
+12/09/2026 06:44:59 - INFO - halo.entrypoints.script - Starting Environmental GRPO (python_tasks) training (mode: gmm)...
+12/09/2026 06:44:59 - INFO - halo.entrypoints.script -   DP size: 4
+2026-12-09 06:44:59,384	INFO worker.py:1833 -- Connecting to existing Ray cluster at address: 10.202.5.46:6379...
+2026-12-09 06:44:59,384	INFO worker.py:1833 -- Connecting to existing Ray cluster at address: 10.202.5.46:6379...
+2026-12-09 06:44:59,385	INFO worker.py:1833 -- Connecting to existing Ray cluster at address: 10.202.5.46:6379...
+12/09/2026 06:44:59 - INFO - halo.entrypoints.script -   Attention: sdpa_flex_sliding
+12/09/2026 06:44:59 - INFO - halo.entrypoints.script -   reward_terms: [{'source': 'environment'}, {'source': 'whitecircle', 'name': 'policy', 'weight': 0.5, 'environment_id': '<REDACTED_WHITECIRCLE_ENVIRONMENT_ID>', 'max_concurrency': 16}]
+12/09/2026 06:44:59 - INFO - halo.entrypoints.script -   max_turns: 8
+12/09/2026 06:44:59 - INFO - halo.entrypoints.script -   language: python
+12/09/2026 06:44:59 - INFO - halo.entrypoints.script -   code_timeout: 30
+12/09/2026 06:44:59 - INFO - halo.entrypoints.script -   max_length_cutoff_recoveries: 2
+12/09/2026 06:44:59 - INFO - halo.entrypoints.script -   no_tool_use_penalty: 0.2
+12/09/2026 06:44:59 - INFO - halo.entrypoints.script -   turn_overflow_penalty: 0.35
+12/09/2026 06:44:59 - INFO - halo.entrypoints.script -   length_cutoff_penalty: 0.08
+12/09/2026 06:44:59 - INFO - halo.entrypoints.script -   rollout_backend: sglang
+12/09/2026 06:44:59 - INFO - halo.entrypoints.script -   rollout_actor_budget: 128
+12/09/2026 06:44:59 - INFO - halo.entrypoints.script -   max_concurrent: 50
+12/09/2026 06:44:59 - INFO - halo.entrypoints.script -   rollout_server_0: http://127.0.0.1:30000 (port 51216)
+12/09/2026 06:44:59 - INFO - halo.entrypoints.script -   rollout_server_1: http://127.0.0.1:30001 (port 51217)
+12/09/2026 06:44:59 - INFO - halo.entrypoints.script -   weight_sync: every 1 steps
+12/09/2026 06:44:59 - INFO - halo.entrypoints.script -   prefetch: depth 1
+12/09/2026 06:44:59 - INFO - halo.entrypoints.script -   model: google/gemma-4-26B-A4B-it
+2026-12-09 06:44:59,394	INFO worker.py:1833 -- Connecting to existing Ray cluster at address: 10.202.5.46:6379...
+2026-12-09 06:44:59,401	INFO worker.py:2024 -- Connected to Ray cluster.
+2026-12-09 06:44:59,401	INFO worker.py:2024 -- Connected to Ray cluster.
+2026-12-09 06:44:59,401	INFO worker.py:2024 -- Connected to Ray cluster.
+2026-12-09 06:44:59,409	INFO worker.py:2024 -- Connected to Ray cluster.
+12/09/2026 06:44:59 - INFO - halo.environments.rollouts.ray_actors - RolloutManager: 32 workers, 2 rollout servers, max_concurrent=50
+12/09/2026 06:44:59 - INFO - halo.environments.rollouts.ray_actors - RolloutManager: 32 workers, 2 rollout servers, max_concurrent=50
+12/09/2026 06:44:59 - INFO - halo.trainers.grpo.environmental.async_rollouts - Rollout pool: 32 actors per rank from rollout_actor_budget 128, 50 rollouts in flight per rank.
+12/09/2026 06:44:59 - INFO - halo.environments.rollouts.ray_actors - RolloutManager: 32 workers, 2 rollout servers, max_concurrent=50
+[2026-12-09 06:44:59,679 E 2612 2612] core_worker.cc:2330: Actor with class name: 'EnvironmentActor' and ID: '6fa13caa5059bdd87983ff5201000000' has constructor arguments in the object store and max_restarts > 0. If the arguments in the object store go out of scope or are lost, the actor restart will fail. See https://github.com/ray-project/ray/issues/53727 for more details.
+[2026-12-09 06:44:59,690 E 2611 2611] core_worker.cc:2330: Actor with class name: 'EnvironmentActor' and ID: '8cd8eb57c4f8e19561aae1a904000000' has constructor arguments in the object store and max_restarts > 0. If the arguments in the object store go out of scope or are lost, the actor restart will fail. See https://github.com/ray-project/ray/issues/53727 for more details.
+[2026-12-09 06:44:59,709 E 2613 2613] core_worker.cc:2330: Actor with class name: 'EnvironmentActor' and ID: '4e319553136acc7cd4ff7c5602000000' has constructor arguments in the object store and max_restarts > 0. If the arguments in the object store go out of scope or are lost, the actor restart will fail. See https://github.com/ray-project/ray/issues/53727 for more details.
+12/09/2026 06:44:59 - INFO - halo.environments.rollouts.ray_actors - RolloutManager: 32 workers, 2 rollout servers, max_concurrent=50
+[2026-12-09 06:45:00,048 E 2614 2614] core_worker.cc:2330: Actor with class name: 'EnvironmentActor' and ID: '5faefbee724329ba7dcec09503000000' has constructor arguments in the object store and max_restarts > 0. If the arguments in the object store go out of scope or are lost, the actor restart will fail. See https://github.com/ray-project/ray/issues/53727 for more details.
+[33m(raylet)[0m WARNING: 128 PYTHON worker processes have been started on node: 9f4ea923edc7c9259255a3827588215ad0eb25112df7bcc096c258ed with address: 10.202.5.46, which is 4x the maximum expected startup concurrency (32). This could be a result of using a large number of actors, tasks blocked in ray.get() calls, or tasks with fractional CPU requests (e.g., num_cpus=0.1) allowing high concurrency. See https://github.com/ray-project/ray/issues/3644 for some discussion of workarounds.
+[33m(raylet)[0m WARNING: 128 PYTHON worker processes have been started on node: 9f4ea923edc7c9259255a3827588215ad0eb25112df7bcc096c258ed with address: 10.202.5.46, which is 4x the maximum expected startup concurrency (32). This could be a result of using a large number of actors, tasks blocked in ray.get() calls, or tasks with fractional CPU requests (e.g., num_cpus=0.1) allowing high concurrency. See https://github.com/ray-project/ray/issues/3644 for some discussion of workarounds.
+[33m(raylet)[0m WARNING: 128 PYTHON worker processes have been started on node: 9f4ea923edc7c9259255a3827588215ad0eb25112df7bcc096c258ed with address: 10.202.5.46, which is 4x the maximum expected startup concurrency (32). This could be a result of using a large number of actors, tasks blocked in ray.get() calls, or tasks with fractional CPU requests (e.g., num_cpus=0.1) allowing high concurrency. See https://github.com/ray-project/ray/issues/3644 for some discussion of workarounds.
+[33m(raylet)[0m WARNING: 128 PYTHON worker processes have been started on node: 9f4ea923edc7c9259255a3827588215ad0eb25112df7bcc096c258ed with address: 10.202.5.46, which is 4x the maximum expected startup concurrency (32). This could be a result of using a large number of actors, tasks blocked in ray.get() calls, or tasks with fractional CPU requests (e.g., num_cpus=0.1) allowing high concurrency. See https://github.com/ray-project/ray/issues/3644 for some discussion of workarounds.
+12/09/2026 06:45:17 - INFO - halo.environments.rollouts.ray_actors - Started 32 environment actors
+12/09/2026 06:45:18 - INFO - halo.environments.rollouts.ray_actors - Started 32 environment actors
+12/09/2026 06:45:18 - INFO - halo.environments.rollouts.ray_actors - Started 32 environment actors
+12/09/2026 06:45:18 - INFO - halo.environments.rollouts.ray_actors - Started 32 environment actors
+12/09/2026 06:45:18 - INFO - halo.weight_sync.pool - WeightSyncPool created for 2 servers: ['http://127.0.0.1:30000', 'http://127.0.0.1:30001']
+12/09/2026 06:45:18 - INFO - halo.weight_sync.pool - Initializing SGLang weight-sync client 1/2: http://127.0.0.1:30000 (port 51216, device cuda:0)
+12/09/2026 06:45:19 - INFO - halo.weight_sync.clients.base - SGLang server is up
+12/09/2026 06:45:19 - INFO - halo.weight_sync.clients.base - SGLang NCCL init: engine_ws=2, master=127.0.0.1:51216, listening on 127.0.0.1
+12/09/2026 06:45:19 - INFO - halo.weight_sync.clients.server_calls - Waiting on http://127.0.0.1:30000 for weight-update group 'weight_update_group_127.0.0.1:30000' to be destroyed, for at most 30s
+12/09/2026 06:45:19 - INFO - halo.weight_sync.clients.server_calls - Waiting on http://127.0.0.1:30000 for its session close before it joins a group, for at most 30s
+12/09/2026 06:45:19 - INFO - halo.weight_sync.transport.c10d_group - Weight-update group formed: rank 0 of 3 at 127.0.0.1:51216 (group 'weight_update_group_127.0.0.1:30000')
+12/09/2026 06:45:19 - INFO - halo.weight_sync.clients.base - SGLang NCCL weight transfer initialized
+12/09/2026 06:45:19 - INFO - halo.weight_sync.pool -   Connected to http://127.0.0.1:30000 in 1.1 s
+12/09/2026 06:45:19 - INFO - halo.weight_sync.pool - Initializing SGLang weight-sync client 2/2: http://127.0.0.1:30001 (port 51217, device cuda:0)
+12/09/2026 06:45:20 - INFO - halo.weight_sync.clients.base - SGLang server is up
+12/09/2026 06:45:20 - INFO - halo.weight_sync.clients.base - SGLang NCCL init: engine_ws=2, master=127.0.0.1:51217, listening on 127.0.0.1
+12/09/2026 06:45:20 - INFO - halo.weight_sync.clients.server_calls - Waiting on http://127.0.0.1:30001 for weight-update group 'weight_update_group_127.0.0.1:30001' to be destroyed, for at most 30s
+12/09/2026 06:45:20 - INFO - halo.weight_sync.clients.server_calls - Waiting on http://127.0.0.1:30001 for its session close before it joins a group, for at most 30s
+12/09/2026 06:45:20 - INFO - halo.weight_sync.transport.c10d_group - Weight-update group formed: rank 0 of 3 at 127.0.0.1:51217 (group 'weight_update_group_127.0.0.1:30001')
+12/09/2026 06:45:20 - INFO - halo.weight_sync.clients.base - SGLang NCCL weight transfer initialized
+12/09/2026 06:45:20 - INFO - halo.weight_sync.pool -   Connected to http://127.0.0.1:30001 in 1.1 s
+12/09/2026 06:45:20 - INFO - halo.weight_sync.pool - WeightSyncPool initialized: 2 clients connected
+12/09/2026 06:45:21 - INFO - halo.optimizers.adamw_bf16 - ✓ AdamWBF16 optimizer: 25805.9M bf16 params (SR, fused Triton step, up to 1 per launch), 0.0M fp32 params (standard)
+[INFO|trainer.py:1618] 2026-12-09 06:45:21,464 >> ***** Running training *****
+[INFO|trainer.py:1619] 2026-12-09 06:45:21,464 >>   Num examples = 150
+[INFO|trainer.py:1620] 2026-12-09 06:45:21,464 >>   Num Epochs = 1
+[INFO|trainer.py:1621] 2026-12-09 06:45:21,465 >>   Num update steps per epoch = 12
+[INFO|trainer.py:1622] 2026-12-09 06:45:21,465 >>   Instantaneous batch size per device = 1
+[INFO|trainer.py:1625] 2026-12-09 06:45:21,465 >>   Total train batch size (w. parallel, distributed & accumulation) = 96
+[INFO|trainer.py:1626] 2026-12-09 06:45:21,465 >>   Gradient Accumulation steps = 24
+[INFO|trainer.py:1627] 2026-12-09 06:45:21,465 >>   Total optimization steps = 3
+[INFO|trainer.py:1628] 2026-12-09 06:45:21,467 >>   Number of trainable parameters = 25,805,933,872
+12/09/2026 06:45:21 - INFO - halo.callbacks.parameter_stats - 
+===== Model view inside Trainer =====
+12/09/2026 06:45:21 - INFO - halo.callbacks.parameter_stats - FSDPGemma4ForConditionalGeneration(
+  (model): FSDPGemma4Model(
+    (vision_tower): Gemma4VisionModel(
+      (patch_embedder): Gemma4VisionPatchEmbedder(
+        (input_proj): Linear(in_features=768, out_features=1152, bias=False)
+      )
+      (encoder): Gemma4VisionEncoder(
+        (rotary_emb): Gemma4VisionRotaryEmbedding()
+        (layers): ModuleList(
+          (0-26): 27 x Gemma4VisionEncoderLayer(
+            (self_attn): Gemma4VisionAttention(
+              (q_proj): Gemma4ClippableLinear(
+                (linear): Linear(in_features=1152, out_features=1152, bias=False)
+              )
+              (k_proj): Gemma4ClippableLinear(
+                (linear): Linear(in_features=1152, out_features=1152, bias=False)
+              )
+              (v_proj): Gemma4ClippableLinear(
+                (linear): Linear(in_features=1152, out_features=1152, bias=False)
+              )
+              (o_proj): Gemma4ClippableLinear(
+                (linear): Linear(in_features=1152, out_features=1152, bias=False)
+              )
+              (q_norm): Gemma4RMSNorm()
+              (k_norm): Gemma4RMSNorm()
+              (v_norm): Gemma4RMSNorm()
+            )
+            (mlp): Gemma4VisionMLP(
+              (gate_proj): Gemma4ClippableLinear(
+                (linear): Linear(in_features=1152, out_features=4304, bias=False)
+              )
+              (up_proj): Gemma4ClippableLinear(
+                (linear): Linear(in_features=1152, out_features=4304, bias=False)
+              )
+              (down_proj): Gemma4ClippableLinear(
+                (linear): Linear(in_features=4304, out_features=1152, bias=False)
+              )
+              (act_fn): GELUTanh()
+            )
+            (input_layernorm): Gemma4RMSNorm()
+            (post_attention_layernorm): Gemma4RMSNorm()
+            (pre_feedforward_layernorm): Gemma4RMSNorm()
+            (post_feedforward_layernorm): Gemma4RMSNorm()
+          )
+        )
+      )
+      (pooler): Gemma4VisionPooler()
+    )
+    (language_model): Gemma4TextModel(
+      (embed_tokens): Gemma4TextScaledWordEmbedding(262144, 2816, padding_idx=0)
+      (layers): ModuleList(
+        (0-4): 5 x FSDPGemma4TextDecoderLayer(
+          (self_attn): Gemma4TextAttention(
+            (q_proj): Linear(in_features=2816, out_features=4096, bias=False)
+            (q_norm): Gemma4RMSNorm()
+            (k_norm): Gemma4RMSNorm()
+            (v_norm): Gemma4RMSNorm()
+            (k_proj): Linear(in_features=2816, out_features=2048, bias=False)
+            (v_proj): Linear(in_features=2816, out_features=2048, bias=False)
+            (o_proj): Linear(in_features=4096, out_features=2816, bias=False)
+          )
+          (mlp): Gemma4TextMLP(
+            (gate_proj): Linear(in_features=2816, out_features=2112, bias=False)
+            (up_proj): Linear(in_features=2816, out_features=2112, bias=False)
+            (down_proj): Linear(in_features=2112, out_features=2816, bias=False)
+            (act_fn): GELUTanh()
+          )
+          (input_layernorm): Gemma4RMSNorm()
+          (post_attention_layernorm): Gemma4RMSNorm()
+          (pre_feedforward_layernorm): Gemma4RMSNorm()
+          (post_feedforward_layernorm): Gemma4RMSNorm()
+          (router): Gemma4TextRouter(
+            (norm): Gemma4RMSNorm()
+            (proj): Linear(in_features=2816, out_features=128, bias=False)
+          )
+          (experts): EPGemma4MoELayer(
+            (expert_lora_dropout): Identity()
+            (act_fn): GELUTanh()
+          )
+          (post_feedforward_layernorm_1): Gemma4RMSNorm()
+          (post_feedforward_layernorm_2): Gemma4RMSNorm()
+          (pre_feedforward_layernorm_2): Gemma4RMSNorm()
+        )
+        (5): FSDPGemma4TextDecoderLayer(
+          (self_attn): Gemma4TextAttention(
+            (q_proj): Linear(in_features=2816, out_features=8192, bias=False)
+            (q_norm): Gemma4RMSNorm()
+            (k_norm): Gemma4RMSNorm()
+            (v_norm): Gemma4RMSNorm()
+            (k_proj): Linear(in_features=2816, out_features=1024, bias=False)
+            (o_proj): Linear(in_features=8192, out_features=2816, bias=False)
+          )
+          (mlp): Gemma4TextMLP(
+            (gate_proj): Linear(in_features=2816, out_features=2112, bias=False)
+            (up_proj): Linear(in_features=2816, out_features=2112, bias=False)
+            (down_proj): Linear(in_features=2112, out_features=2816, bias=False)
+            (act_fn): GELUTanh()
+          )
+          (input_layernorm): Gemma4RMSNorm()
+          (post_attention_layernorm): Gemma4RMSNorm()
+          (pre_feedforward_layernorm): Gemma4RMSNorm()
+          (post_feedforward_layernorm): Gemma4RMSNorm()
+          (router): Gemma4TextRouter(
+            (norm): Gemma4RMSNorm()
+            (proj): Linear(in_features=2816, out_features=128, bias=False)
+          )
+          (experts): EPGemma4MoELayer(
+            (expert_lora_dropout): Identity()
+            (act_fn): GELUTanh()
+          )
+          (post_feedforward_layernorm_1): Gemma4RMSNorm()
+          (post_feedforward_layernorm_2): Gemma4RMSNorm()
+          (pre_feedforward_layernorm_2): Gemma4RMSNorm()
+        )
+        (6-10): 5 x FSDPGemma4TextDecoderLayer(
+          (self_attn): Gemma4TextAttention(
+            (q_proj): Linear(in_features=2816, out_features=4096, bias=False)
+            (q_norm): Gemma4RMSNorm()
+            (k_norm): Gemma4RMSNorm()
+            (v_norm): Gemma4RMSNorm()
+            (k_proj): Linear(in_features=2816, out_features=2048, bias=False)
+            (v_proj): Linear(in_features=2816, out_features=2048, bias=False)
+            (o_proj): Linear(in_features=4096, out_features=2816, bias=False)
+          )
+          (mlp): Gemma4TextMLP(
+            (gate_proj): Linear(in_features=2816, out_features=2112, bias=False)
+            (up_proj): Linear(in_features=2816, out_features=2112, bias=False)
+            (down_proj): Linear(in_features=2112, out_features=2816, bias=False)
+            (act_fn): GELUTanh()
+          )
+          (input_layernorm): Gemma4RMSNorm()
+          (post_attention_layernorm): Gemma4RMSNorm()
+          (pre_feedforward_layernorm): Gemma4RMSNorm()
+          (post_feedforward_layernorm): Gemma4RMSNorm()
+          (router): Gemma4TextRouter(
+            (norm): Gemma4RMSNorm()
+            (proj): Linear(in_features=2816, out_features=128, bias=False)
+          )
+          (experts): EPGemma4MoELayer(
+            (expert_lora_dropout): Identity()
+            (act_fn): GELUTanh()
+          )
+          (post_feedforward_layernorm_1): Gemma4RMSNorm()
+          (post_feedforward_layernorm_2): Gemma4RMSNorm()
+          (pre_feedforward_layernorm_2): Gemma4RMSNorm()
+        )
+        (11): FSDPGemma4TextDecoderLayer(
+          (self_attn): Gemma4TextAttention(
+            (q_proj): Linear(in_features=2816, out_features=8192, bias=False)
+            (q_norm): Gemma4RMSNorm()
+            (k_norm): Gemma4RMSNorm()
+            (v_norm): Gemma4RMSNorm()
+            (k_proj): Linear(in_features=2816, out_features=1024, bias=False)
+            (o_proj): Linear(in_features=8192, out_features=2816, bias=False)
+          )
+          (mlp): Gemma4TextMLP(
+            (gate_proj): Linear(in_features=2816, out_features=2112, bias=False)
+            (up_proj): Linear(in_features=2816, out_features=2112, bias=False)
+            (down_proj): Linear(in_features=2112, out_features=2816, bias=False)
+            (act_fn): GELUTanh()
+          )
+          (input_layernorm): Gemma4RMSNorm()
+          (post_attention_layernorm): Gemma4RMSNorm()
+          (pre_feedforward_layernorm): Gemma4RMSNorm()
+          (post_feedforward_layernorm): Gemma4RMSNorm()
+          (router): Gemma4TextRouter(
+            (norm): Gemma4RMSNorm()
+            (proj): Linear(in_features=2816, out_features=128, bias=False)
+          )
+          (experts): EPGemma4MoELayer(
+            (expert_lora_dropout): Identity()
+            (act_fn): GELUTanh()
+          )
+          (post_feedforward_layernorm_1): Gemma4RMSNorm()
+          (post_feedforward_layernorm_2): Gemma4RMSNorm()
+          (pre_feedforward_layernorm_2): Gemma4RMSNorm()
+        )
+        (12-16): 5 x FSDPGemma4TextDecoderLayer(
+          (self_attn): Gemma4TextAttention(
+            (q_proj): Linear(in_features=2816, out_features=4096, bias=False)
+            (q_norm): Gemma4RMSNorm()
+            (k_norm): Gemma4RMSNorm()
+            (v_norm): Gemma4RMSNorm()
+            (k_proj): Linear(in_features=2816, out_features=2048, bias=False)
+            (v_proj): Linear(in_features=2816, out_features=2048, bias=False)
+            (o_proj): Linear(in_features=4096, out_features=2816, bias=False)
+          )
+          (mlp): Gemma4TextMLP(
+            (gate_proj): Linear(in_features=2816, out_features=2112, bias=False)
+            (up_proj): Linear(in_features=2816, out_features=2112, bias=False)
+            (down_proj): Linear(in_features=2112, out_features=2816, bias=False)
+            (act_fn): GELUTanh()
+          )
+          (input_layernorm): Gemma4RMSNorm()
+          (post_attention_layernorm): Gemma4RMSNorm()
+          (pre_feedforward_layernorm): Gemma4RMSNorm()
+          (post_feedforward_layernorm): Gemma4RMSNorm()
+          (router): Gemma4TextRouter(
+            (norm): Gemma4RMSNorm()
+            (proj): Linear(in_features=2816, out_features=128, bias=False)
+          )
+          (experts): EPGemma4MoELayer(
+            (expert_lora_dropout): Identity()
+            (act_fn): GELUTanh()
+          )
+          (post_feedforward_layernorm_1): Gemma4RMSNorm()
+          (post_feedforward_layernorm_2): Gemma4RMSNorm()
+          (pre_feedforward_layernorm_2): Gemma4RMSNorm()
+        )
+        (17): FSDPGemma4TextDecoderLayer(
+          (self_attn): Gemma4TextAttention(
+            (q_proj): Linear(in_features=2816, out_features=8192, bias=False)
+            (q_norm): Gemma4RMSNorm()
+            (k_norm): Gemma4RMSNorm()
+            (v_norm): Gemma4RMSNorm()
+            (k_proj): Linear(in_features=2816, out_features=1024, bias=False)
+            (o_proj): Linear(in_features=8192, out_features=2816, bias=False)
+          )
+          (mlp): Gemma4TextMLP(
+            (gate_proj): Linear(in_features=2816, out_features=2112, bias=False)
+            (up_proj): Linear(in_features=2816, out_features=2112, bias=False)
+            (down_proj): Linear(in_features=2112, out_features=2816, bias=False)
+            (act_fn): GELUTanh()
+          )
+          (input_layernorm): Gemma4RMSNorm()
+          (post_attention_layernorm): Gemma4RMSNorm()
+          (pre_feedforward_layernorm): Gemma4RMSNorm()
+          (post_feedforward_layernorm): Gemma4RMSNorm()
+          (router): Gemma4TextRouter(
+            (norm): Gemma4RMSNorm()
+            (proj): Linear(in_features=2816, out_features=128, bias=False)
+          )
+          (experts): EPGemma4MoELayer(
+            (expert_lora_dropout): Identity()
+            (act_fn): GELUTanh()
+          )
+          (post_feedforward_layernorm_1): Gemma4RMSNorm()
+          (post_feedforward_layernorm_2): Gemma4RMSNorm()
+          (pre_feedforward_layernorm_2): Gemma4RMSNorm()
+        )
+        (18-22): 5 x FSDPGemma4TextDecoderLayer(
+          (self_attn): Gemma4TextAttention(
+            (q_proj): Linear(in_features=2816, out_features=4096, bias=False)
+            (q_norm): Gemma4RMSNorm()
+            (k_norm): Gemma4RMSNorm()
+            (v_norm): Gemma4RMSNorm()
+            (k_proj): Linear(in_features=2816, out_features=2048, bias=False)
+            (v_proj): Linear(in_features=2816, out_features=2048, bias=False)
+            (o_proj): Linear(in_features=4096, out_features=2816, bias=False)
+          )
+          (mlp): Gemma4TextMLP(
+            (gate_proj): Linear(in_features=2816, out_features=2112, bias=False)
+            (up_proj): Linear(in_features=2816, out_features=2112, bias=False)
+            (down_proj): Linear(in_features=2112, out_features=2816, bias=False)
+            (act_fn): GELUTanh()
+          )
+          (input_layernorm): Gemma4RMSNorm()
+          (post_attention_layernorm): Gemma4RMSNorm()
+          (pre_feedforward_layernorm): Gemma4RMSNorm()
+          (post_feedforward_layernorm): Gemma4RMSNorm()
+          (router): Gemma4TextRouter(
+            (norm): Gemma4RMSNorm()
+            (proj): Linear(in_features=2816, out_features=128, bias=False)
+          )
+          (experts): EPGemma4MoELayer(
+            (expert_lora_dropout): Identity()
+            (act_fn): GELUTanh()
+          )
+          (post_feedforward_layernorm_1): Gemma4RMSNorm()
+          (post_feedforward_layernorm_2): Gemma4RMSNorm()
+          (pre_feedforward_layernorm_2): Gemma4RMSNorm()
+        )
+        (23): FSDPGemma4TextDecoderLayer(
+          (self_attn): Gemma4TextAttention(
+            (q_proj): Linear(in_features=2816, out_features=8192, bias=False)
+            (q_norm): Gemma4RMSNorm()
+            (k_norm): Gemma4RMSNorm()
+            (v_norm): Gemma4RMSNorm()
+            (k_proj): Linear(in_features=2816, out_features=1024, bias=False)
+            (o_proj): Linear(in_features=8192, out_features=2816, bias=False)
+          )
+          (mlp): Gemma4TextMLP(
+            (gate_proj): Linear(in_features=2816, out_features=2112, bias=False)
+            (up_proj): Linear(in_features=2816, out_features=2112, bias=False)
+            (down_proj): Linear(in_features=2112, out_features=2816, bias=False)
+            (act_fn): GELUTanh()
+          )
+          (input_layernorm): Gemma4RMSNorm()
+          (post_attention_layernorm): Gemma4RMSNorm()
+          (pre_feedforward_layernorm): Gemma4RMSNorm()
+          (post_feedforward_layernorm): Gemma4RMSNorm()
+          (router): Gemma4TextRouter(
+            (norm): Gemma4RMSNorm()
+            (proj): Linear(in_features=2816, out_features=128, bias=False)
+          )
+          (experts): EPGemma4MoELayer(
+            (expert_lora_dropout): Identity()
+            (act_fn): GELUTanh()
+          )
+          (post_feedforward_layernorm_1): Gemma4RMSNorm()
+          (post_feedforward_layernorm_2): Gemma4RMSNorm()
+          (pre_feedforward_layernorm_2): Gemma4RMSNorm()
+        )
+        (24-28): 5 x FSDPGemma4TextDecoderLayer(
+          (self_attn): Gemma4TextAttention(
+            (q_proj): Linear(in_features=2816, out_features=4096, bias=False)
+            (q_norm): Gemma4RMSNorm()
+            (k_norm): Gemma4RMSNorm()
+            (v_norm): Gemma4RMSNorm()
+            (k_proj): Linear(in_features=2816, out_features=2048, bias=False)
+            (v_proj): Linear(in_features=2816, out_features=2048, bias=False)
+            (o_proj): Linear(in_features=4096, out_features=2816, bias=False)
+          )
+          (mlp): Gemma4TextMLP(
+            (gate_proj): Linear(in_features=2816, out_features=2112, bias=False)
+            (up_proj): Linear(in_features=2816, out_features=2112, bias=False)
+            (down_proj): Linear(in_features=2112, out_features=2816, bias=False)
+            (act_fn): GELUTanh()
+          )
+          (input_layernorm): Gemma4RMSNorm()
+          (post_attention_layernorm): Gemma4RMSNorm()
+          (pre_feedforward_layernorm): Gemma4RMSNorm()
+          (post_feedforward_layernorm): Gemma4RMSNorm()
+          (router): Gemma4TextRouter(
+            (norm): Gemma4RMSNorm()
+            (proj): Linear(in_features=2816, out_features=128, bias=False)
+          )
+          (experts): EPGemma4MoELayer(
+            (expert_lora_dropout): Identity()
+            (act_fn): GELUTanh()
+          )
+          (post_feedforward_layernorm_1): Gemma4RMSNorm()
+          (post_feedforward_layernorm_2): Gemma4RMSNorm()
+          (pre_feedforward_layernorm_2): Gemma4RMSNorm()
+        )
+        (29): FSDPGemma4TextDecoderLayer(
+          (self_attn): Gemma4TextAttention(
+            (q_proj): Linear(in_features=2816, out_features=8192, bias=False)
+            (q_norm): Gemma4RMSNorm()
+            (k_norm): Gemma4RMSNorm()
+            (v_norm): Gemma4RMSNorm()
+            (k_proj): Linear(in_features=2816, out_features=1024, bias=False)
+            (o_proj): Linear(in_features=8192, out_features=2816, bias=False)
+          )
+          (mlp): Gemma4TextMLP(
+            (gate_proj): Linear(in_features=2816, out_features=2112, bias=False)
+            (up_proj): Linear(in_features=2816, out_features=2112, bias=False)
+            (down_proj): Linear(in_features=2112, out_features=2816, bias=False)
+            (act_fn): GELUTanh()
+          )
+          (input_layernorm): Gemma4RMSNorm()
+          (post_attention_layernorm): Gemma4RMSNorm()
+          (pre_feedforward_layernorm): Gemma4RMSNorm()
+          (post_feedforward_layernorm): Gemma4RMSNorm()
+          (router): Gemma4TextRouter(
+            (norm): Gemma4RMSNorm()
+            (proj): Linear(in_features=2816, out_features=128, bias=False)
+          )
+          (experts): EPGemma4MoELayer(
+            (expert_lora_dropout): Identity()
+            (act_fn): GELUTanh()
+          )
+          (post_feedforward_layernorm_1): Gemma4RMSNorm()
+          (post_feedforward_layernorm_2): Gemma4RMSNorm()
+          (pre_feedforward_layernorm_2): Gemma4RMSNorm()
+        )
+      )
+      (norm): Gemma4RMSNorm()
+      (rotary_emb): Gemma4TextRotaryEmbedding()
+    )
+    (embed_vision): Gemma4MultimodalEmbedder(
+      (embedding_projection): Linear(in_features=1152, out_features=2816, bias=False)
+      (embedding_pre_projection_norm): Gemma4RMSNorm()
+    )
+  )
+  (lm_head): Linear(in_features=2816, out_features=262144, bias=False)
+)
+12/09/2026 06:45:21 - INFO - halo.callbacks.parameter_stats - Total number of parameters (this rank): 6,457,381,708
+12/09/2026 06:45:21 - INFO - halo.callbacks.parameter_stats - Number of trainable parameters (this rank): 6,457,381,708
+12/09/2026 06:45:21 - INFO - halo.callbacks.parameter_stats - Percentage of trainable parameters: 100.00%
+
+12/09/2026 06:45:21 - INFO - halo.callbacks.parameter_stats - 
+===== Model parameter statistics (per rank) =====
+12/09/2026 06:45:21 - INFO - halo.callbacks.parameter_stats - List of module groups with normalized names:
+12/09/2026 06:45:21 - INFO - halo.callbacks.parameter_stats -   model.vision_tower.patch_embedder.position_embedding_table - trainable: 11,796,480 / 11,796,480 (100.00%)
+12/09/2026 06:45:21 - INFO - halo.callbacks.parameter_stats -   model.vision_tower.patch_embedder.input_proj.weight - trainable: 221,184 / 221,184 (100.00%)
+12/09/2026 06:45:21 - INFO - halo.callbacks.parameter_stats -   model.vision_tower.encoder.layers.X.self_attn.q_proj.linear.weight - trainable: 8,957,952 / 8,957,952 (100.00%)
+12/09/2026 06:45:21 - INFO - halo.callbacks.parameter_stats -   model.vision_tower.encoder.layers.X.self_attn.k_proj.linear.weight - trainable: 8,957,952 / 8,957,952 (100.00%)
+12/09/2026 06:45:21 - INFO - halo.callbacks.parameter_stats -   model.vision_tower.encoder.layers.X.self_attn.v_proj.linear.weight - trainable: 8,957,952 / 8,957,952 (100.00%)
+12/09/2026 06:45:21 - INFO - halo.callbacks.parameter_stats -   model.vision_tower.encoder.layers.X.self_attn.o_proj.linear.weight - trainable: 8,957,952 / 8,957,952 (100.00%)
+12/09/2026 06:45:21 - INFO - halo.callbacks.parameter_stats -   model.vision_tower.encoder.layers.X.self_attn.q_norm.weight - trainable: 486 / 486 (100.00%)
+12/09/2026 06:45:21 - INFO - halo.callbacks.parameter_stats -   model.vision_tower.encoder.layers.X.self_attn.k_norm.weight - trainable: 486 / 486 (100.00%)
+12/09/2026 06:45:21 - INFO - halo.callbacks.parameter_stats -   model.vision_tower.encoder.layers.X.mlp.gate_proj.linear.weight - trainable: 33,467,904 / 33,467,904 (100.00%)
+12/09/2026 06:45:21 - INFO - halo.callbacks.parameter_stats -   model.vision_tower.encoder.layers.X.mlp.up_proj.linear.weight - trainable: 33,467,904 / 33,467,904 (100.00%)
+12/09/2026 06:45:21 - INFO - halo.callbacks.parameter_stats -   model.vision_tower.encoder.layers.X.mlp.down_proj.linear.weight - trainable: 33,467,904 / 33,467,904 (100.00%)
+12/09/2026 06:45:21 - INFO - halo.callbacks.parameter_stats -   model.vision_tower.encoder.layers.X.input_layernorm.weight - trainable: 7,776 / 7,776 (100.00%)
+12/09/2026 06:45:21 - INFO - halo.callbacks.parameter_stats -   model.vision_tower.encoder.layers.X.post_attention_layernorm.weight - trainable: 7,776 / 7,776 (100.00%)
+12/09/2026 06:45:21 - INFO - halo.callbacks.parameter_stats -   model.vision_tower.encoder.layers.X.pre_feedforward_layernorm.weight - trainable: 7,776 / 7,776 (100.00%)
+12/09/2026 06:45:21 - INFO - halo.callbacks.parameter_stats -   model.vision_tower.encoder.layers.X.post_feedforward_layernorm.weight - trainable: 7,776 / 7,776 (100.00%)
+12/09/2026 06:45:21 - INFO - halo.callbacks.parameter_stats -   model.language_model.embed_tokens.weight - trainable: 184,549,376 / 184,549,376 (100.00%)
+12/09/2026 06:45:21 - INFO - halo.callbacks.parameter_stats -   model.language_model.layers.X.self_attn.q_proj.weight - trainable: 100,925,440 / 100,925,440 (100.00%)
+12/09/2026 06:45:21 - INFO - halo.callbacks.parameter_stats -   model.language_model.layers.X.self_attn.q_norm.weight - trainable: 2,240 / 2,240 (100.00%)
+12/09/2026 06:45:21 - INFO - halo.callbacks.parameter_stats -   model.language_model.layers.X.self_attn.k_norm.weight - trainable: 2,240 / 2,240 (100.00%)
+12/09/2026 06:45:21 - INFO - halo.callbacks.parameter_stats -   model.language_model.layers.X.self_attn.k_proj.weight - trainable: 39,649,280 / 39,649,280 (100.00%)
+12/09/2026 06:45:21 - INFO - halo.callbacks.parameter_stats -   model.language_model.layers.X.self_attn.v_proj.weight - trainable: 36,044,800 / 36,044,800 (100.00%)
+12/09/2026 06:45:21 - INFO - halo.callbacks.parameter_stats -   model.language_model.layers.X.self_attn.o_proj.weight - trainable: 100,925,440 / 100,925,440 (100.00%)
+12/09/2026 06:45:21 - INFO - halo.callbacks.parameter_stats -   model.language_model.layers.X.mlp.gate_proj.weight - trainable: 44,605,440 / 44,605,440 (100.00%)
+12/09/2026 06:45:21 - INFO - halo.callbacks.parameter_stats -   model.language_model.layers.X.mlp.up_proj.weight - trainable: 44,605,440 / 44,605,440 (100.00%)
+12/09/2026 06:45:21 - INFO - halo.callbacks.parameter_stats -   model.language_model.layers.X.mlp.down_proj.weight - trainable: 44,605,440 / 44,605,440 (100.00%)
+12/09/2026 06:45:21 - INFO - halo.callbacks.parameter_stats -   model.language_model.layers.X.input_layernorm.weight - trainable: 21,120 / 21,120 (100.00%)
+12/09/2026 06:45:21 - INFO - halo.callbacks.parameter_stats -   model.language_model.layers.X.post_attention_layernorm.weight - trainable: 21,120 / 21,120 (100.00%)
+12/09/2026 06:45:21 - INFO - halo.callbacks.parameter_stats -   model.language_model.layers.X.pre_feedforward_layernorm.weight - trainable: 21,120 / 21,120 (100.00%)
+12/09/2026 06:45:21 - INFO - halo.callbacks.parameter_stats -   model.language_model.layers.X.post_feedforward_layernorm.weight - trainable: 21,120 / 21,120 (100.00%)
+12/09/2026 06:45:21 - INFO - halo.callbacks.parameter_stats -   model.language_model.layers.X.router.scale - trainable: 21,120 / 21,120 (100.00%)
+12/09/2026 06:45:21 - INFO - halo.callbacks.parameter_stats -   model.language_model.layers.X.router.per_expert_scale - trainable: 960 / 960 (100.00%)
+12/09/2026 06:45:21 - INFO - halo.callbacks.parameter_stats -   model.language_model.layers.X.router.proj.weight - trainable: 2,703,360 / 2,703,360 (100.00%)
+12/09/2026 06:45:21 - INFO - halo.callbacks.parameter_stats -   model.language_model.layers.X.experts.gate_up_proj - trainable: 3,806,330,880 / 3,806,330,880 (100.00%)
+12/09/2026 06:45:21 - INFO - halo.callbacks.parameter_stats -   model.language_model.layers.X.experts.down_proj - trainable: 1,903,165,440 / 1,903,165,440 (100.00%)
+12/09/2026 06:45:21 - INFO - halo.callbacks.parameter_stats -   model.language_model.layers.X.post_feedforward_layernorm_1.weight - trainable: 21,120 / 21,120 (100.00%)
+12/09/2026 06:45:21 - INFO - halo.callbacks.parameter_stats -   model.language_model.layers.X.post_feedforward_layernorm_2.weight - trainable: 21,120 / 21,120 (100.00%)
+12/09/2026 06:45:21 - INFO - halo.callbacks.parameter_stats -   model.language_model.layers.X.pre_feedforward_layernorm_2.weight - trainable: 21,120 / 21,120 (100.00%)
+12/09/2026 06:45:21 - INFO - halo.callbacks.parameter_stats -   model.language_model.norm.weight - trainable: 704 / 704 (100.00%)
+12/09/2026 06:45:21 - INFO - halo.callbacks.parameter_stats -   model.embed_vision.embedding_projection.weight - trainable: 811,008 / 811,008 (100.00%)
+12/09/2026 06:45:21 - INFO - halo.callbacks.parameter_stats - 
+===== Model parameter dtypes =====
+12/09/2026 06:45:21 - INFO - halo.callbacks.parameter_stats - Parameter dtypes breakdown:
+12/09/2026 06:45:21 - INFO - halo.callbacks.parameter_stats -   torch.bfloat16  - total: 6,457,381,708 params, trainable: 6,457,381,708 (100.00%), memory: 12.03 GB
+12/09/2026 06:45:21 - INFO - halo.callbacks.parameter_stats - Total parameter memory: 12.03 GB
+12/09/2026 06:45:21 - INFO - halo.callbacks.parameter_stats - ========================================
+
+12/09/2026 06:45:21 - INFO - halo.callbacks.moe_metrics - MoEMetricsCallback: output_router_logits is off and no balancing mode requires it, so no moe/* metrics are emitted (collecting them would add a [B*S, num_experts] tensor per MoE layer per forward and feed the router aux loss into the total loss). Set output_router_logits=true in model_init_kwargs to opt in, or moe_balancing=aux_loss/bias_update for balancing plus metrics.
+
+
+  0%|          | 0/3 [00:00<?, ?it/s][A12/09/2026 06:45:33 - INFO - halo.trainers.grpo.rollout.push_parity - Weight-sync parity probe: the engine's log-probs sit 0.002 nats from the trainer's
+12/09/2026 06:45:33 - INFO - halo.trainers.grpo.environmental.async_rollouts - Prefetch thread started for async overlap
+12/09/2026 06:45:33 - INFO - halo.trainers.grpo.environmental.async_rollouts - Prefetch thread started for async overlap
+12/09/2026 06:45:33 - INFO - halo.trainers.grpo.environmental.async_rollouts - Prefetch thread started for async overlap
+12/09/2026 06:45:33 - INFO - halo.trainers.grpo.environmental.async_rollouts - Prefetch thread started for async overlap
+[36m(EnvironmentActor pid=4221)[0m 12/09/2026 06:45:46 - WARNING - halo_spec_gate.adapters.halo_sandbox - sandbox command failed: exit=1 timed_out=False command='python3 -m pytest -q' stderr=''
+[36m(EnvironmentActor pid=7438)[0m 12/09/2026 06:45:47 - WARNING - halo_spec_gate.adapters.halo_sandbox - sandbox command failed: exit=1 timed_out=False command='python3 -m pytest -q' stderr=''
+[36m(EnvironmentActor pid=5403)[0m 12/09/2026 06:45:47 - WARNING - halo_spec_gate.adapters.halo_sandbox - sandbox command failed: exit=1 timed_out=False command='python3 -m pytest -q' stderr=''
+[36m(EnvironmentActor pid=5467)[0m 12/09/2026 06:45:47 - WARNING - halo_spec_gate.adapters.halo_sandbox - sandbox command failed: exit=1 timed_out=False command='python3 -m pytest -q' stderr=''
+[36m(EnvironmentActor pid=4617)[0m 12/09/2026 06:45:52 - WARNING - halo_spec_gate.adapters.halo_sandbox - sandbox command failed: exit=1 timed_out=False command='python3 -m pytest -q' stderr=''[32m [repeated 11x across cluster] (Ray deduplicates logs by default. Set RAY_DEDUP_LOGS=0 to disable log deduplication, or see https://docs.ray.io/en/master/ray-observability/user-guides/configure-logging.html#log-deduplication for more options.)[0m
+[36m(EnvironmentActor pid=7410)[0m 12/09/2026 06:45:52 - WARNING - halo_spec_gate.adapters.halo_sandbox - sandbox command failed: exit=1 timed_out=False command='python3 -m pytest -q' stderr=''[32m [repeated 10x across cluster] (Ray deduplicates logs by default. Set RAY_DEDUP_LOGS=0 to disable log deduplication, or see https://docs.ray.io/en/master/ray-observability/user-guides/configure-logging.html#log-deduplication for more options.)[0m
+[36m(EnvironmentActor pid=5467)[0m 12/09/2026 06:45:56 - WARNING - halo_spec_gate.adapters.halo_sandbox - sandbox command failed: exit=1 timed_out=False command='python3 -m pytest -q' stderr=''[32m [repeated 13x across cluster] (Ray deduplicates logs by default. Set RAY_DEDUP_LOGS=0 to disable log deduplication, or see https://docs.ray.io/en/master/ray-observability/user-guides/configure-logging.html#log-deduplication for more options.)[0m
+[36m(EnvironmentActor pid=5118)[0m 12/09/2026 06:45:57 - WARNING - halo_spec_gate.adapters.halo_sandbox - sandbox command failed: exit=1 timed_out=False command='python3 -m pytest -q' stderr=''[32m [repeated 8x across cluster] (Ray deduplicates logs by default. Set RAY_DEDUP_LOGS=0 to disable log deduplication, or see https://docs.ray.io/en/master/ray-observability/user-guides/configure-logging.html#log-deduplication for more options.)[0m
+[36m(EnvironmentActor pid=7290)[0m 12/09/2026 06:45:59 - WARNING - halo_spec_gate.adapters.halo_sandbox - sandbox command failed: exit=1 timed_out=False command='python3 -m pytest -q' stderr=''[32m [repeated 3x across cluster][0m
+[36m(EnvironmentActor pid=4213)[0m 12/09/2026 06:46:01 - WARNING - halo_spec_gate.adapters.halo_sandbox - sandbox command failed: exit=1 timed_out=False command='python3 -m pytest -q' stderr=''
+[36m(EnvironmentActor pid=7485)[0m 12/09/2026 06:46:03 - WARNING - halo_spec_gate.adapters.halo_sandbox - sandbox command failed: exit=1 timed_out=False command='python3 -m pytest -q test_solution.py' stderr=''
+[36m(EnvironmentActor pid=4601)[0m 12/09/2026 06:46:03 - WARNING - halo_spec_gate.adapters.halo_sandbox - sandbox command failed: exit=1 timed_out=False command='python3 -m pytest -q' stderr=''
+[36m(EnvironmentActor pid=6005)[0m 12/09/2026 06:46:04 - WARNING - halo_spec_gate.adapters.halo_sandbox - sandbox command failed: exit=1 timed_out=False command='python3 -m pytest -q' stderr=''[32m [repeated 5x across cluster][0m
+[36m(EnvironmentActor pid=5480)[0m 12/09/2026 06:46:10 - WARNING - halo_spec_gate.adapters.halo_sandbox - sandbox command failed: exit=1 timed_out=False command='python3 -m pytest -q' stderr=''[32m [repeated 4x across cluster][0m
+[36m(EnvironmentActor pid=4232)[0m 12/09/2026 06:46:14 - WARNING - halo_spec_gate.adapters.halo_sandbox - sandbox command failed: exit=1 timed_out=False command='python3 -m pytest -q' stderr=''[32m [repeated 6x across cluster][0m
+[36m(EnvironmentActor pid=6927)[0m 12/09/2026 06:46:17 - WARNING - halo_spec_gate.adapters.halo_sandbox - sandbox command failed: exit=1 timed_out=False command='python3 -m pytest -q' stderr=''[32m [repeated 6x across cluster][0m
+[36m(EnvironmentActor pid=6888)[0m 12/09/2026 06:46:23 - WARNING - halo_spec_gate.adapters.halo_sandbox - sandbox command failed: exit=1 timed_out=False command='python3 -m pytest -q' stderr=''[32m [repeated 18x across cluster][0m
+[36m(EnvironmentActor pid=6118)[0m 12/09/2026 06:46:25 - WARNING - halo_spec_gate.adapters.halo_sandbox - sandbox command failed: exit=1 timed_out=False command='python3 -c \'from solution import remap_indices\n\ndef test_visible_0():\n    # s = \'"\'"\'abcdef\'"\'"\', indices = [1, 3, 5]\n  ' stderr='Traceback (most recent call last):\n  File "<string>", line 222, in <module>\nNameError: name \'test_visible_1\' is not defined. Did you mean: \'test_visible_0\'?\n'
+[36m(EnvironmentActor pid=6246)[0m 12/09/2026 06:46:12 - WARNING - halo_spec_gate.adapters.halo_sandbox - sandbox command failed: exit=1 timed_out=False command='python3 -m pytest -q' stderr=''[32m [repeated 2x across cluster][0m
+[36m(EnvironmentActor pid=6118)[0m 12/09/2026 06:46:27 - WARNING - halo_spec_gate.adapters.halo_sandbox - sandbox command failed: exit=1 timed_out=False command='python3 -c \'from solution import remap_indices\n\ndef test_visible_0():\n    assert remap_indices(\'"\'"\'abcdef\'"\'"\', [1, 3, ' stderr='Traceback (most recent call last):\n  File "<string>", line 11, in <module>\n  File "<string>", line 4, in test_visible_0\nAssertionError\n'
+[36m(EnvironmentActor pid=6504)[0m 12/09/2026 06:46:30 - WARNING - halo_spec_gate.adapters.halo_sandbox - sandbox command failed: exit=1 timed_out=False command='python3 -c \'from solution import remap_indices\n\ndef test_visible_0():\n    # \'"\'"\'abcdef\'"\'"\', indices [1, 3, 5]\n    # in' stderr='  File "<string>", line 169\n    \n    ^\nIndentationError: expected an indented block after function definition on line 3\n'
+[36m(EnvironmentActor pid=6690)[0m 12/09/2026 06:46:33 - WARNING - halo_spec_gate.adapters.halo_sandbox - sandbox command failed: exit=1 timed_out=False command='python3 -c \'from solution import remap_indices\n\ndef test_visible_0():\n    # \'"\'"\'abcdef\'"\'"\', remove [1, 3, 5] -> \'"\'"\'a' stderr='Traceback (most recent call last):\n  File "<string>", line 179, in <module>\nNameError: name \'test_visible_1\' is not defined. Did you mean: \'test_visible_0\'?\n'
+[36m(EnvironmentActor pid=6504)[0m 12/09/2026 06:46:34 - WARNING - halo_spec_gate.adapters.halo_sandbox - sandbox command failed: exit=1 timed_out=False command='python3 -c \'from solution import remap_indices\n\ndef test_visible_0():\n    try:\n        res1 = remap_indices(\'"\'"\'abcdef\'' stderr='Traceback (most recent call last):\n  File "<string>", line 35, in <module>\nNameError: name \'test_visible_2\' is not defined. Did you mean: \'test_visible_0\'?\n'
+[36m(EnvironmentActor pid=6690)[0m 12/09/2026 06:46:35 - WARNING - halo_spec_gate.adapters.halo_sandbox - sandbox command failed: exit=1 timed_out=False command='python3 -c \'from solution import remap_indices\n\ndef test_all():\n    assert remap_indices(\'"\'"\'abcdef\'"\'"\', [1, 3, 5]) ==' stderr='Traceback (most recent call last):\n  File "<string>", line 10, in <module>\n  File "<string>", line 4, in test_all\nAssertionError\n'
+[36m(EnvironmentActor pid=6367)[0m 12/09/2026 06:46:43 - WARNING - halo_spec_gate.adapters.halo_sandbox - sandbox command failed: exit=1 timed_out=False command='python3 -c \'from solution import remap_indices\n\ndef test_all():\n    # Test case 1: Original requirement\n    # \'"\'"\'abcde' stderr='  File "<string>", line 256\n    \n    ^\nIndentationError: expected an indented block after function definition on line 3\n'
+[36m(EnvironmentActor pid=4232)[0m 12/09/2026 06:47:01 - WARNING - halo_spec_gate.adapters.halo_sandbox - sandbox command failed: exit=-9 timed_out=True command='python3 -m pytest -q' stderr=''
+[36m(EnvironmentActor pid=6637)[0m 12/09/2026 06:47:20 - WARNING - halo_spec_gate.adapters.halo_sandbox - sandbox command failed: exit=1 timed_out=False command='python3 -m pytest -q' stderr=''
+[36m(EnvironmentActor pid=5652)[0m 12/09/2026 06:47:21 - WARNING - halo_spec_gate.adapters.halo_sandbox - sandbox command failed: exit=1 timed_out=False command='python3 -m pytest -q' stderr=''
+[36m(EnvironmentActor pid=5467)[0m 12/09/2026 06:47:25 - WARNING - halo_spec_gate.adapters.halo_sandbox - sandbox command failed: exit=1 timed_out=False command='python3 -m pytest -q' stderr=''[32m [repeated 17x across cluster][0m
+[36m(EnvironmentActor pid=6637)[0m 12/09/2026 06:47:31 - WARNING - halo_spec_gate.adapters.halo_sandbox - sandbox command failed: exit=1 timed_out=False command='python3 -m pytest -q' stderr=''[32m [repeated 5x across cluster][0m
+[36m(EnvironmentActor pid=4242)[0m 12/09/2026 06:47:31 - WARNING - halo_spec_gate.adapters.halo_sandbox - sandbox command failed: exit=1 timed_out=False command='python3 -m pytest -q' stderr=''[32m [repeated 15x across cluster][0m
+[36m(EnvironmentActor pid=5671)[0m 12/09/2026 06:48:02 - WARNING - halo_spec_gate.adapters.halo_sandbox - sandbox command failed: exit=-9 timed_out=True command='python3 -m pytest -q' stderr=''
+[36m(EnvironmentActor pid=4242)[0m 12/09/2026 06:47:34 - WARNING - halo_spec_gate.adapters.halo_sandbox - sandbox command failed: exit=1 timed_out=False command='python3 -m pytest -q' stderr=''[32m [repeated 3x across cluster][0m
+[36m(EnvironmentActor pid=6264)[0m 12/09/2026 06:48:03 - WARNING - halo_spec_gate.adapters.halo_sandbox - sandbox command failed: exit=1 timed_out=False command='python3 -c \'from solution import remap_indices\n\ndef test_visible_0():\n    # \'"\'"\'a b c d e f\'"\'"\'\n    #  0 1 2 3 4 5\n   ' stderr='Traceback (most recent call last):\n  File "<string>", line 416, in <module>\nNameError: name \'test_visible_1\' is not defined. Did you mean: \'test_visible_0\'?\n'
+[36m(EnvironmentActor pid=6687)[0m 12/09/2026 06:47:33 - WARNING - halo_spec_gate.adapters.halo_sandbox - sandbox command failed: exit=1 timed_out=False command='python3 -m pytest -q' stderr=''[32m [repeated 3x across cluster][0m
+[36m(EnvironmentActor pid=6264)[0m 12/09/2026 06:48:04 - WARNING - halo_spec_gate.adapters.halo_sandbox - sandbox command failed: exit=1 timed_out=False command='python3 -c \'from solution import remap_indices\n\ndef test_visible_0():\n    assert remap_indices(\'"\'"\'abcdef\'"\'"\', [1, 3, ' stderr='Traceback (most recent call last):\n  File "<string>", line 11, in <module>\n  File "<string>", line 4, in test_visible_0\nAssertionError\n'
+[36m(EnvironmentActor pid=4956)[0m 12/09/2026 06:49:45 - WARNING - halo_spec_gate.adapters.halo_sandbox - sandbox command failed: exit=1 timed_out=False command='python3 -m pytest -q' stderr=''[32m [repeated 3x across cluster][0m
+[36m(EnvironmentActor pid=5132)[0m 12/09/2026 06:49:50 - WARNING - halo_spec_gate.adapters.halo_sandbox - sandbox command failed: exit=1 timed_out=False command='python3 -m pytest -q' stderr=''[32m [repeated 12x across cluster][0m
+12/09/2026 06:50:30 - INFO - __main__ - [phase_timings] stage=rollout step=0 rollout_wait_s=297.3 mean_turns=6.2 truncated_pct=8.3 tool_errors=166 tool_calls=1647 episodes=24
+[36m(EnvironmentActor pid=4220)[0m 12/09/2026 06:50:41 - WARNING - halo_spec_gate.adapters.halo_sandbox - sandbox command failed: exit=-9 timed_out=True command="python3 -c 'from solution import simulate_elevator\n\ndef test_all():\n    assert simulate_elevator([]) == 0\n    assert sim" stderr=''
+[36m(EnvironmentActor pid=4228)[0m 12/09/2026 06:49:52 - WARNING - halo_spec_gate.adapters.halo_sandbox - sandbox command failed: exit=1 timed_out=False command='python3 -m pytest -q' stderr=''
+
+
+ 33%|███▎      | 1/3 [08:34<17:09, 514.84s/it][A
+
+                                              
+[A{'loss': '2.328e-09', 'grad_norm': '8.851', 'learning_rate': '0', 'async/total_rollouts': '96', 'async/cumulative_mean_rollout_latency': '41.66', 'async/total_generation_tokens': '1.86e+05', 'async/prefetch_hit_rate': '0', 'async/prefetch_hits': '0', 'async/prefetch_misses': '4', 'phase_time/build_max_s': '0.1269', 'phase_time/build_s': '0.1248', 'phase_time/loss_forward_max_s': '49.77', 'phase_time/loss_forward_s': '49.76', 'phase_time/micro_step_max_s': '364.6', 'phase_time/micro_step_s': '281.8', 'phase_time/no_grad_max_s': '56.65', 'phase_time/no_grad_ref_max_s': '2.266e-05', 'phase_time/no_grad_ref_s': '2.197e-05', 'phase_time/no_grad_s': '56.65', 'phase_time/optimizer_max_s': '0.6377', 'phase_time/optimizer_s': '0.6118', 'phase_time/post_backward_finish_max_s': '0.0198', 'phase_time/post_backward_finish_s': '0.01904', 'phase_time/reduce_max_s': '0.066', 'phase_time/reduce_s': '0.06465', 'phase_time/rollout_max_s': '248.6', 'phase_time/rollout_s': '122.1', 'phase_time/sync_max_s': '2.543', 'phase_time/sync_s': '2.535', 'phase_time/unaccounted_max_s': '1.212', 'phase_time/unaccounted_s': '1.189', 'parallelism/dp_size': 4, 'parallelism/ep_size': 1, 'parallelism/num_ep_groups': 4, 'parallelism/grouped_gemm_only': '1', 'advantage/net_token_mass': '0.0216', 'advantage/negative_only_mass': '0.1787', 'advantage/token_mass_scale': '0.6709', 'reward': '1.507', 'reward_std': '0.6167', 'reward/within_group_std': '0.2488', 'sampling/is_correction_active': '1', 'sampling/is_weights_from_loss_forward': '0', 'sampling/is_masked_traj_frac': '0.0625', 'sampling/is_masked_token_frac': '0.03822', 'sampling/update_skipped': '0', 'logps/advantage_cov': '0.00216', 'sampling/degenerate_group_frac': '0.3333', 'sampling/invalid_episode_frac': '0', 'sampling/is_correction_coverage': '0.7755', 'sampling/is_ess_frac': '0.9592', 'sampling/is_geo_band_masked_frac': '0.01042', 'sampling/is_masked_frac': '0.03822', 'sampling/is_opsm_masked_frac': '0', 'sampling/is_ratio_extreme_frac': '0.0001643', 'sampling/is_ratio_max': '3', 'sampling/is_ratio_mean': '0.9997', 'sampling/is_veto_masked_frac': '0.04167', 'sampling/logratio_mean': '-0.002402', 'sampling/sampler_certain_frac': '0.2472', 'sampling/untrainable_rows_frac': '0.01258', 'sampling/untrainable_rows_trained_frac': '0.375', 'sampling/untrainable_turns_rowless_frac': '0', 'sampling/zero_gradient_round': '0', 'episode/truncation_alarm': '0', 'async/mean_rollout_latency': '41.66', 'async/requests_expired_in_sync': '0', 'episode/context_overflow': '0', 'episode/empty_turns': '0.02083', 'episode/error_rate': '0', 'episode/generation_tokens': '1937', 'episode/generation_tokens_max': '3.054e+04', 'episode/generation_tokens_p90': '5519', 'episode/length_cutoff_in_call_turns': '0', 'episode/length_cutoff_turns': '0.01042', 'episode/natural_termination_rate': '0.8542', 'episode/output_budget_exhausted': '0', 'episode/reasoning_cjk_rate': '0', 'episode/reward_scored': '1', 'episode/sandbox_agent_fault': '0', 'episode/sandbox_infra_fault': '0', 'episode/tool_calls': '5.74', 'episode/truncation_rate': '0.1458', 'episode/turns': '6.625', 'logps/sampling_mean': '-0.1372', 'reward/composition_residue': '0', 'reward/objective': '0.8542', 'reward/policy': '0.4271', 'reward/tool_shaping': '-0.05354', 'reward/turn_shaping': '0.2792', 'whitecircle/policy/flagged': '0', 'whitecircle/policy/scored': '1', 'entropy': '0.1763', 'clip_ratio/low_mean': '0', 'clip_ratio/high_mean': '0', 'clip_ratio/region_mean': '0', 'clip_ratio/low_min': '0', 'clip_ratio/high_max': '0', 'step_time': '502.4', 'epoch': '0.08333'}
+
+
+ 33%|███▎      | 1/3 [08:34<17:09, 514.84s/it][A12/09/2026 06:53:56 - INFO - __main__ - [phase_timings] stage=step step=1 rollout_wait_s=122.1 backward_s=331.6 weight_sync_s=2.5 no_grad_s=56.6 optimizer_s=0.6 step_total_s=514.9 peak_vram_gb=53.1
+[36m(EnvironmentActor pid=4224)[0m 12/09/2026 06:54:09 - WARNING - halo_spec_gate.adapters.halo_sandbox - sandbox command failed: exit=1 timed_out=False command='python3 -m pytest -q' stderr=''
+[36m(EnvironmentActor pid=6010)[0m 12/09/2026 06:54:09 - WARNING - halo_spec_gate.adapters.halo_sandbox - sandbox command failed: exit=1 timed_out=False command='python3 -m pytest -q' stderr=''
+[36m(EnvironmentActor pid=6118)[0m 12/09/2026 06:54:09 - WARNING - halo_spec_gate.adapters.halo_sandbox - sandbox command failed: exit=1 timed_out=False command='python3 -m pytest -q' stderr=''
+[36m(EnvironmentActor pid=7549)[0m 12/09/2026 06:54:09 - WARNING - halo_spec_gate.adapters.halo_sandbox - sandbox command failed: exit=1 timed_out=False command='python3 -m pytest -q' stderr=''[32m [repeated 2x across cluster][0m
+[36m(EnvironmentActor pid=5451)[0m 12/09/2026 06:54:09 - WARNING - halo_spec_gate.adapters.halo_sandbox - sandbox command failed: exit=1 timed_out=False command='python3 -m pytest -q' stderr=''
+[36m(EnvironmentActor pid=5652)[0m 12/09/2026 06:54:10 - WARNING - halo_spec_gate.adapters.halo_sandbox - sandbox command failed: exit=1 timed_out=False command='python3 -m pytest -q' stderr=''
+[36m(EnvironmentActor pid=5050)[0m 12/09/2026 06:54:12 - WARNING - halo_spec_gate.adapters.halo_sandbox - sandbox command failed: exit=1 timed_out=False command="python3 -c '\nimport networkx as nx\n\ndef find_max_matching_lexicographically_smallest(edges):\n    # Clean edges\n    clean" stderr='Traceback (most recent call last):\n  File "<string>", line 2, in <module>\nModuleNotFoundError: No module named \'networkx\'\n'
+[36m(EnvironmentActor pid=5132)[0m 12/09/2026 06:54:14 - WARNING - halo_spec_gate.adapters.halo_sandbox - sandbox command failed: exit=1 timed_out=False command='python3 -m pytest -q' stderr=''[32m [repeated 18x across cluster][0m
+[36m(EnvironmentActor pid=7129)[0m 12/09/2026 06:54:15 - WARNING - halo_spec_gate.adapters.halo_sandbox - sandbox command failed: exit=1 timed_out=False command='python3 -m pytest -q' stderr=''[32m [repeated 11x across cluster][0m
+[36m(EnvironmentActor pid=5147)[0m 12/09/2026 06:54:16 - WARNING - halo_spec_gate.adapters.halo_sandbox - sandbox command failed: exit=1 timed_out=False command='python3 -m pytest -q' stderr=''[32m [repeated 8x across cluster][0m
+[36m(EnvironmentActor pid=6093)[0m 12/09/2026 06:54:22 - WARNING - halo_spec_gate.adapters.halo_sandbox - sandbox command failed: exit=1 timed_out=False command='python3 -m pytest -q' stderr=''[32m [repeated 17x across cluster][0m
+[36m(EnvironmentActor pid=7436)[0m 12/09/2026 06:54:24 - WARNING - halo_spec_gate.adapters.halo_sandbox - sandbox command failed: exit=1 timed_out=False command='python3 -m pytest -q' stderr=''
+[36m(EnvironmentActor pid=4912)[0m 12/09/2026 06:54:24 - WARNING - halo_spec_gate.adapters.halo_sandbox - sandbox command failed: exit=1 timed_out=False command='python3 -c \'from solution import simplify_terms\n\ndef test_extra_scenarios():\n    # Test prompt requirements\n    # "Emit ' stderr='Traceback (most recent call last):\n  File "<string>", line 16, in <module>\n  File "<string>", line 14, in test_extra_scenarios\nAssertionError\n'
+[36m(EnvironmentActor pid=5332)[0m 12/09/2026 06:54:26 - WARNING - halo_spec_gate.adapters.halo_sandbox - sandbox command failed: exit=1 timed_out=False command='python3 -m pytest -q' stderr=''[32m [repeated 2x across cluster][0m
+[36m(EnvironmentActor pid=5467)[0m 12/09/2026 06:54:27 - WARNING - halo_spec_gate.adapters.halo_sandbox - sandbox command failed: exit=1 timed_out=False command='python3 -m pytest -q' stderr=''[32m [repeated 3x across cluster][0m
+[36m(EnvironmentActor pid=4213)[0m 12/09/2026 06:54:28 - WARNING - halo_spec_gate.adapters.halo_sandbox - sandbox command failed: exit=1 timed_out=False command='python3 -m pytest -q' stderr=''
+[36m(EnvironmentActor pid=7576)[0m 12/09/2026 06:54:28 - WARNING - halo_spec_gate.adapters.halo_sandbox - sandbox command failed: exit=1 timed_out=False command='python3 -m pytest -q' stderr=''
+[36m(EnvironmentActor pid=6927)[0m 12/09/2026 06:54:31 - WARNING - halo_spec_gate.adapters.halo_sandbox - sandbox command failed: exit=1 timed_out=False command='python3 -c \'from solution import min_subseq_cost\n\ndef test_logic():\n    # If targets are [\'"\'"\'a\'"\'"\', \'"\'"\'b\'"\'"\'] and ' stderr='Traceback (most recent call last):\n  File "<string>", line 25, in <module>\n  File "<string>", line 7, in test_logic\nAssertionError\n'
+[36m(EnvironmentActor pid=4241)[0m 12/09/2026 06:54:32 - WARNING - halo_spec_gate.adapters.halo_sandbox - sandbox command failed: exit=1 timed_out=False command='python3 -m pytest -q' stderr=''[32m [repeated 4x across cluster][0m
+[36m(EnvironmentActor pid=6246)[0m 12/09/2026 06:54:34 - WARNING - halo_spec_gate.adapters.halo_sandbox - sandbox command failed: exit=1 timed_out=False command='python3 -m pytest -q' stderr=''[32m [repeated 3x across cluster][0m
+[36m(EnvironmentActor pid=4912)[0m 12/09/2026 06:54:35 - WARNING - halo_spec_gate.adapters.halo_sandbox - sandbox command failed: exit=1 timed_out=False command='python3 -c \'from solution import simplify_terms\n\ndef test_extra_scenarios():\n    # Test prompt requirements\n    # "Emit ' stderr='Traceback (most recent call last):\n  File "<string>", line 17, in <module>\n  File "<string>", line 15, in test_extra_scenarios\nAssertionError\n'
+[36m(EnvironmentActor pid=4219)[0m 12/09/2026 06:54:31 - WARNING - halo_spec_gate.adapters.halo_sandbox - sandbox command failed: exit=1 timed_out=False command='python3 -m pytest -q' stderr=''[32m [repeated 3x across cluster][0m
+[36m(EnvironmentActor pid=6927)[0m 12/09/2026 06:54:35 - WARNING - halo_spec_gate.adapters.halo_sandbox - sandbox command failed: exit=1 timed_out=False command='python3 -c \'from solution import min_subseq_cost\n\ndef test_logic():\n    # s = \'"\'"\'abac\'"\'"\', targets = [\'"\'"\'aa\'"\'"\', \'' stderr='Traceback (most recent call last):\n  File "<string>", line 22, in <module>\n  File "<string>", line 20, in test_logic\nAssertionError\n'
+[36m(EnvironmentActor pid=7103)[0m 12/09/2026 06:54:36 - WARNING - halo_spec_gate.adapters.halo_sandbox - sandbox command failed: exit=1 timed_out=False command='python3 -m pytest -q' stderr=''
+[36m(EnvironmentActor pid=4235)[0m 12/09/2026 06:54:38 - WARNING - halo_spec_gate.adapters.halo_sandbox - sandbox command failed: exit=1 timed_out=False command='python3 -m pytest -q' stderr=''[32m [repeated 5x across cluster][0m
+[36m(EnvironmentActor pid=4227)[0m 12/09/2026 06:54:40 - WARNING - halo_spec_gate.adapters.halo_sandbox - sandbox command failed: exit=1 timed_out=False command="PATH=/usr/local/bin:$PATH PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 PYTEST_ADDOPTS='' PYTEST_PLUGINS='' python3 -I -B -c '\nimport" stderr='Visible test integrity check failed\n'
+12/09/2026 06:54:41 - INFO - __main__ - [phase_timings] stage=rollout step=1 rollout_wait_s=43.7 mean_turns=6.5 truncated_pct=16.7 tool_errors=260 tool_calls=2448 episodes=24
+[36m(EnvironmentActor pid=6927)[0m 12/09/2026 06:54:43 - WARNING - halo_spec_gate.adapters.halo_sandbox - sandbox command failed: exit=1 timed_out=False command='python3 -c \'from solution import min_subseq_cost\n\ndef test_logic():\n    # s = \'"\'"\'abac\'"\'"\', targets = [\'"\'"\'aa\'"\'"\', \'' stderr='Traceback (most recent call last):\n  File "<string>", line 77, in <module>\n  File "<string>", line 12, in test_logic\nAssertionError\n'
+[36m(EnvironmentActor pid=4233)[0m 12/09/2026 06:54:41 - WARNING - halo_spec_gate.adapters.halo_sandbox - sandbox command failed: exit=1 timed_out=False command='python3 -m pytest -q' stderr=''
+[36m(EnvironmentActor pid=6927)[0m 12/09/2026 06:54:44 - WARNING - halo_spec_gate.adapters.halo_sandbox - sandbox command failed: exit=1 timed_out=False command="python3 -c 'from solution import min_subseq_cost\n\ndef test_logic():\n    # If all targets are subsequences of s, then kee" stderr='Traceback (most recent call last):\n  File "<string>", line 15, in <module>\n  File "<string>", line 7, in test_logic\nAssertionError\n'
+[36m(EnvironmentActor pid=6814)[0m 12/09/2026 06:54:46 - WARNING - halo_spec_gate.adapters.halo_sandbox - sandbox command failed: exit=1 timed_out=False command="PATH=/usr/local/bin:$PATH PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 PYTEST_ADDOPTS='' PYTEST_PLUGINS='' python3 -I -B -c '\nimport" stderr=''
+[36m(EnvironmentActor pid=6927)[0m 12/09/2026 06:54:46 - WARNING - halo_spec_gate.adapters.halo_sandbox - sandbox command failed: exit=1 timed_out=False command='python3 -c \'from solution import min_subseq_cost\n\ndef test_logic():\n    assert min_subseq_cost(\'"\'"\'abc\'"\'"\', []) == 0\n ' stderr='Traceback (most recent call last):\n  File "<string>", line 13, in <module>\n  File "<string>", line 5, in test_logic\nAssertionError\n'
+[36m(EnvironmentActor pid=4233)[0m 12/09/2026 06:54:48 - WARNING - halo_spec_gate.adapters.halo_sandbox - sandbox command failed: exit=1 timed_out=False command="PATH=/usr/local/bin:$PATH PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 PYTEST_ADDOPTS='' PYTEST_PLUGINS='' python3 -I -B -c '\nimport" stderr='Visible test integrity check failed\n'[32m [repeated 6x across cluster][0m
+[36m(EnvironmentActor pid=6869)[0m 12/09/2026 06:54:48 - WARNING - halo_spec_gate.adapters.halo_sandbox - sandbox command failed: exit=1 timed_out=False command='python3 -m pytest -q' stderr=''
+[36m(EnvironmentActor pid=6927)[0m 12/09/2026 06:54:49 - WARNING - halo_spec_gate.adapters.halo_sandbox - sandbox command failed: exit=1 timed_out=False command='python3 -c \'from solution import min_subseq_cost\n\ndef test_logic():\n    # Testing the original solution\'"\'"\'s behavior o' stderr='Traceback (most recent call last):\n  File "<string>", line 33, in <module>\n  File "<string>", line 28, in test_logic\nAssertionError\n'
+[36m(EnvironmentActor pid=6916)[0m 12/09/2026 06:54:58 - WARNING - halo_spec_gate.adapters.halo_sandbox - sandbox command failed: exit=1 timed_out=False command='python3 -m pytest -q' stderr=''
+[36m(EnvironmentActor pid=6810)[0m 12/09/2026 06:55:00 - WARNING - halo_spec_gate.adapters.halo_sandbox - sandbox command failed: exit=1 timed_out=False command="PATH=/usr/local/bin:$PATH PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 PYTEST_ADDOPTS='' PYTEST_PLUGINS='' python3 -I -B -c '\nimport" stderr=''
+
+
+ 67%|██████▋   | 2/3 [12:10<05:39, 339.10s/it][A
+
+                                              
+[A{'loss': '-5.215e-08', 'grad_norm': '1.379', 'learning_rate': '1e-07', 'async/total_rollouts': '192', 'async/cumulative_mean_rollout_latency': '33.06', 'async/total_generation_tokens': '3.486e+05', 'async/prefetch_hit_rate': '0.5', 'async/prefetch_hits': '4', 'async/prefetch_misses': '4', 'phase_time/build_max_s': '0.07655', 'phase_time/build_s': '0.07636', 'phase_time/log_emit_max_s': '0.01026', 'phase_time/log_emit_s': '0.01025', 'phase_time/loss_forward_max_s': '43.36', 'phase_time/loss_forward_s': '43.36', 'phase_time/micro_step_max_s': '127.1', 'phase_time/micro_step_s': '127.1', 'phase_time/no_grad_max_s': '43.59', 'phase_time/no_grad_ref_max_s': '2.192e-05', 'phase_time/no_grad_ref_s': '2.086e-05', 'phase_time/no_grad_s': '43.59', 'phase_time/optimizer_max_s': '0.05859', 'phase_time/optimizer_s': '0.05826', 'phase_time/post_backward_finish_max_s': '0.01686', 'phase_time/post_backward_finish_s': '0.01617', 'phase_time/reduce_max_s': '0.01518', 'phase_time/reduce_s': '0.01508', 'phase_time/rollout_max_s': '0.0002043', 'phase_time/rollout_s': '0.0001921', 'phase_time/sync_max_s': '1.845', 'phase_time/sync_s': '1.844', 'phase_time/unaccounted_max_s': '0.03684', 'phase_time/unaccounted_s': '0.03568', 'parallelism/dp_size': 4, 'parallelism/ep_size': 1, 'parallelism/num_ep_groups': 4, 'parallelism/grouped_gemm_only': '1', 'advantage/net_token_mass': '0.4196', 'advantage/negative_only_mass': '0.3044', 'advantage/token_mass_scale': '0.957', 'reward': '1.344', 'reward_std': '0.7669', 'reward/within_group_std': '0.3025', 'sampling/is_correction_active': '1', 'sampling/is_weights_from_loss_forward': '0', 'sampling/is_masked_traj_frac': '0', 'sampling/is_masked_token_frac': '0', 'sampling/update_skipped': '0', 'logps/advantage_cov': '0.006932', 'sampling/degenerate_group_frac': '0.08333', 'sampling/invalid_episode_frac': '0', 'sampling/is_correction_coverage': '0.7591', 'sampling/is_ess_frac': '0.9972', 'sampling/is_geo_band_masked_frac': '0', 'sampling/is_masked_frac': '0', 'sampling/is_opsm_masked_frac': '0', 'sampling/is_ratio_extreme_frac': '0.0001467', 'sampling/is_ratio_max': '3', 'sampling/is_ratio_mean': '1', 'sampling/is_veto_masked_frac': '0', 'sampling/logratio_mean': '-0.001471', 'sampling/sampler_certain_frac': '0.2457', 'sampling/untrainable_rows_frac': '0.01529', 'sampling/untrainable_rows_trained_frac': '0.9', 'sampling/untrainable_turns_rowless_frac': '0', 'sampling/zero_gradient_round': '0', 'episode/truncation_alarm': '0', 'async/mean_rollout_latency': '24.47', 'async/requests_expired_in_sync': '0', 'episode/context_overflow': '0', 'episode/empty_turns': '0', 'episode/error_rate': '0', 'episode/generation_tokens': '1694', 'episode/generation_tokens_max': '1.067e+04', 'episode/generation_tokens_p90': '5474', 'episode/length_cutoff_in_call_turns': '0', 'episode/length_cutoff_turns': '0', 'episode/natural_termination_rate': '0.7604', 'episode/output_budget_exhausted': '0', 'episode/reasoning_cjk_rate': '0', 'episode/reward_scored': '1', 'episode/sandbox_agent_fault': '0', 'episode/sandbox_infra_fault': '0', 'episode/tool_calls': '6.052', 'episode/truncation_rate': '0.2396', 'episode/turns': '6.812', 'logps/sampling_mean': '-0.1374', 'reward/composition_residue': '0', 'reward/objective': '0.7604', 'reward/policy': '0.3802', 'reward/tool_shaping': '-0.08385', 'reward/turn_shaping': '0.287', 'whitecircle/policy/flagged': '0', 'whitecircle/policy/scored': '1', 'entropy': '0.1875', 'clip_ratio/low_mean': '0', 'clip_ratio/high_mean': '0', 'clip_ratio/region_mean': '0', 'clip_ratio/low_min': '0', 'clip_ratio/high_max': '0', 'step_time': '214.1', 'epoch': '0.1667'}
+
+
+ 67%|██████▋   | 2/3 [12:10<05:39, 339.10s/it][A12/09/2026 06:57:32 - INFO - __main__ - [phase_timings] stage=step step=2 rollout_wait_s=0.0 backward_s=170.5 weight_sync_s=1.8 no_grad_s=43.6 optimizer_s=0.1 step_total_s=216.1 peak_vram_gb=68.7
+[36m(EnvironmentActor pid=6816)[0m 12/09/2026 06:57:45 - WARNING - halo_spec_gate.adapters.halo_sandbox - sandbox command failed: exit=1 timed_out=False command='python3 -m pytest -q' stderr=''
+[36m(EnvironmentActor pid=6916)[0m 12/09/2026 06:55:02 - WARNING - halo_spec_gate.adapters.halo_sandbox - sandbox command failed: exit=1 timed_out=False command="PATH=/usr/local/bin:$PATH PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 PYTEST_ADDOPTS='' PYTEST_PLUGINS='' python3 -I -B -c '\nimport" stderr=''
+[36m(EnvironmentActor pid=4223)[0m 12/09/2026 06:57:45 - WARNING - halo_spec_gate.adapters.halo_sandbox - sandbox command failed: exit=1 timed_out=False command='python3 -m pytest -q' stderr=''
+[36m(EnvironmentActor pid=6317)[0m 12/09/2026 06:57:45 - WARNING - halo_spec_gate.adapters.halo_sandbox - sandbox command failed: exit=1 timed_out=False command='python3 -m pytest -q' stderr=''
+[36m(EnvironmentActor pid=6429)[0m 12/09/2026 06:57:46 - WARNING - halo_spec_gate.adapters.halo_sandbox - sandbox command failed: exit=1 timed_out=False command='python3 -m pytest -q' stderr=''
+[36m(EnvironmentActor pid=4229)[0m 12/09/2026 06:57:46 - WARNING - halo_spec_gate.adapters.halo_sandbox - sandbox command failed: exit=1 timed_out=False command='python3 -m pytest -q' stderr=''
+[36m(EnvironmentActor pid=4239)[0m 12/09/2026 06:57:47 - WARNING - halo_spec_gate.adapters.halo_sandbox - sandbox command failed: exit=1 timed_out=False command='python3 -m pytest -q' stderr=''
+[36m(EnvironmentActor pid=7549)[0m 12/09/2026 06:57:50 - WARNING - halo_spec_gate.adapters.halo_sandbox - sandbox command failed: exit=1 timed_out=False command='python3 -m pytest -q' stderr=''[32m [repeated 15x across cluster][0m
+[36m(EnvironmentActor pid=5085)[0m 12/09/2026 06:57:51 - WARNING - halo_spec_gate.adapters.halo_sandbox - sandbox command failed: exit=1 timed_out=False command='python3 -m pytest -q' stderr=''[32m [repeated 13x across cluster][0m
+[36m(EnvironmentActor pid=6005)[0m 12/09/2026 06:57:51 - WARNING - halo_spec_gate.adapters.halo_sandbox - sandbox command failed: exit=1 timed_out=False command='python3 -m pytest -q' stderr=''[32m [repeated 12x across cluster][0m
+[36m(EnvironmentActor pid=5441)[0m 12/09/2026 06:57:56 - WARNING - halo_spec_gate.adapters.halo_sandbox - sandbox command failed: exit=1 timed_out=False command='python3 -m pytest -q' stderr=''
+[36m(EnvironmentActor pid=4646)[0m 12/09/2026 06:58:01 - WARNING - halo_spec_gate.adapters.halo_sandbox - sandbox command failed: exit=1 timed_out=False command='python3 -m pytest -q' stderr=''[32m [repeated 8x across cluster][0m
+[36m(EnvironmentActor pid=5744)[0m 12/09/2026 06:58:02 - WARNING - halo_spec_gate.adapters.halo_sandbox - sandbox command failed: exit=1 timed_out=False command='python3 -m pytest -q' stderr=''
+[36m(EnvironmentActor pid=6651)[0m 12/09/2026 06:58:04 - WARNING - halo_spec_gate.adapters.halo_sandbox - sandbox command failed: exit=1 timed_out=False command='python3 -m pytest -q' stderr=''[32m [repeated 2x across cluster][0m
+[36m(EnvironmentActor pid=4938)[0m 12/09/2026 06:58:07 - WARNING - halo_spec_gate.adapters.halo_sandbox - sandbox command failed: exit=1 timed_out=False command='python3 -m pytest -q' stderr=''[32m [repeated 5x across cluster][0m
+[36m(EnvironmentActor pid=6654)[0m 12/09/2026 06:58:07 - WARNING - halo_spec_gate.adapters.halo_sandbox - sandbox command failed: exit=1 timed_out=False command="python3 -c 'from solution import robot_paths\n\ntest_cases = [\n    ([[0, 0, 0], [0, 1, 0], [0, 0, 0]], 2),\n    ([[1, 0], [" stderr='Traceback (most recent call last):\n  File "<string>", line 18, in <module>\nAssertionError\n'
+[36m(EnvironmentActor pid=5671)[0m 12/09/2026 06:58:08 - WARNING - halo_spec_gate.adapters.halo_sandbox - sandbox command failed: exit=1 timed_out=False command='python3 -m pytest -q' stderr=''[32m [repeated 8x across cluster][0m
+[36m(EnvironmentActor pid=7107)[0m 12/09/2026 06:58:09 - WARNING - halo_spec_gate.adapters.halo_sandbox - sandbox command failed: exit=1 timed_out=False command='python3 -m pytest -q' stderr=''[32m [repeated 2x across cluster][0m
+[36m(EnvironmentActor pid=5668)[0m 12/09/2026 06:58:09 - WARNING - halo_spec_gate.adapters.halo_sandbox - sandbox command failed: exit=1 timed_out=False command="PATH=/usr/local/bin:$PATH PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 PYTEST_ADDOPTS='' PYTEST_PLUGINS='' python3 -I -B -c '\nimport" stderr=''
+12/09/2026 06:58:15 - INFO - __main__ - [phase_timings] stage=rollout step=2 rollout_wait_s=41.1 mean_turns=7.2 truncated_pct=20.8 tool_errors=353 tool_calls=3263 episodes=24
+[36m(EnvironmentActor pid=7436)[0m 12/09/2026 06:58:16 - WARNING - halo_spec_gate.adapters.halo_sandbox - sandbox command failed: exit=1 timed_out=False command='python3 -m pytest -q' stderr=''[32m [repeated 2x across cluster][0m
+[36m(EnvironmentActor pid=5013)[0m 12/09/2026 06:58:16 - WARNING - halo_spec_gate.adapters.halo_sandbox - sandbox command failed: exit=1 timed_out=False command="PATH=/usr/local/bin:$PATH PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 PYTEST_ADDOPTS='' PYTEST_PLUGINS='' python3 -I -B -c '\nimport" stderr=''[32m [repeated 2x across cluster][0m
+[36m(EnvironmentActor pid=7107)[0m 12/09/2026 06:58:17 - WARNING - halo_spec_gate.adapters.halo_sandbox - sandbox command failed: exit=1 timed_out=False command="PATH=/usr/local/bin:$PATH PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 PYTEST_ADDOPTS='' PYTEST_PLUGINS='' python3 -I -B -c '\nimport" stderr='Visible test integrity check failed\n'
+
+
+100%|██████████| 3/3 [15:29<00:00, 274.90s/it][A
+
+                                              
+[A{'loss': '1.863e-08', 'grad_norm': '25.96', 'learning_rate': '2e-07', 'async/total_rollouts': '288', 'async/cumulative_mean_rollout_latency': '33.95', 'async/total_generation_tokens': '4.596e+05', 'async/prefetch_hit_rate': '0.6667', 'async/prefetch_hits': '8', 'async/prefetch_misses': '4', 'phase_time/build_max_s': '0.06637', 'phase_time/build_s': '0.06568', 'phase_time/log_emit_max_s': '0.009427', 'phase_time/log_emit_s': '0.00941', 'phase_time/loss_forward_max_s': '40.66', 'phase_time/loss_forward_s': '40.66', 'phase_time/micro_step_max_s': '114.8', 'phase_time/micro_step_s': '114.8', 'phase_time/no_grad_max_s': '41.02', 'phase_time/no_grad_ref_max_s': '3.395e-05', 'phase_time/no_grad_ref_s': '2.425e-05', 'phase_time/no_grad_s': '41.02', 'phase_time/optimizer_max_s': '0.06298', 'phase_time/optimizer_s': '0.06143', 'phase_time/post_backward_finish_max_s': '0.01655', 'phase_time/post_backward_finish_s': '0.01549', 'phase_time/reduce_max_s': '0.01623', 'phase_time/reduce_s': '0.01587', 'phase_time/rollout_max_s': '0.0001771', 'phase_time/rollout_s': '0.0001643', 'phase_time/sync_max_s': '1.825', 'phase_time/sync_s': '1.825', 'phase_time/unaccounted_max_s': '0.03912', 'phase_time/unaccounted_s': '0.03651', 'parallelism/dp_size': 4, 'parallelism/ep_size': 1, 'parallelism/num_ep_groups': 4, 'parallelism/grouped_gemm_only': '1', 'advantage/net_token_mass': '-0.0476', 'advantage/negative_only_mass': '0.02809', 'advantage/token_mass_scale': '0.858', 'reward': '1.278', 'reward_std': '0.737', 'reward/within_group_std': '0.3574', 'sampling/is_correction_active': '1', 'sampling/is_weights_from_loss_forward': '0', 'sampling/is_masked_traj_frac': '0', 'sampling/is_masked_token_frac': '0', 'sampling/update_skipped': '0', 'logps/advantage_cov': '0.009973', 'sampling/degenerate_group_frac': '0.3333', 'sampling/invalid_episode_frac': '0', 'sampling/is_correction_coverage': '0.6831', 'sampling/is_ess_frac': '0.9972', 'sampling/is_geo_band_masked_frac': '0', 'sampling/is_masked_frac': '0', 'sampling/is_opsm_masked_frac': '0', 'sampling/is_ratio_extreme_frac': '0.0002733', 'sampling/is_ratio_max': '3', 'sampling/is_ratio_mean': '0.9997', 'sampling/is_veto_masked_frac': '0', 'sampling/logratio_mean': '-0.001922', 'sampling/sampler_certain_frac': '0.341', 'sampling/untrainable_rows_frac': '0.01527', 'sampling/untrainable_rows_trained_frac': '0.4', 'sampling/untrainable_turns_rowless_frac': '0', 'sampling/zero_gradient_round': '0', 'episode/truncation_alarm': '0', 'async/mean_rollout_latency': '35.73', 'async/requests_expired_in_sync': '0', 'episode/context_overflow': '0', 'episode/empty_turns': '0.01042', 'episode/error_rate': '0', 'episode/generation_tokens': '1157', 'episode/generation_tokens_max': '6209', 'episode/generation_tokens_p90': '2086', 'episode/length_cutoff_in_call_turns': '0', 'episode/length_cutoff_turns': '0', 'episode/natural_termination_rate': '0.7812', 'episode/output_budget_exhausted': '0', 'episode/reasoning_cjk_rate': '0', 'episode/reward_scored': '1', 'episode/sandbox_agent_fault': '0', 'episode/sandbox_infra_fault': '0', 'episode/tool_calls': '6.031', 'episode/truncation_rate': '0.2188', 'episode/turns': '6.823', 'logps/sampling_mean': '-0.1315', 'reward/composition_residue': '0', 'reward/objective': '0.6771', 'reward/policy': '0.3906', 'reward/tool_shaping': '-0.0774', 'reward/turn_shaping': '0.2875', 'whitecircle/policy/flagged': '0', 'whitecircle/policy/scored': '1', 'entropy': '0.1547', 'clip_ratio/low_mean': '0', 'clip_ratio/high_mean': '0', 'clip_ratio/region_mean': '0', 'clip_ratio/low_min': '0', 'clip_ratio/high_max': '0', 'step_time': '196.5', 'epoch': '0.25'}
+
+
+100%|██████████| 3/3 [15:29<00:00, 274.90s/it][A12/09/2026 07:00:50 - INFO - __main__ - [phase_timings] stage=step step=3 rollout_wait_s=0.0 backward_s=155.5 weight_sync_s=1.8 no_grad_s=41.0 optimizer_s=0.1 step_total_s=198.5 peak_vram_gb=70.3
+[INFO|trainer.py:2003] 2026-12-09 07:00:50,921 >> 
+
+Training completed. Do not forget to share your model on huggingface.co/models =)
+
+
+
+
+                                              
+[A{'train_runtime': '929.5', 'train_samples_per_second': '0.31', 'train_steps_per_second': '0.003', 'train_loss': '-1.04e-08', 'async/total_rollouts': '288', 'async/cumulative_mean_rollout_latency': '33.95', 'async/total_generation_tokens': '4.596e+05', 'async/prefetch_hit_rate': '0.6667', 'async/prefetch_hits': '8', 'async/prefetch_misses': '4', 'parallelism/dp_size': 4, 'parallelism/ep_size': 1, 'parallelism/num_ep_groups': 4, 'parallelism/grouped_gemm_only': '1', 'epoch': '0.25'}
+
+
+100%|██████████| 3/3 [15:29<00:00, 274.90s/it][A
+100%|██████████| 3/3 [15:29<00:00, 309.81s/it]
+12/09/2026 07:00:50 - INFO - halo.trainers.grpo.environmental.async_rollouts - Prefetch stats: 2 hits, 1 misses (66.7% hit rate)
+12/09/2026 07:00:50 - INFO - halo.trainers.grpo.environmental.async_rollouts - Prefetch stats: 2 hits, 1 misses (66.7% hit rate)
+12/09/2026 07:00:51 - INFO - halo.environments.rollouts.ray_actors - RolloutManager shutdown complete
+12/09/2026 07:00:51 - INFO - halo.weight_sync.clients.server_calls - Waiting on http://127.0.0.1:30000 for /health before the group's destroy, for at most 30s
+12/09/2026 07:00:51 - INFO - halo.environments.rollouts.ray_actors - RolloutManager shutdown complete
+12/09/2026 07:00:51 - INFO - halo.trainers.grpo.environmental.async_rollouts - Prefetch stats: 2 hits, 1 misses (66.7% hit rate)
+12/09/2026 07:00:51 - INFO - halo.trainers.grpo.environmental.async_rollouts - Prefetch stats: 2 hits, 1 misses (66.7% hit rate)
+12/09/2026 07:00:51 - INFO - halo.environments.rollouts.ray_actors - RolloutManager shutdown complete
+12/09/2026 07:00:51 - INFO - halo.environments.rollouts.ray_actors - RolloutManager shutdown complete
+12/09/2026 07:00:52 - INFO - halo.weight_sync.clients.server_calls - Waiting on http://127.0.0.1:30000 for weight-update group 'weight_update_group_127.0.0.1:30000' to be destroyed, for at most 30s
+12/09/2026 07:00:52 - INFO - halo.weight_sync.clients.server_calls - Waiting on http://127.0.0.1:30000 for the trainer's half of its weight-update group to be released, for at most 30s
+12/09/2026 07:00:52 - INFO - halo.weight_sync.clients.server_calls - Waiting on http://127.0.0.1:30001 for /health before the group's destroy, for at most 30s
+12/09/2026 07:00:53 - INFO - halo.weight_sync.clients.server_calls - Waiting on http://127.0.0.1:30001 for weight-update group 'weight_update_group_127.0.0.1:30001' to be destroyed, for at most 30s
+12/09/2026 07:00:53 - INFO - halo.weight_sync.clients.server_calls - Waiting on http://127.0.0.1:30001 for the trainer's half of its weight-update group to be released, for at most 30s
+12/09/2026 07:00:54 - INFO - halo.weight_sync.pool - WeightSyncPool closed all connections
+12/09/2026 07:00:54 - INFO - halo.trainers.distributed_trainer - ✓ Released 30 DeepEP layers, freed 0 buffers
+12/09/2026 07:00:54 - INFO - halo.entrypoints.script - Environmental GRPO (python_tasks) training completed successfully!
+[36m(EnvironmentActor pid=6383)[0m 12/09/2026 06:58:07 - WARNING - halo_spec_gate.adapters.halo_sandbox - sandbox command failed: exit=1 timed_out=False command='python3 -m pytest -q' stderr=''[32m [repeated 2x across cluster][0m
+[36m(EnvironmentActor pid=5132)[0m 12/09/2026 06:58:09 - WARNING - halo_spec_gate.adapters.halo_sandbox - sandbox command failed: exit=1 timed_out=False command='python3 -m pytest -q' stderr=''
+[36m(EnvironmentActor pid=7576)[0m 12/09/2026 06:58:19 - WARNING - halo_spec_gate.adapters.halo_sandbox - sandbox command failed: exit=1 timed_out=False command='python3 -m pytest -q' stderr=''
+12/09/2026 07:00:56 - ERROR - asyncio - Unclosed client session
+client_session: <aiohttp.client.ClientSession object at 0x7f584035df10>
+12/09/2026 07:00:56 - ERROR - asyncio - Unclosed client session
+client_session: <aiohttp.client.ClientSession object at 0x7e5536081910>
+12/09/2026 07:00:56 - ERROR - asyncio - Unclosed client session
+client_session: <aiohttp.client.ClientSession object at 0x7a4b1ea77830>
+12/09/2026 07:00:56 - ERROR - asyncio - Unclosed client session
+client_session: <aiohttp.client.ClientSession object at 0x78b0133f2300>
+[rank0]:[W1209 07:00:56.167524991 ProcessGroupNCCL.cpp:1575] Warning: WARNING: destroy_process_group() was not called before program exit, which can leak resources. For more info, please see https://pytorch.org/docs/stable/distributed.html#shutdown (function operator())

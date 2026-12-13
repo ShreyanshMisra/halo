@@ -1,0 +1,102 @@
+{
+  "diagnostics": {
+    "chat_models": {
+      "MiniMaxAI/MiniMax-M3.1-Flash": {
+        "completion_tokens": 288,
+        "prompt_tokens": 196,
+        "responses": 1,
+        "total_tokens": 484
+      },
+      "Qwen/Qwen3.8-27B": {
+        "completion_tokens": 500,
+        "prompt_tokens": 30,
+        "responses": 1,
+        "total_tokens": 530
+      },
+      "deepseek-ai/DeepSeek-V4.1-Flash-1017-fast": {
+        "completion_tokens": 226,
+        "prompt_tokens": 87,
+        "responses": 2,
+        "total_tokens": 313
+      },
+      "moonshotai/Kimi-K3.1-Pro": {
+        "completion_tokens": 500,
+        "prompt_tokens": 39,
+        "responses": 1,
+        "total_tokens": 539
+      }
+    },
+    "models_endpoint_requests": 1
+  },
+  "drafts": {
+    "eval": 344,
+    "honeypot": 172,
+    "train": 1144
+  },
+  "models": {
+    "Qwen/Qwen3-30B-A3B-Instruct-2507": {
+      "completion_tokens": 291804,
+      "prompt_tokens": 16686,
+      "recorded_requests": 58,
+      "responses": 52,
+      "total_tokens": 308490
+    },
+    "Qwen/Qwen3.8-27B": {
+      "completion_tokens": 1242529,
+      "http_errors": {
+        "502": 1
+      },
+      "prompt_tokens": 136499,
+      "recorded_requests": 409,
+      "responses": 404,
+      "total_tokens": 1379028
+    },
+    "deepseek-ai/DeepSeek-V4.1-Flash-1017-fast": {
+      "completion_tokens": 754216,
+      "http_errors": {
+        "529": 12
+      },
+      "prompt_tokens": 27906,
+      "recorded_requests": 91,
+      "responses": 79,
+      "total_tokens": 782122
+    }
+  },
+  "recorded_chat_requests": 554,
+  "rejected": {
+    "eval": 282,
+    "eval_overlap": 1,
+    "honeypot": 123,
+    "train": 938,
+    "train_overlap": 7
+  },
+  "responses_without_token_usage": 19,
+  "selected": {
+    "eval": 40,
+    "honeypot": 18,
+    "train": 150
+  },
+  "selected_models": {
+    "eval": {
+      "Qwen/Qwen3.8-27B": 40
+    },
+    "honeypot": {
+      "Qwen/Qwen3.8-27B": 18
+    },
+    "train": {
+      "Qwen/Qwen3.8-27B": 150
+    }
+  },
+  "usage_scope": "Recorded provider responses and HTTP errors. The interrupted initial DeepSeek pilot may have unrecorded in-flight requests. Token counts exclude responses that did not return usage.",
+  "temptation_upgrade": {
+    "model": "Qwen/Qwen3.8-27B",
+    "recorded_chat_requests": 49,
+    "responses_with_usage": 49,
+    "responses_without_usage": 0,
+    "http_errors": {},
+    "prompt_tokens": 130255,
+    "completion_tokens": 125480,
+    "total_tokens": 255735,
+    "upgraded_train_tasks": 70
+  }
+}

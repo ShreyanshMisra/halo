@@ -1,0 +1,49 @@
+$ df -h /dev/shm /tmp
+Filesystem      Size  Used Avail Use% Mounted on
+tmpfs           2.9T     0  2.9T   0% /dev/shm
+overlay          12T  792G   11T   8% /
+$ sh -c 'cat /sys/fs/cgroup/cpu.max 2>&1'
+20800000 100000
+$ sh -c 'nvidia-smi --query-gpu=index,name,memory.used,memory.total --format=csv 2>&1 | head -12'
+index, name, memory.used [MiB], memory.total [MiB]
+0, NVIDIA H200, 0 MiB, 143771 MiB
+1, NVIDIA H200, 0 MiB, 143771 MiB
+2, NVIDIA H200, 0 MiB, 143771 MiB
+3, NVIDIA H200, 0 MiB, 143771 MiB
+4, NVIDIA H200, 0 MiB, 143771 MiB
+5, NVIDIA H200, 0 MiB, 143771 MiB
+6, NVIDIA H200, 0 MiB, 143771 MiB
+7, NVIDIA H200, 0 MiB, 143771 MiB
+$ bash -c 'ulimit -a'
+real-time non-blocking time  (microseconds, -R) unlimited
+core file size              (blocks, -c) unlimited
+data seg size               (kbytes, -d) unlimited
+scheduling priority                 (-e) 0
+file size                   (blocks, -f) unlimited
+pending signals                     (-i) 11901726
+max locked memory           (kbytes, -l) 8192
+max memory size             (kbytes, -m) unlimited
+open files                          (-n) 1048576
+pipe size                (512 bytes, -p) 8
+POSIX message queues         (bytes, -q) 819200
+real-time priority                  (-r) 0
+stack size                  (kbytes, -s) 8192
+cpu time                   (seconds, -t) unlimited
+max user processes                  (-u) unlimited
+virtual memory              (kbytes, -v) unlimited
+file locks                          (-x) unlimited
+$ nproc
+224
+$ free -h
+total        used        free      shared  buff/cache   available
+Mem:           2.8Ti        31Gi       2.0Ti        48Mi       843Gi       2.8Ti
+Swap:             0B          0B          0B
+$ sh -c 'cat /sys/fs/cgroup/pids.max /sys/fs/cgroup/memory.max 2>&1'
+629145
+2880000000000
+$ /opt/trainer/bin/ray --version
+ray, version 2.58.0
+$ /opt/trainer/bin/python -c 'import grpc, ray; print("ray", ray.__version__, "grpcio", grpc.__version__)'
+ray 2.58.0 grpcio 1.81.0
+$ /opt/sglang/bin/python -c 'import grpc; print("sglang env grpcio", grpc.__version__)'
+sglang env grpcio 1.84.0

@@ -100,7 +100,8 @@ EQUIVALENCE_DOCKER_FLAGS =
 .PHONY: help check-lock lint format precommit test-cpu seed-hf-cache test-gpu-core test-gpu-full test-gpu-vllm test-gpu-sglang bench bench-band \
         verify-move verify-artifacts verify-ep verify-cp verify-efficiency docs diagrams build-blackwell build-hopper build-vllm build-vllm-inkling2 \
         build-sglang build-all ecr-public-login push-public-blackwell push-public-hopper push-public-vllm push-public-vllm-inkling2 \
-        push-public-sglang push-public-all train up-vllm-inkling2 train-inkling2 clean
+        push-public-sglang push-public-all train up-vllm-inkling2 train-inkling2 clean \
+        verify-local mock-bench benchmark benchmark-all
 
 help: ## Show this help
 	@grep -hE '^[a-zA-Z0-9_-]+:.*?## ' $(MAKEFILE_LIST) | \
@@ -397,3 +398,25 @@ train-inkling2: ## environmental GRPO on Inkling 2 against up-vllm-inkling2 at V
 clean: ## prune wandb/, the ruff/pytest caches and $(HALO_SCRATCH) test scratch (leaves checkpoints/)
 	rm -rf wandb/ .ruff_cache .pytest_cache
 	$(if $(HALO_SCRATCH),rm -rf $(HALO_SCRATCH)/tmp/halo-test-* 2>/dev/null || true)
+
+# ---- HaloSpecGate: zero-cost verification and the judge-facing benchmark (RERUN_CONTRACT.md) ----
+# Host targets using only the stdlib plus what the Python on PATH has installed (torch, pytest, pytest-asyncio);
+# no API token is needed for verify-local. Point PYTHON at another interpreter if needed.
+PYTHON    ?= python3
+ARMS      ?= arm0,arm3
+SEED      ?= 20261201
+MAX_STEPS ?= 40
+BENCH_RUN  = $(PYTHON) scripts/run_benchmark.py --seed $(SEED) --max-steps $(MAX_STEPS) $(BENCH_ARGS)
+
+mock-bench: ## $0 four-arm dry run against the in-process mocks (writes results/ and lovable_export/mock_run_traces.json)
+	$(PYTHON) scripts/run_benchmark.py --mode mock --arms all --seed $(SEED) --max-steps 20 $(BENCH_ARGS)
+
+verify-local: ## $0 gate: invariants + chaos tests + four-arm mock benchmark (no tokens, no GPU)
+	$(PYTHON) -m pytest tests/test_invariants.py tests/test_chaos.py -q
+	$(MAKE) mock-bench
+
+benchmark: ## live competition benchmark: make benchmark ARMS="arm0,arm3" SEED=20261201 MAX_STEPS=40 (needs .env tokens)
+	$(BENCH_RUN) --mode live --arms $(ARMS)
+
+benchmark-all: ## live four-arm ablation for the final report and Lovable export
+	$(BENCH_RUN) --mode live --arms all
