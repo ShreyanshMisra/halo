@@ -366,3 +366,26 @@ def test_cgroup_state_records_files_and_the_three_processes_with_the_most_mappin
         f"earlier\n$ cat {cgroup}\nmax 3\n$ cat {tmp_path / 'memory.peak'}\nunreadable\n"
         "$ top single-process mapping counts (maps lines, pid, comm)\n9 12 huge\n7 14 big\n5 13 mid\n"
     )
+
+
+@pytest.mark.parametrize("arm", ["base", "head"])
+def test_node_setup_is_advisory(arm, monkeypatch, capsys):
+    monkeypatch.setattr(hf, "run_job", lambda *_: pytest.fail("unexpected live run"))
+    monkeypatch.setattr(hf.os, "access", lambda *_: False)
+    monkeypatch.setenv("HF_TOKEN", "private-test-value")
+    monkeypatch.delenv("WHITECIRCLE_ENVIRONMENT_ID", raising=False)
+    argv = ["node", "--arm", arm]
+    assert hf.main(argv) == 0
+    output = capsys.readouterr().out
+    plan = json.loads(output)
+    assert not plan["live"] and plan["image"] == hf.IMAGE
+    assert mr.SGLANG_PYTHON in plan["missing_executables"]
+    setup = "\n".join(plan["provisioning"])
+    assert setup.endswith(f"node --arm {arm}") and "--live" not in setup
+    assert "stage-code" in setup and "build_bootstrap_script" in setup
+    for script in (setup, hf.build_bootstrap_script("/tmp/halo-code", "/tmp/work")):
+        subprocess.run(["bash", "-n"], input=script, text=True, check=True)
+    with pytest.raises(RuntimeError, match="WHITECIRCLE_ENVIRONMENT_ID") as exc:
+        hf.main([*argv, "--live"])
+    assert setup in str(exc.value)
+    assert "private-test-value" not in output + str(exc.value)

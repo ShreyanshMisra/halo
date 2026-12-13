@@ -777,6 +777,20 @@ def parse_args(argv: Sequence[str] | None = None) -> argparse.Namespace:
     return parser.parse_args(argv)
 
 
+def node_setup(arm: str) -> str:
+    """Print instructions only. Provisioning must be explicit on a disposable node."""
+    bootstrap = "from infra.hf_runner import build_bootstrap_script; print(build_bootstrap_script('/tmp/halo-code', '/tmp/work'))"
+    return "\n".join([
+        f"# Start a fresh 8-H200 node with {IMAGE} and a clean Git checkout.",
+        f"# If {mr.SGLANG_PYTHON} is missing, switch images before bootstrapping.",
+        "set -eo pipefail",
+        "python infra/hf_runner.py stage-code /tmp/halo-code",
+        f'python -c "{bootstrap}" | bash',
+        "cd /tmp/work",
+        f"{mr.TRAINER_ENV}/bin/python infra/hf_runner.py node --arm {arm}",
+    ])
+
+
 def node_run(args: argparse.Namespace) -> int:
     """Use this checkout as-is. Planning only inspects local paths and variable names."""
     root = Path(__file__).resolve().parents[1]
@@ -796,6 +810,8 @@ def node_run(args: argparse.Namespace) -> int:
                     "gpus": 8,
                     "missing_env": missing,
                     "missing_executables": absent,
+                    "image": IMAGE,
+                    "provisioning": node_setup(args.arm).splitlines(),
                     "live": False,
                 }
             )
@@ -803,7 +819,12 @@ def node_run(args: argparse.Namespace) -> int:
         )
         return 0
     if missing or absent:
-        raise RuntimeError(f"Node prerequisites missing: {missing + absent}")
+        issues = ["Node prerequisites missing. No training started."]
+        if missing:
+            issues.append("Supply these variables through the node secret store: " + ", ".join(missing))
+        if absent:
+            issues.extend(["Missing executables: " + ", ".join(absent), node_setup(args.arm)])
+        raise RuntimeError("\n".join(issues))
     command = [
         "run",
         "--code-dir",

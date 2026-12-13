@@ -120,5 +120,5 @@ if __name__ == "__main__":
         row = report[window]
         failed = [key for key, value in row.items() if value.get("pass") is False]
         print(f"{window}: {row['throughput']['speedup']:.4f}x, failed checks: {', '.join(failed)}")
-    print(f"Logged training {report['training_speedup']:.4f}x, job elapsed {report['elapsed_speedup']:.3f}x")
+    print(f"Logged training {report['training_speedup']:.4f}x, job elapsed {report['elapsed_speedup']:.4f}x")
     print(f"Archive matches. See {directory}/comparison.json")
